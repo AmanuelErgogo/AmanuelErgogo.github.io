@@ -20,41 +20,46 @@ permalink: /
   </div>
 </div>
 
+## News
+
+<div class="jumbotron section-card news-list">
+  {% for item in site.data.news %}
+  <div class="news-item">
+    <span class="date-pill">{{ item.date }}</span>
+    <p>{{ item.text }}{% if item.link_url %} <a href="{% if item.link_url contains '://' %}{{ item.link_url }}{% else %}{{ item.link_url | relative_url }}{% endif %}"{% if item.link_url contains '://' %} target="_blank" rel="noreferrer"{% endif %}>{{ item.link_label }}</a>{% endif %}</p>
+  </div>
+  {% endfor %}
+</div>
+
 ## Featured projects
 
 <p class="section-copy">A few projects that best represent the robotics and machine learning work I want this site to emphasize.</p>
 
-{% for project in site.data.projects limit:3 %}
+{% assign featured = site.projects | where: "featured", true | sort: "order" %}
+{% for project in featured %}
 <div class="jumbotron section-card">
-  <h3>{{ project.title }}</h3>
-  <p class="item-meta">{{ project.subtitle }}</p>
-  <p>{{ project.description }}</p>
+  <h3><a class="no-underline" href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+  <p class="item-meta">{{ project.eyebrow }}</p>
+  <p>{{ project.summary }}</p>
   <div class="tag-row">
     {% for tag in project.tags %}
       <span class="tag-pill">{{ tag }}</span>
     {% endfor %}
   </div>
-  <ul class="clean-list">
-    {% for highlight in project.highlights %}
-      <li>{{ highlight }}</li>
-    {% endfor %}
-  </ul>
-  {% if project.links.size > 0 %}
   <div class="link-row">
-    {% for link in project.links %}
-      <a class="btn btn-outline-primary btn-sm" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
-    {% endfor %}
+    <a class="btn btn-outline-primary btn-sm" href="{{ project.url | relative_url }}">Read more</a>
   </div>
-  {% endif %}
 </div>
 {% endfor %}
+
+<p class="section-copy"><a href="{{ '/projects/' | relative_url }}">See all projects &rarr;</a></p>
 
 ## Selected publications
 
 {% for publication in site.data.publications limit:4 %}
 <div class="jumbotron publication-entry">
   <h4>{{ publication.title }}</h4>
-  <p class="item-meta">{{ publication.venue }} {{ publication.year }} | {{ publication.status }} | {{ publication.note }}</p>
+  <p class="item-meta">{{ publication.venue }} {{ publication.year }}{% unless publication.status == "Published" %} | {{ publication.status }}{% endunless %}</p>
   <p>{{ publication.authors }}</p>
   {% if publication.links.size > 0 %}
   <div class="link-row">

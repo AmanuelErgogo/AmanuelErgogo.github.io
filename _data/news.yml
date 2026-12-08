@@ -1,0 +1,24 @@
+- date: June 15, 2025
+  text: "My full paper on granular-material manipulation was accepted to <strong>IROS 2025</strong> in Hangzhou, China. VERAGMIL is an environment for data acquisition, model training, and benchmarking in granular-material manipulation."
+  link_label: VERAGMIL project page
+  link_url: https://amanuelergogo.github.io/VERAGMIL/
+
+- date: May 5, 2025
+  text: "My work on <strong>embodied-agent intent explanation</strong> was accepted to the <strong>ICRA 2025 Workshop on Human-Centered Robot Learning in the Era of Big Data and Large Models</strong> in Atlanta, USA."
+  link_label: Abstract
+  link_url: https://therarelab.com/publications/icra25hcrl-towards-embodied-agent-intent-explanation-in-human-robot-collaboration-act-error-analysis-and-solution-conceptualization/
+
+- date: January 2024
+  text: "My paper on <strong>human-in-the-loop robot learning</strong> was presented at <strong>IEEE VR 2024</strong> in Orlando, USA. HiLoTEL is a virtual reality framework that lets users supervise learned robot behaviors and intervene when needed."
+  link_label: HiLoTEL
+  link_url: /projects/hilotel/
+
+- date: December 2023
+  text: "My standalone <strong>ROS 2-based VR interface for robot-learning data collection</strong> was accepted as a poster at the <strong>IEEE UK and Ireland RAS Chapter Conference</strong> in Sheffield, UK. It supports both passthrough interaction with a physical robot and VR teleoperation through a synchronized digital twin."
+  link_label: Poster
+  link_url: https://drive.google.com/file/d/1oxrhoqfXLEz6uhx2jR5hOlY7O13KEUc4/view?usp=sharing
+
+- date: July 2022
+  text: "Attended the <strong>EAES</strong> (European Association for Endoscopic Surgery) conference in Krakow, Poland, and got to try the latest surgical robotics systems first-hand."
+  link_label:
+  link_url:

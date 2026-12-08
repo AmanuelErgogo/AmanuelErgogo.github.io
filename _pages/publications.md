@@ -15,7 +15,7 @@ permalink: /publications/
     <h3>{{ publication.title }}</h3>
     <span class="date-pill">{{ publication.year }}</span>
   </div>
-  <p class="item-meta">{{ publication.venue }} | {{ publication.status }} | {{ publication.note }}</p>
+  <p class="item-meta">{{ publication.venue }}{% unless publication.status == "Published" %} | {{ publication.status }}{% endunless %}</p>
   <p>{{ publication.authors }}</p>
   {% if publication.links.size > 0 %}
   <div class="link-row">

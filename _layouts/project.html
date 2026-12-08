@@ -1,0 +1,60 @@
+---
+layout: default
+---
+<div class="col-sm-12 col-xs-12">
+
+  <div class="jumbotron hero-card">
+    {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    <h1 class="hero-title">{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="hero-lead">{{ page.subtitle }}</p>{% endif %}
+    {% if page.tags.size > 0 %}
+    <div class="tag-row">
+      {% for tag in page.tags %}<span class="tag-pill">{{ tag }}</span>{% endfor %}
+    </div>
+    {% endif %}
+    {% if page.links.size > 0 %}
+    <div class="link-row">
+      {% for link in page.links %}
+        <a class="btn {% if forloop.first %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  {% if page.video %}
+  <div class="video-frame">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ page.video }}" title="{{ page.video_caption | default: page.title }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  {% if page.video_caption %}<p class="video-caption">{{ page.video_caption }}</p>{% endif %}
+  {% endif %}
+
+  {{ content }}
+
+  {% if page.related_publications.size > 0 %}
+  <h2>Related publications</h2>
+  {% for key in page.related_publications %}
+    {% for publication in site.data.publications %}
+      {% if publication.key == key %}
+      <div class="jumbotron publication-entry">
+        <div class="publication-header">
+          <h4>{{ publication.title }}</h4>
+          <span class="date-pill">{{ publication.year }}</span>
+        </div>
+        <p class="item-meta">{{ publication.venue }} | {{ publication.status }}</p>
+        <p>{{ publication.authors }}</p>
+        {% if publication.links.size > 0 %}
+        <div class="link-row">
+          {% for link in publication.links %}
+            <a class="btn btn-outline-primary btn-sm" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+  {% endif %}
+
+  <p class="back-link"><a href="{{ '/projects/' | relative_url }}">&larr; All projects</a></p>
+
+</div>

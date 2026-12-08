@@ -1,35 +1,71 @@
-- title: "VERAGMIL: Virtual Environment for Scooping Granular Foods with Imitation Learning Models"
-  authors: Amanuel Ergogo, D. Dall'Alba, P. Korzeniowski
-  venue: IROS
-  year: 2025
-  status: Accepted
-  note: First author
-  links:
-    - label: Paper
-      url: https://drive.google.com/file/d/16aBBrkRB-6IAwhgMmT54BYqEners67Tk/view?usp=sharing
-
-- title: "HiLoTEL: Virtual Reality Robot Interface-Based Human-in-the-Loop Task Execution and Learning in the Physical World Through Its Digital Twin"
-  authors: Amanuel Ergogo, D. Dall'Alba, P. Korzeniowski
-  venue: IEEE VR
-  year: 2024
-  status: Accepted
-  note: First author
-  links:
-    - label: Project page
-      url: https://sano.science/research/hilotel-virtual-reality-robot-interface-based-human-in-the-loop-task-execution-and-learning-in-the-physical-world-through-its-digital-twin/
-
-- title: Human-Robot Collaboration Failures in Generative Visuomotor Models
+- key: hrc-failures
+  title: Human-Robot Collaboration Failures in Generative Visuomotor Models
   authors: Amanuel Ergogo, Grant Henderson, Miguel Osorio Vela, Vidhi Mudaliar, Zhao Han
-  venue: RSS
+  venue: "Robotics: Science and Systems (RSS)"
   year: 2026
   status: Under review
   note: First author
   links: []
 
-- title: Towards Embodied Agent Intent Explanation in Human-Robot Collaboration
-  authors: Amanuel Ergogo, Zhao Han
-  venue: ICRA 2025 Workshop on Human-Centered Robot Learning
+- key: veragmil
+  title: "VERAGMIL: Virtual Environment for Scooping Granular Foods with Imitation Learning Models"
+  authors: Amanuel Ergogo, Diego Dall'Alba, Przemyslaw Korzeniowski
+  venue: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
   year: 2025
-  status: Accepted
+  status: Published
   note: First author
-  links: []
+  links:
+    - label: Project page
+      url: https://amanuelergogo.github.io/VERAGMIL/
+    - label: arXiv
+      url: https://arxiv.org/abs/2608.18258
+    - label: DOI
+      url: https://doi.org/10.1109/IROS60139.2025.11247362
+    - label: Code
+      url: https://github.com/AmanuelErgogo/VERAGMIL
+
+- key: intent-explanation
+  title: "Towards Embodied Agent Intent Explanation in Human-Robot Collaboration: ACT Error Analysis and Solution Conceptualization"
+  authors: Amanuel Ergogo, Zhao Han
+  venue: ICRA Workshop on Human-Centered Robot Learning in the Era of Big Data and Large Models
+  year: 2025
+  status: Published
+  note: First author
+  links:
+    - label: Abstract
+      url: https://therarelab.com/publications/icra25hcrl-towards-embodied-agent-intent-explanation-in-human-robot-collaboration-act-error-analysis-and-solution-conceptualization/
+
+- key: human-assistance-robot
+  title: Design of a Human-Assistance Robot System with Contextual Action Recognition
+  authors: Amanuel Ergogo, Teresa Zielinska
+  venue: "Automation 2025: Recent Advances in Automation, Robotics and Measurement (Springer Nature)"
+  year: 2025
+  status: Published
+  note: First author
+  links:
+    - label: Chapter
+      url: https://books.google.com/books?hl=en&lr=&id=IlKTEQAAQBAJ&oi=fnd&pg=PA175
+
+- key: hilotel
+  title: "HiLoTEL: Virtual Reality Robot Interface-Based Human-in-the-Loop Task Execution and Learning in the Physical World Through Its Digital Twin"
+  authors: Amanuel Ergogo, Diego Dall'Alba, Przemyslaw Korzeniowski
+  venue: IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (IEEE VRW)
+  year: 2024
+  status: Published
+  note: First author
+  links:
+    - label: IEEE Xplore
+      url: https://ieeexplore.ieee.org/abstract/document/10536512
+    - label: Project page
+      url: https://sano.science/research/hilotel-virtual-reality-robot-interface-based-human-in-the-loop-task-execution-and-learning-in-the-physical-world-through-its-digital-twin/
+
+- key: ros2-vr-env
+  title: A Standalone ROS2-Based Virtual Reality Environment for Interacting and Teaching Robots through Imitation Learning
+  authors: Amanuel Ergogo, Diego Dall'Alba, Przemyslaw Korzeniowski
+  venue: 7th Annual IEEE UK and Ireland Robotics and Automation Society Chapter Conference, Sheffield, UK
+  year: 2024
+  status: Poster
+  note: First author
+  links:
+    - label: Poster
+      url: https://drive.google.com/file/d/1oxrhoqfXLEz6uhx2jR5hOlY7O13KEUc4/view?usp=sharing

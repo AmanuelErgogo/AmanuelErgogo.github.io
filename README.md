@@ -16,16 +16,29 @@ This repository contains Amanuel Ergogo's GitHub Pages portfolio, rebuilt on top
 3. Run `bundle exec jekyll serve`
 4. Open `http://127.0.0.1:4000`
 
+## Content model
+
+All content lives in data files and the `_projects` collection, not in the templates:
+
+- `_data/pi.yml` - name, affiliation, links, education
+- `_data/news.yml` - the news feed on the home page
+- `_data/publications.yml` - publications, keyed by `key` so projects can reference them
+- `_data/experience.yml`, `_data/skills.yml`, `_data/research_areas.yml`
+- `_projects/*.md` - one file per project. Front matter drives the cards on `/` and
+  `/projects/`; the body is the project page itself. `order` sorts them, `featured: true`
+  surfaces one on the home page, `related_publications` pulls entries from
+  `_data/publications.yml` by key.
+
+To add a project, drop a new file in `_projects/`. Nothing else needs editing.
+
 ## Publishing
 
-This repository is intended to publish directly from the `main` branch on GitHub Pages.
+This repository builds with GitHub Actions (`.github/workflows/pages.yml`) so the
+deployed site uses the Jekyll version pinned in the `Gemfile`.
 
 In GitHub:
 
 1. Open `Settings -> Pages`
-2. Choose `Deploy from a branch`
-3. Select `main`
-4. Select `/(root)`
-5. Save
+2. Under `Build and deployment`, set `Source` to `GitHub Actions`
 
-The site should publish at `https://amanuelergogo.github.io/`.
+The site publishes at `https://amanuelergogo.github.io/` on every push to `main`.
