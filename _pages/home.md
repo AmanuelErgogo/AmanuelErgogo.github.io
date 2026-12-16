@@ -38,9 +38,9 @@ permalink: /
     </article>
   </div>
   <article class="hilotel-project">
-    <div class="hilotel-figures">
+    <div class="hilotel-figures hilotel-single">
       <figure><img src="/assets/portfolio/hilotel_experimental_setup_super_bold.webp" alt="Physical robot workspace and virtual environment with labeled pick and place positions" width="1903" height="985" loading="eager" onerror="this.closest('figure').hidden=true"><figcaption>Physical and virtual experimental environments.</figcaption></figure>
-      <figure><img src="/assets/portfolio/diagram_masked.webp" alt="HiLoTEL architecture linking a VR human expert, task execution and learning, physical world and digital twin" width="728" height="284" loading="eager" onerror="this.closest('figure').hidden=true"><figcaption>Human-in-the-loop task execution and learning.</figcaption></figure>
+      
     </div>
     <div class="hilotel-copy"><p class="venue">IEEE VR 2024</p><h3><a href="https://doi.org/10.1109/VRW62533.2024.00137">HiLoTEL</a></h3><p>Human-in-the-loop robot learning and intervention through a digital twin.</p><div class="work-links"><a href="https://doi.org/10.1109/VRW62533.2024.00137">Paper</a><a href="https://github.com/AmanuelErgogo/hilotel">Code</a><a href="https://sites.google.com/view/hilotel/home">Project &amp; video</a></div></div>
   </article>
