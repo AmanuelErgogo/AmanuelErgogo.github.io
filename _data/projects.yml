@@ -1,3 +1,36 @@
+- title: Human-Robot Collaboration Failure Analysis
+  subtitle: HRI 2027 - robot learning and collaborative manipulation
+  description: Evaluating generative visuomotor policies in collaborative manipulation and identifying failure modes that inform more effective, predictable robot behavior.
+  tags:
+    - Robot Learning
+    - Human-Robot Collaboration
+    - Failure Analysis
+  highlights:
+    - Within-subjects study with 32 participants and 288 trials.
+    - Empirical comparison of human-human, ACT, and diffusion policy collaboration.
+    - Open research artifacts and an interactive data explorer.
+  links:
+    - label: Project page
+      url: https://robot-learning-failure-analysis.therarelab.com/
+    - label: Preprint
+      url: https://arxiv.org/abs/2612.19197
+    - label: Data explorer
+      url: https://huggingface.co/spaces/therarelab/hrc-experiment-explorer
+
+- title: VR Robot Control Interface
+  subtitle: Open-source Unity and ROS interface for demonstration collection
+  description: A standalone virtual reality interface for teaching robots using immersive teleoperation and passthrough interaction, tested in simulation and on physical hardware.
+  tags:
+    - Unity
+    - ROS
+    - Teleoperation
+  highlights:
+    - Immersive robot control and demonstration collection.
+    - Integration with simulation and physical robot arms.
+  links:
+    - label: Code
+      url: https://github.com/AmanuelErgogo/vr-robot-control-interface
+
 - title: VERAGMIL
   subtitle: Isaac Sim environment for scooping granular foods - IROS 2025
   description: Built a virtual environment for granular-material manipulation with robot arms and end-effectors, domain randomization, teleoperation support, and integration with imitation and reinforcement learning pipelines.
@@ -12,7 +45,7 @@
     - Turned the work into a paper and video accepted at IROS 2025.
   links:
     - label: Paper
-      url: https://drive.google.com/file/d/16aBBrkRB-6IAwhgMmT54BYqEners67Tk/view?usp=sharing
+      url: https://arxiv.org/abs/2608.18258
 
 - title: HiLoTEL
   subtitle: Human-in-the-loop robot learning through a digital twin - IEEE VR 2024
