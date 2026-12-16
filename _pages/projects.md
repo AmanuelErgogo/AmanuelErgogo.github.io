@@ -7,7 +7,7 @@ permalink: /projects/
 
 <h1>Projects</h1>
 
-<p class="section-copy">Selected research and engineering projects. For reusable research artifacts and code, visit the <a href="/resources/">code and data page</a>.</p>
+<p class="section-copy">Selected research and engineering projects. See the <a href="/">homepage</a> for visual research highlights or <a href="/resources/">code and data</a> for reusable artifacts.</p>
 
 {% for project in site.data.projects %}
 <div class="jumbotron section-card">
