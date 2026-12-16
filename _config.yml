@@ -57,6 +57,7 @@ kramdown:
   parse_block_html: false
 
 exclude:
+  - assets/main.scss
   - Gemfile
   - Gemfile.lock
   - node_modules
