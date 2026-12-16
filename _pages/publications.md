@@ -4,7 +4,7 @@ description: Conference papers, workshop papers and posters by Amanuel Ergogo in
 layout: portfolio
 permalink: /publications/
 ---
-<h1>Publications</h1><p>Conference papers, workshop papers and research posters. For formal citations, use the linked publisher or arXiv records.</p><p><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a> · <a href="{{ '/resources/' | relative_url }}">Code and datasets</a></p>
+<h1>Publications</h1>
 <div class="pub-list">
 {% assign groups = site.data.publications | group_by: "type" %}
 {% for group in groups %}
