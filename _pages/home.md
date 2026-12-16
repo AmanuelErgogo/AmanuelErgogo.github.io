@@ -7,8 +7,8 @@ permalink: /
   <div class="intro-copy">
     <h1 id="intro-name">Amanuel Ergogo</h1>
     <p class="role">Ph.D. student · <a href="https://therarelab.com/people/amanuel-ergogo/">RARE Lab</a> · University of South Florida</p>
-    <p class="mission">Reliable robot learning in shared environments.</p>
-    <p>I study how robots can finish multi-step tasks when a grasp fails, an object moves, or someone else completes part of the work. I work with <a href="https://zhaohanphd.com/">Zhao Han</a> and previously developed healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
+    <p class="mission">Robot learning for reliable long-horizon manipulation.</p>
+    <p>I study how skill failures and interaction-induced changes affect the reliability of learned robot policies in shared environments. My research combines empirical failure analysis, simulation-based evaluation, and adaptive planning for vision–language–action (VLA) models. I work with <a href="https://zhaohanphd.com/">Zhao Han</a> and previously developed healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
     <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
   </div>
   <div class="portrait-wrap"><img class="portrait" src="/assets/portfolio/portrait.jpg" alt="Amanuel Ergogo" width="360" height="360" fetchpriority="high"></div>
@@ -19,7 +19,7 @@ permalink: /
     <div class="feature-copy">
       <p class="venue">ACM/IEEE HRI 2027 · Accepted full paper</p>
       <h3><a href="https://robot-learning-failure-analysis.therarelab.com/">How do learned robot policies perform alongside people?</a></h3>
-      <p>In 288 medication-kitting trials, 32 participants worked with a person or a robot running ACT or Diffusion Policy. We identified six types of collaboration failure, including waiting unnecessarily and retrieving the same item twice.</p>
+      <p>We evaluated ACT and Diffusion Policy in a within-subjects study of human–robot medication kitting (32 participants, 288 trials). Video analysis of 95 events revealed six categories of collaboration failure, including redundant retrieval and capability miscalibration.</p>
       <div class="work-links"><a class="action-main" href="https://robot-learning-failure-analysis.therarelab.com/">Project &amp; results →</a><a href="https://arxiv.org/abs/2612.19197">Paper</a><a href="https://github.com/TheRARELab/robot-learning-failure-analysis">Code &amp; data</a><a href="https://huggingface.co/spaces/therarelab/hrc-experiment-explorer">Data explorer</a></div>
     </div>
     <figure class="feature-figure taxonomy-figure">
