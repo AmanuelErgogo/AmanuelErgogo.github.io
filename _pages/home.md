@@ -9,9 +9,8 @@ permalink: /
     <h1 id="intro-name">Amanuel Ergogo</h1>
     <p class="role">Ph.D. student · <a href="https://therarelab.com/people/amanuel-ergogo/">RARE Lab</a> · University of South Florida</p>
     <p class="mission">Robot learning and human–robot interaction</p>
-    <p>My research focuses on learning from human demonstrations and failure recovery in long-horizon manipulation. I work with reinforcement learning, imitation learning, and vision–language–action (VLA) models.</p>
-    <p>I’ve integrated robot hardware and sensors, developed algorithms for state estimation and perception, and built simulators and Gym environments for custom robots. I’ve also designed VR interfaces to collect human demonstrations and built datasets for robot learning.</p>
-    <p>I deploy policies on physical robots, benchmark their performance, and conduct user studies. I analyse failures to determine when a robot should retry an action, revise its plan, or continue with the next subtask.</p>
+    <p>I study how robots learn manipulation skills from human demonstrations and how reliably they use those skills alongside people. My current research focuses on failure recovery in long-horizon manipulation.</p>
+    <p>I deploy learned policies on physical robots, benchmark them in simulation, and analyse failures in human–robot studies. I use these findings to develop recovery methods for vision–language–action (VLA) systems.</p>
     <p>My PhD advisor is <a href="https://zhaohanphd.com/">Zhao Han</a>. Previously, I worked on healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
     <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
   </div>
@@ -23,7 +22,7 @@ permalink: /
     <div class="feature-copy">
       <p class="venue">ACM/IEEE HRI 2027 · Accepted full paper</p>
       <h3><a href="https://robot-learning-failure-analysis.therarelab.com/">How do learned robot policies perform alongside people?</a></h3>
-      <p>Across 288 medication-kitting trials, human–robot teams were faster on successful trials but completed fewer tasks than pairs of people. We identified six types of collaboration failure, including unnecessary waiting and duplicate retrievals.</p>
+      <p>In 288 medication-kitting trials with 32 participants, human pairs succeeded 99% of the time, compared with 81% for teams using ACT and 75% for those using Diffusion Policy. Human–robot teams were faster on successful trials. We identified six types of collaboration failure.</p>
       <div class="work-links"><a class="action-main" href="https://robot-learning-failure-analysis.therarelab.com/">Project &amp; results →</a><a href="https://arxiv.org/abs/2612.19197">Paper</a><a href="https://github.com/TheRARELab/robot-learning-failure-analysis">Code &amp; data</a><a href="https://huggingface.co/spaces/therarelab/hrc-experiment-explorer">Data explorer</a></div>
     </div>
     <figure class="feature-figure taxonomy-figure">
@@ -50,10 +49,14 @@ permalink: /
   </article>
 </section>
 <section class="section" id="directions"><div class="section-heading"><h2>Research directions</h2><a href="{{ '/research/' | relative_url }}">Research agenda →</a></div><div class="direction-grid">
-  <article><span class="direction-num">01 / Learn</span><h3>Robot learning from people</h3><p>How does the demonstration interface affect what a robot learns?</p></article>
-  <article><span class="direction-num">02 / Evaluate</span><h3>Policy evaluation in shared tasks</h3><p>Where do learned policies break down when robots work alongside people?</p></article>
-  <article><span class="direction-num">03 / Adapt</span><h3>Long-horizon execution</h3><p>When should a robot retry an action, revise its plan, or continue?</p></article>
+  <article><span class="direction-num">01 / Learn</span><h3>Robot learning from people</h3><p>I build VR interfaces and robot learning datasets to study how demonstration quality affects imitation learning.</p></article>
+  <article><span class="direction-num">02 / Evaluate</span><h3>Policy evaluation in shared tasks</h3><p>I combine controlled benchmarks with user studies to identify where policies fail and how people respond.</p></article>
+  <article><span class="direction-num">03 / Adapt</span><h3>Long-horizon execution</h3><p>I investigate how robots can use execution history to decide when to retry an action or revise a plan.</p></article>
 </div></section>
+<section class="section" id="robotics-systems">
+  <div class="section-heading"><h2>Robotics engineering</h2><a href="{{ '/experience/' | relative_url }}">Experience →</a></div>
+  <p>I’ve integrated robot hardware and sensors, developed state estimation and perception algorithms, and built simulators and Gym environments for training custom robots with reinforcement learning.</p>
+</section>
 <section class="section" id="news"><div class="section-heading"><h2>Recent updates</h2></div><dl class="news">
 <dt>Dec 2026</dt><dd><a href="https://arxiv.org/abs/2612.19197">Collaboration performance and failure taxonomy paper</a> accepted to HRI 2027.</dd>
 <dt>May 2026</dt><dd><a href="https://therarelab.com/publications/icra26srra-towards-contextual-robot-intent-explanation-for-hierarchical-visionlanguageaction-collaboration/">Contextual robot intent explanation</a> at the ICRA SRRA workshop.</dd>
