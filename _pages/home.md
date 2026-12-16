@@ -19,13 +19,7 @@ permalink: /
     <div class="feature-copy">
       <p class="venue">ACM/IEEE HRI 2027 · Accepted full paper</p>
       <h3><a href="https://robot-learning-failure-analysis.therarelab.com/">How do learned robot policies perform when collaborating with people?</a></h3>
-      <p>We studied ACT and Diffusion Policy in 288 collaborative manipulation trials with 32 participants. The failure taxonomy reveals where robot behavior breaks down and informs the design of more reliable partners.</p>
-      <div class="results" role="group" aria-label="Task success rates reported in the study">
-        <p class="results-heading">Task success <span>Human–human vs. human–robot</span></p>
-        <div class="result-row"><span>Human–human</span><span class="result-track"><span style="width:99%"></span></span><strong>99%</strong></div>
-        <div class="result-row"><span>ACT</span><span class="result-track"><span style="width:81%"></span></span><strong>81%</strong></div>
-        <div class="result-row"><span>Diffusion</span><span class="result-track"><span style="width:75%"></span></span><strong>75%</strong></div>
-      </div>
+      <p>We studied ACT and Diffusion Policy in 288 collaborative manipulation trials with 32 participants. Despite their strong performance in solo manipulation, both policies showed reduced collaborative performance compared with human–human teams. The failure taxonomy reveals where collaboration breaks down and informs the design of more reliable models for collaborative manipulation.</p>
       <div class="work-links"><a class="action-main" href="https://robot-learning-failure-analysis.therarelab.com/">Project &amp; results →</a><a href="https://arxiv.org/abs/2612.19197">Paper</a><a href="https://github.com/TheRARELab/robot-learning-failure-analysis">Code &amp; data</a><a href="https://huggingface.co/spaces/therarelab/hrc-experiment-explorer">Data explorer</a></div>
     </div>
     <figure class="feature-figure taxonomy-figure">
