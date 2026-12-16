@@ -23,3 +23,5 @@ html{scroll-padding-top:1rem}body{line-height:1.6}p a:not(.primary-link){text-de
 
 /* HiLoTEL paired research figures */
 .hilotel-project{margin-top:1.25rem;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}.hilotel-figures{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;padding:1rem;align-items:center;background:var(--soft)}.hilotel-figures figure{margin:0;min-width:0}.hilotel-figures figure[hidden]{display:none}.hilotel-figures:not(:has(figure:not([hidden]))){display:none}.hilotel-figures img{width:100%;height:auto;object-fit:contain;border-radius:4px}.hilotel-figures figcaption{font-size:.8rem;line-height:1.4;color:var(--muted);margin-top:.45rem}.hilotel-copy{padding:1rem 1.15rem}.hilotel-copy h3{font-size:1.28rem;margin:.15rem 0 .4rem}.hilotel-copy h3 a{color:var(--ink)}.hilotel-copy p:not(.venue){font-size:.94rem;margin:.25rem 0 .4rem}@media(max-width:680px){.hilotel-figures{grid-template-columns:1fr}}
+
+.hilotel-figures.hilotel-single{grid-template-columns:minmax(0,1fr)}.hilotel-single figure{width:100%;max-width:780px;margin-inline:auto}
