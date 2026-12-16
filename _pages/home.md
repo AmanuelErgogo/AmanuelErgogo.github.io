@@ -9,7 +9,8 @@ permalink: /
     <h1 id="intro-name">Amanuel Ergogo</h1>
     <p class="role">Ph.D. student · <a href="https://therarelab.com/people/amanuel-ergogo/">RARE Lab</a> · University of South Florida</p>
     <p class="mission">Robot learning and human–robot interaction</p>
-    <p>I study how robots learn manipulation skills from people and what makes those skills reliable in shared workspaces. I build VR interfaces for collecting demonstrations, study failures in human–robot teams, and develop methods for recovery during long-horizon tasks.</p>
+    <p>I’ve worked across the robotics stack, from integrating robot hardware and sensors to developing state estimation and perception algorithms. I’ve built simulators and Gym environments for custom robots, designed VR interfaces for collecting demonstrations, and created robot learning datasets.</p>
+    <p>My work spans reinforcement learning, imitation learning, and vision–language–action (VLA) models. I deploy policies on physical robots, evaluate them through benchmarks and user studies, and use failure analysis to develop recovery methods for long-horizon manipulation.</p>
     <p>My PhD advisor is <a href="https://zhaohanphd.com/">Zhao Han</a>. Previously, I worked on healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
     <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
   </div>
