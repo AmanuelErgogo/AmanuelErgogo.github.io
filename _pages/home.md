@@ -1,78 +1,39 @@
 ---
-title: "Home"
-layout: homelay
-sitemap: false
+title: Home
+layout: portfolio
 permalink: /
 ---
-
-{% assign member = site.data.pi[0] %}
-
-<div class="jumbotron hero-card">
-  <p class="eyebrow">Robot learning · simulation · teleoperation · sim-to-real</p>
-  <h1 class="hero-title">{{ member.name }}</h1>
-  <p class="hero-lead">PhD student in Computer Science and Engineering at the University of South Florida building robot learning systems across simulation, VR teleoperation, imitation learning, reinforcement learning, and real-robot deployment.</p>
-  <p>My work sits at the intersection of robotics, embodied AI, and human-centered learning systems. I am especially interested in building practical pipelines that connect data collection, simulation, policy training, evaluation, and deployment on physical robots.</p>
-  <div class="link-row">
-    <a class="btn btn-primary" href="{{ '/Resume_AE.pdf' | relative_url }}" target="_blank" rel="noreferrer">Resume</a>
-    <a class="btn btn-outline-primary" href="https://github.com/AmanuelErgogo" target="_blank" rel="noreferrer">GitHub</a>
-    <a class="btn btn-outline-primary" href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/" target="_blank" rel="noreferrer">LinkedIn</a>
-    <a class="btn btn-outline-primary" href="mailto:aergogo@usf.edu">Email</a>
+<section class="intro">
+  <div class="intro-copy">
+    <p class="eyebrow">Robotics · Robot Learning · Human–Robot Collaboration</p>
+    <h1>Amanuel Ergogo</h1>
+    <p class="role">Ph.D. student in Computer Science &amp; Engineering<br><a href="https://www.usf.edu/">University of South Florida</a></p>
+    <p>Hi, I'm Amanuel. I work with <a href="https://zhaohanphd.com/">Prof. Zhao Han</a> on robotic systems that learn, adapt, and collaborate with people. Before joining USF, I spent over two years at the <a href="https://sano.science/">Sano Centre for Computational Medicine</a>, developing assistive robots for healthcare.</p>
+    <p>My research focuses on robot learning and autonomy, human–agent collaboration, and understanding why learned robot policies fail. I am particularly interested in making robots more reliable in shared, real-world tasks.</p>
+    <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">CV / Resume</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a></div>
   </div>
-</div>
-
-## Featured projects
-
-<p class="section-copy">A few projects that best represent the robotics and machine learning work I want this site to emphasize.</p>
-
-{% for project in site.data.projects limit:3 %}
-<div class="jumbotron section-card">
-  <h3>{{ project.title }}</h3>
-  <p class="item-meta">{{ project.subtitle }}</p>
-  <p>{{ project.description }}</p>
-  <div class="tag-row">
-    {% for tag in project.tags %}
-      <span class="tag-pill">{{ tag }}</span>
-    {% endfor %}
-  </div>
-  <ul class="clean-list">
-    {% for highlight in project.highlights %}
-      <li>{{ highlight }}</li>
-    {% endfor %}
-  </ul>
-  {% if project.links.size > 0 %}
-  <div class="link-row">
-    {% for link in project.links %}
-      <a class="btn btn-outline-primary btn-sm" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
-    {% endfor %}
-  </div>
-  {% endif %}
-</div>
-{% endfor %}
-
-## Selected publications
-
-{% for publication in site.data.publications limit:4 %}
-<div class="jumbotron publication-entry">
-  <h4>{{ publication.title }}</h4>
-  <p class="item-meta">{{ publication.venue }} {{ publication.year }} | {{ publication.status }} | {{ publication.note }}</p>
-  <p>{{ publication.authors }}</p>
-  {% if publication.links.size > 0 %}
-  <div class="link-row">
-    {% for link in publication.links %}
-      <a class="btn btn-outline-primary btn-sm" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
-    {% endfor %}
-  </div>
-  {% endif %}
-</div>
-{% endfor %}
-
-## Research direction
-
-<div class="jumbotron section-card">
-  <p>I focus on human-in-the-loop robot learning, simulation-driven manipulation, and explainable embodied AI. The common thread is practical robotics: collect better demonstrations, train more capable policies, inspect their failures, and deploy them on real hardware with fewer surprises.</p>
-  <div class="link-row">
-    <a class="btn btn-outline-primary btn-sm" href="{{ '/research/' | relative_url }}">Research themes</a>
-    <a class="btn btn-outline-primary btn-sm" href="{{ '/experience/' | relative_url }}">Experience</a>
-    <a class="btn btn-outline-primary btn-sm" href="{{ '/projects/' | relative_url }}">All projects</a>
-  </div>
-</div>
+  <div class="portrait-wrap"><img class="portrait" src="/assets/portfolio/portrait.jpg" alt="Amanuel Ergogo" width="240" height="280"><p>Ph.D. researcher · RARE Lab<br>Tampa, Florida</p></div>
+</section>
+<section class="section" id="research">
+  <div class="section-heading"><h2>Selected research</h2><a href="{{ '/publications/' | relative_url }}">All publications &rarr;</a></div>
+  <article class="work">
+    <a class="work-media" href="https://robot-learning-failure-analysis.therarelab.com/"><img src="/assets/portfolio/hrc.jpg" alt="Human–robot collaborative manipulation study" loading="lazy"></a>
+    <div><p class="venue">ACM/IEEE HRI 2027 · Full paper, accepted</p><h3><a href="https://robot-learning-failure-analysis.therarelab.com/">Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models</a></h3><p>How do learned visuomotor policies behave when working alongside people? We compare human–human and human–robot collaboration across 288 trials and characterize failures to guide more reliable collaborative robot learning.</p><div class="work-links"><a href="https://arxiv.org/abs/2612.19197">Paper</a><a href="https://robot-learning-failure-analysis.therarelab.com/">Project</a><a href="https://github.com/TheRARELab/robot-learning-failure-analysis">Code &amp; data</a><a href="https://huggingface.co/spaces/therarelab/hrc-experiment-explorer">Data explorer</a></div></div>
+  </article>
+  <article class="work">
+    <a class="work-media" href="https://amanuelergogo.github.io/VERAGMIL/"><img src="/assets/portfolio/veragmil.jpg" alt="Robot manipulating granular materials in simulation" loading="lazy"></a>
+    <div><p class="venue">IEEE/RSJ IROS 2025</p><h3><a href="https://amanuelergogo.github.io/VERAGMIL/">VERAGMIL: Robot Learning of Contact-Rich Granular Material Manipulation</a></h3><p>A simulation and virtual-reality framework for collecting human demonstrations and training robot policies to manipulate granular materials. The work studies how demonstration interfaces affect learned behavior and generalization.</p><div class="work-links"><a href="https://arxiv.org/abs/2608.18258">Paper</a><a href="https://amanuelergogo.github.io/VERAGMIL/">Project</a><a href="https://github.com/AmanuelErgogo/VERAGMIL">Code</a></div></div>
+  </article>
+  <article class="work">
+    <a class="work-media" href="https://github.com/AmanuelErgogo/vr-robot-control-interface"><img src="/assets/portfolio/vr.png" alt="Virtual reality robot control interface experiment" loading="lazy"></a>
+    <div><p class="venue">IEEE UK &amp; Ireland RAS Chapter · 2023 poster / open-source software</p><h3><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface">VR Robot Control Interface</a></h3><p>A standalone Unity and ROS interface that enables immersive robot teaching through teleoperation and passthrough modes, with support for data collection in simulation and on physical robots.</p><div class="work-links"><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface">Code</a></div></div>
+  </article>
+  <article class="work work-text"><div><p class="venue">IEEE VR 2024</p><h3><a href="https://github.com/AmanuelErgogo/hilotel">HiLoTEL: Human-in-the-Loop Robot Learning through a Digital Twin</a></h3><p>A virtual-reality system for supervising learned robot behaviors and intervening during execution, connecting human corrections to learning after deployment.</p><div class="work-links"><a href="https://github.com/AmanuelErgogo/hilotel">Code</a><a href="https://sano.science/research/hilotel-virtual-reality-robot-interface-based-human-in-the-loop-task-execution-and-learning-in-the-physical-world-through-its-digital-twin/">Project</a></div></div></article>
+</section>
+<section class="section" id="news"><div class="section-heading"><h2>News</h2></div><dl class="news">
+<dt>Dec 2026</dt><dd>Our paper on collaboration performance and failures in generative visuomotor models has been accepted to HRI 2027.</dd>
+<dt>Jun 2025</dt><dd>VERAGMIL accepted to IROS 2025 in Hangzhou, China.</dd>
+<dt>May 2025</dt><dd>Work on embodied-agent intent explanation accepted to the ICRA Workshop on Human-Centered Robot Learning.</dd>
+<dt>2024</dt><dd>Presented HiLoTEL at IEEE VR in Orlando, Florida.</dd>
+<dt>Dec 2023</dt><dd>Standalone VR robot-teaching interface accepted as a poster at the IEEE UK and Ireland RAS Chapter Conference in Sheffield.</dd>
+</dl></section>

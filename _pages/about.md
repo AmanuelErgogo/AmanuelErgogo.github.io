@@ -13,7 +13,7 @@ permalink: /about/
   <div class="row align-items-center">
     <div class="col-md-4 text-center">
       {% if member.photo %}
-        <img src="{{ site.url }}{{ site.baseurl }}/images/{{ member.photo }}" width="100%" style="max-width:250px" alt="{{ member.name }}">
+        <img src="/assets/portfolio/portrait.jpg" width="100%" style="max-width:250px" alt="{{ member.name }}">
       {% else %}
         <div class="profile-placeholder profile-placeholder-large">{{ member.initials }}</div>
       {% endif %}

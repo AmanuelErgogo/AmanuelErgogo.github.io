@@ -1,5 +1,5 @@
 - name: Amanuel Ergogo
-  photo:
+  photo: portfolio/portrait.jpg
   initials: AE
   info: PhD Student, Computer Science and Engineering, University of South Florida
   email: aergogo@usf.edu
@@ -7,8 +7,8 @@
   linkedin: https://www.linkedin.com/in/amanuel-ergogo-9506631a8/
   cv: /Resume_AE.pdf
   summary:
-    - Robotics and machine learning researcher working across robot learning, simulation, teleoperation, imitation learning, reinforcement learning, and sim-to-real deployment.
-    - My work focuses on practical pipelines that connect data collection, simulation, policy training, evaluation, and physical robot execution.
+    - PhD student at the University of South Florida, advised by Professor Zhao Han. Previously spent more than two years developing healthcare robotics at Sano in Poland.
+    - My research focuses on robot learning and autonomy, human-agent collaboration, and understanding failures in learned robot policies.
   education:
     - "Jan 2025 - Present: PhD in Computer Science and Engineering, University of South Florida"
     - "Feb 2020 - Oct 2021: MEng in Control Engineering and Robotics, Wroclaw University of Science and Technology"
