@@ -8,7 +8,7 @@ permalink: /
     <h1 id="intro-name">Amanuel Ergogo</h1>
     <p class="role">Ph.D. student · <a href="https://therarelab.com/people/amanuel-ergogo/">RARE Lab</a> · University of South Florida</p>
     <p class="mission">Reliable robot learning in shared environments.</p>
-    <p>I study how policy failures and interaction-induced changes affect long-horizon robot manipulation. My research spans learning from human demonstrations, evaluating robot policies, and developing methods for execution-grounded adaptation. I work with <a href="https://zhaohanphd.com/">Zhao Han</a> and previously developed healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
+    <p>I study how policy failures affect long-horizon manipulation and how robots adapt when people or other robots move objects, complete subtasks, or change which actions are feasible. My research spans learning from human demonstrations, evaluating robot policies, and developing methods for execution-grounded adaptation. I work with <a href="https://zhaohanphd.com/">Zhao Han</a> and previously developed healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
     <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
   </div>
   <div class="portrait-wrap"><img class="portrait" src="/assets/portfolio/portrait.jpg" alt="Amanuel Ergogo" width="360" height="360" fetchpriority="high"></div>
