@@ -7,7 +7,7 @@ permalink: /about/
 
 {% assign member = site.data.pi[0] %}
 
-## About
+<h1>About</h1>
 
 <div class="jumbotron section-card">
   <div class="row align-items-center">
@@ -34,7 +34,7 @@ permalink: /about/
   </div>
 </div>
 
-## Education
+<h2>Education</h2>
 
 <div class="jumbotron section-card">
   <ul class="clean-list">
@@ -44,7 +44,7 @@ permalink: /about/
   </ul>
 </div>
 
-## Skills
+<h2>Skills</h2>
 
 <div class="row">
   {% for skill in site.data.skills %}

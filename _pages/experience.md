@@ -5,7 +5,7 @@ sitemap: false
 permalink: /experience/
 ---
 
-## Experience
+<h1>Experience</h1>
 
 <p class="section-copy">Research and engineering work spanning robot learning, immersive interfaces, simulation, and real-robot deployment.</p>
 

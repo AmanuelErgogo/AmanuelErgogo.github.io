@@ -1,22 +1,13 @@
 ---
-title: "Research"
-layout: gridlay
-sitemap: false
+title: Research
+description: Research directions in reliable collaborative robot learning, adaptive planning, and human demonstration collection.
+layout: portfolio
 permalink: /research/
 ---
-
-## Research
-
-<p class="section-copy">My current work centers on building practical robot learning systems that can be trained in simulation, shaped by people, and evaluated clearly enough to trust on real hardware.</p>
-
-{% for area in site.data.research_areas %}
-<div class="jumbotron section-card">
-  <h3>{{ area.title }}</h3>
-  <p>{{ area.description }}</p>
-  <ul class="clean-list">
-    {% for highlight in area.highlights %}
-      <li>{{ highlight }}</li>
-    {% endfor %}
-  </ul>
-</div>
-{% endfor %}
+<h1>Research</h1>
+<p class="mission">How can learned robot skills become reliable components of collaborative systems?</p>
+<p>My work spans the robot learning lifecycle: acquiring informative demonstrations, evaluating policies in shared tasks, and adapting execution when the environment or the human partner changes.</p>
+<section class="research-theme"><p class="eyebrow">01 · Evaluate</p><h2>Collaborative robot learning and failure analysis</h2><p>Most manipulation policies are evaluated in solo tasks. I investigate how their behavior changes when people and robots share a workspace, responsibility and task goals. My HRI 2027 work provides empirical evidence and a taxonomy of collaboration failures.</p><div class="work-links"><a href="https://arxiv.org/abs/2612.19197">HRI 2027 paper</a><a href="https://robot-learning-failure-analysis.therarelab.com/">Project</a><a href="https://huggingface.co/spaces/therarelab/hrc-experiment-explorer">Explore data</a></div></section>
+<section class="research-theme"><p class="eyebrow">02 · Adapt</p><h2>Long-horizon collaboration and adaptive execution</h2><p>I am investigating how hierarchical robot systems can coordinate tasks across agents, monitor execution progress, communicate intent, and recover when actions fail or plans change. My current research explores grounding planning decisions in execution context and enabling local repairs and replanning.</p><p>Our public ICRA 2026 workshop work outlines a contextual intent-explanation architecture for hierarchical vision–language–action collaboration.</p><div class="work-links"><a href="https://therarelab.com/publications/icra26srra-towards-contextual-robot-intent-explanation-for-hierarchical-visionlanguageaction-collaboration/">ICRA 2026 workshop paper</a><a href="https://therarelab.com/publications/icra25hcrl-towards-embodied-agent-intent-explanation-in-human-robot-collaboration-act-error-analysis-and-solution-conceptualization/">Earlier ACT intent analysis</a></div></section>
+<section class="research-theme"><p class="eyebrow">03 · Learn</p><h2>Human demonstrations and contact-rich manipulation</h2><p>I develop tools for collecting robot demonstrations and study how interfaces and simulation affect policy performance. VERAGMIL combines granular simulation and VR demonstration collection; my earlier VR interfaces connect human supervision and robot execution in simulated and physical settings.</p><div class="work-links"><a href="https://arxiv.org/abs/2608.18258">VERAGMIL</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface">VR interface</a><a href="https://doi.org/10.1109/VRW62533.2024.00137">HiLoTEL</a></div></section>
+<section class="section"><h2>Collaborate</h2><p>Interested in policy evaluation, human–robot coordination, adaptive planning, or demonstration collection? <a href="mailto:aergogo@usf.edu">Get in touch.</a></p></section>

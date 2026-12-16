@@ -5,9 +5,9 @@ sitemap: false
 permalink: /projects/
 ---
 
-## Projects
+<h1>Projects</h1>
 
-<p class="section-copy">Selected work spanning simulation, teleoperation, imitation learning, reinforcement learning, and real-world robot deployment.</p>
+<p class="section-copy">Selected research and engineering projects. For reusable research artifacts and code, visit the <a href="/resources/">code and data page</a>.</p>
 
 {% for project in site.data.projects %}
 <div class="jumbotron section-card">

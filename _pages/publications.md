@@ -1,28 +1,17 @@
 ---
-title: "Publications"
-layout: gridlay
-sitemap: false
+title: Publications
+description: Conference papers, workshop papers and posters by Amanuel Ergogo in robot learning and human–robot collaboration.
+layout: portfolio
 permalink: /publications/
 ---
-
-## Publications
-
-<p class="section-copy">Selected publications and works in progress related to robot learning, teleoperation, manipulation, and explainable embodied AI.</p>
-
-{% for publication in site.data.publications %}
-<div class="jumbotron publication-entry">
-  <div class="publication-header">
-    <h3>{{ publication.title }}</h3>
-    <span class="date-pill">{{ publication.year }}</span>
-  </div>
-  <p class="item-meta">{{ publication.venue }} | {{ publication.status }} | {{ publication.note }}</p>
-  <p>{{ publication.authors }}</p>
-  {% if publication.links.size > 0 %}
-  <div class="link-row">
-    {% for link in publication.links %}
-      <a class="btn btn-outline-primary btn-sm" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
-    {% endfor %}
-  </div>
-  {% endif %}
-</div>
+<h1>Publications</h1><p>Conference papers, workshop papers and research posters. For formal citations, use the linked publisher or arXiv records.</p><p><a href="https://dblp.org/pid/376/9305.html">DBLP author record</a> · <a href="{{ '/resources/' | relative_url }}">Code and datasets</a></p>
+<div class="pub-list">
+{% assign groups = site.data.publications | group_by: "type" %}
+{% for group in groups %}
+<section class="section"><h2>{{ group.name }}</h2>
+{% for pub in group.items %}
+<article><p class="venue">{{ pub.venue }} {{ pub.year }} · {{ pub.status }}</p><h3>{{ pub.title }}</h3><p class="authors">{{ pub.authors | replace: "Amanuel Ergogo", "<strong>Amanuel Ergogo</strong>" }}</p>{% if pub.summary %}<p>{{ pub.summary }}</p>{% endif %}<div class="work-links">{% for link in pub.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div></article>
 {% endfor %}
+</section>
+{% endfor %}
+</div>
