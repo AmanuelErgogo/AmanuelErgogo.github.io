@@ -7,8 +7,8 @@ permalink: /
   <div class="intro-copy">
     <h1 id="intro-name">Amanuel Ergogo</h1>
     <p class="role">Ph.D. student · <a href="https://therarelab.com/people/amanuel-ergogo/">RARE Lab</a> · University of South Florida</p>
-    <p class="mission">Robot learning for reliable human–robot collaboration.</p>
-    <p>I study how robots learn from people, how learned skills fail, and how robots can adapt during shared tasks. I work with <a href="https://zhaohanphd.com/">Zhao Han</a> and previously developed healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
+    <p class="mission">Reliable robot learning in shared environments.</p>
+    <p>I study how robots can finish multi-step tasks when a grasp fails, an object moves, or someone else completes part of the work. I work with <a href="https://zhaohanphd.com/">Zhao Han</a> and previously developed healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
     <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
   </div>
   <div class="portrait-wrap"><img class="portrait" src="/assets/portfolio/portrait.jpg" alt="Amanuel Ergogo" width="360" height="360" fetchpriority="high"></div>
@@ -19,7 +19,7 @@ permalink: /
     <div class="feature-copy">
       <p class="venue">ACM/IEEE HRI 2027 · Accepted full paper</p>
       <h3><a href="https://robot-learning-failure-analysis.therarelab.com/">How do learned robot policies perform alongside people?</a></h3>
-      <p>We studied ACT and Diffusion Policy in 288 collaborative manipulation trials with 32 participants. Despite their strong performance in solo manipulation, both policies showed reduced collaborative performance. The failure taxonomy reveals where collaboration breaks down and informs the design of more reliable models for collaborative manipulation.</p>
+      <p>In 288 medication-kitting trials, 32 participants worked with a person or a robot running ACT or Diffusion Policy. We identified six types of collaboration failure, including waiting unnecessarily and retrieving the same item twice.</p>
       <div class="work-links"><a class="action-main" href="https://robot-learning-failure-analysis.therarelab.com/">Project &amp; results →</a><a href="https://arxiv.org/abs/2612.19197">Paper</a><a href="https://github.com/TheRARELab/robot-learning-failure-analysis">Code &amp; data</a><a href="https://huggingface.co/spaces/therarelab/hrc-experiment-explorer">Data explorer</a></div>
     </div>
     <figure class="feature-figure taxonomy-figure">
@@ -47,8 +47,8 @@ permalink: /
 </section>
 <section class="section" id="directions"><div class="section-heading"><h2>Research directions</h2><a href="{{ '/research/' | relative_url }}">Research agenda →</a></div><div class="direction-grid">
   <article><span class="direction-num">01 / Learn</span><h3>Robot learning from people</h3><p>Demonstrations, simulation and contact-rich manipulation.</p></article>
-  <article><span class="direction-num">02 / Evaluate</span><h3>Collaborative policy reliability</h3><p>Empirical evaluation, failure analysis and intent explanation.</p></article>
-  <article><span class="direction-num">03 / Adapt</span><h3>Adaptive robot coordination</h3><p>Progress monitoring, recovery and long-horizon collaboration.</p></article>
+  <article><span class="direction-num">02 / Evaluate</span><h3>Policy evaluation in shared tasks</h3><p>Human studies, simulated tasks and failure analysis.</p></article>
+  <article><span class="direction-num">03 / Adapt</span><h3>Long-horizon execution</h3><p>Monitoring progress, recovering from failures and adapting plans.</p></article>
 </div></section>
 <section class="section" id="news"><div class="section-heading"><h2>Recent updates</h2></div><dl class="news">
 <dt>Dec 2026</dt><dd><a href="https://arxiv.org/abs/2612.19197">Collaboration performance and failure taxonomy paper</a> accepted to HRI 2027.</dd>
