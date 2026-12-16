@@ -7,8 +7,8 @@ permalink: /
   <div class="intro-copy">
     <h1 id="intro-name">Amanuel Ergogo</h1>
     <p class="role">Ph.D. student · <a href="https://therarelab.com/people/amanuel-ergogo/">RARE Lab</a> · University of South Florida</p>
-    <p class="mission">Robot learning for reliable long-horizon manipulation.</p>
-    <p>I study how skill failures and interaction-induced changes affect the reliability of learned robot policies in shared environments. My research combines empirical failure analysis, simulation-based evaluation, and adaptive planning for vision–language–action (VLA) models. I work with <a href="https://zhaohanphd.com/">Zhao Han</a> and previously developed healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
+    <p class="mission">Reliable robot learning in shared environments.</p>
+    <p>I study how policy failures and interaction-induced changes affect long-horizon robot manipulation. My research spans learning from human demonstrations, evaluating robot policies, and developing methods for execution-grounded adaptation. I work with <a href="https://zhaohanphd.com/">Zhao Han</a> and previously developed healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
     <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
   </div>
   <div class="portrait-wrap"><img class="portrait" src="/assets/portfolio/portrait.jpg" alt="Amanuel Ergogo" width="360" height="360" fetchpriority="high"></div>
@@ -48,7 +48,7 @@ permalink: /
 <section class="section" id="directions"><div class="section-heading"><h2>Research directions</h2><a href="{{ '/research/' | relative_url }}">Research agenda →</a></div><div class="direction-grid">
   <article><span class="direction-num">01 / Learn</span><h3>Robot learning from people</h3><p>Demonstrations, simulation and contact-rich manipulation.</p></article>
   <article><span class="direction-num">02 / Evaluate</span><h3>Policy evaluation in shared tasks</h3><p>Human studies, simulated tasks and failure analysis.</p></article>
-  <article><span class="direction-num">03 / Adapt</span><h3>Long-horizon execution</h3><p>Monitoring progress, recovering from failures and adapting plans.</p></article>
+  <article><span class="direction-num">03 / Adapt</span><h3>Long-horizon execution</h3><p>Execution monitoring, failure recovery, and online adaptation.</p></article>
 </div></section>
 <section class="section" id="news"><div class="section-heading"><h2>Recent updates</h2></div><dl class="news">
 <dt>Dec 2026</dt><dd><a href="https://arxiv.org/abs/2612.19197">Collaboration performance and failure taxonomy paper</a> accepted to HRI 2027.</dd>
