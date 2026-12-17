@@ -14,6 +14,16 @@ permalink: /projects/
   <h3>{{ project.title }}</h3>
   <p class="item-meta">{{ project.subtitle }}</p>
   <p>{{ project.description }}</p>
+  {% if project.images %}
+  <div class="project-media-grid" aria-label="{{ project.title }} project images">
+    {% for image in project.images %}
+      <figure class="project-media-item{% if forloop.first %} project-media-main{% endif %}">
+        <img src="{{ image.src | relative_url }}" alt="{{ image.alt }}" loading="lazy">
+        {% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}
+      </figure>
+    {% endfor %}
+  </div>
+  {% endif %}
   <div class="tag-row">
     {% for tag in project.tags %}
       <span class="tag-pill">{{ tag }}</span>

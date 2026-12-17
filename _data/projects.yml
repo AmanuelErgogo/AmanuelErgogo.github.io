@@ -91,3 +91,31 @@
     - Deployed policies to hardware and ran transfer experiments.
     - Focused on practical evaluation instead of simulation-only results.
   links: []
+
+- title: Two-Wheeled Self-Balancing Robot
+  subtitle: 2021 - model-based control from simulation to physical prototype
+  description: Designed and built a two-wheeled robot that balances upright using a control law developed from a Simscape Multibody model and deployed to the physical prototype.
+  tags:
+    - Model-Based Control
+    - Simulink
+    - Embedded Systems
+    - Mechatronics
+  images:
+    - src: /assets/portfolio/self-balancing-robot/system-overview.png
+      alt: Development workflow for the self-balancing robot, including controller design, mechanical and electronic construction, and the finished physical prototype.
+      caption: Original project overview and physical prototype.
+    - src: /assets/portfolio/self-balancing-robot/simscape-model.png
+      alt: Simscape Multibody block model of the two-wheeled self-balancing robot.
+      caption: Physical model used for controller design.
+    - src: /assets/portfolio/self-balancing-robot/control-structure.png
+      alt: Control diagram showing PID loops, motor drive, encoders, gyroscope, accelerometer, and Kalman filter feedback.
+      caption: Feedback-control structure.
+  highlights:
+    - Modeled the robot dynamics and controller in MATLAB, Simulink, and Simscape Multibody.
+    - Built the mechanical structure, 3D-printed parts, and integrated electronics.
+    - Combined gyroscope, accelerometer, and encoder feedback with Kalman filtering and PID control.
+  links:
+    - label: Original project archive
+      url: https://sites.google.com/view/amanuel-personal-projects/home?authuser=0
+    - label: Balancing demo
+      url: https://www.youtube.com/watch?v=eHIxdDJoAnc
