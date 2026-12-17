@@ -4,6 +4,9 @@ description: Amanuel Ergogo is a robotics and AI researcher at the University of
 baseurl: ""
 url: "https://amanuelergogo.com"
 
+# Google Analytics 4 measurement ID (looks like G-XXXXXXXXXX). Leave empty to turn analytics off.
+google_analytics_4: ""
+
 affiliation: >
   Amanuel Ergogo<br/>
   PhD Student, Computer Science and Engineering<br/>
