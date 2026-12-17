@@ -5,6 +5,10 @@
     - Robot Learning
     - Human-Robot Collaboration
     - Failure Analysis
+  images:
+    - src: /assets/portfolio/hrc-collaboration.jpg
+      alt: A participant and a robot arm collaborating on a medicine sorting task with two trays and a patient box.
+      caption: Collaborative medicine-handling study setup.
   highlights:
     - Within-subjects study with 32 participants and 288 trials.
     - Empirical comparison of human-human, ACT, and diffusion policy collaboration.
@@ -24,6 +28,10 @@
     - Unity
     - ROS
     - Teleoperation
+  images:
+    - src: /assets/portfolio/vr.png
+      alt: A person using virtual reality controllers to teleoperate a robot arm while viewing the simulated scene on a monitor.
+      caption: VR teleoperation interface connected to a physical robot arm.
   highlights:
     - Immersive robot control and demonstration collection.
     - Integration with simulation and physical robot arms.
@@ -39,6 +47,13 @@
     - Imitation Learning
     - Reinforcement Learning
     - Manipulation
+  images:
+    - src: /assets/portfolio/veragmil.jpg
+      alt: Collage of a simulated robot arm scooping several types of granular food from bowls.
+      caption: VERAGMIL simulation environment and granular-food variations.
+    - src: /assets/portfolio/veragmil-scooping.jpg
+      alt: A simulated robot arm scooping green granular food from a bowl with a spoon.
+      caption: Scooping task in Isaac Sim.
   highlights:
     - Created a simulation workflow for scooping and transport tasks.
     - Supported policy training and evaluation for granular-food manipulation.
@@ -55,6 +70,13 @@
     - HoloLens 2
     - Unity3D
     - Teleoperation
+  images:
+    - src: /assets/portfolio/hilotel_experimental_setup_super_bold.webp
+      alt: HiLoTEL experimental setup showing the physical robot environment alongside its virtual reality digital twin.
+      caption: Physical task environment and corresponding digital twin.
+    - src: /assets/portfolio/diagram_masked.webp
+      alt: HiLoTEL diagram connecting a human expert through task execution and learning to the physical world and digital twin.
+      caption: Human-in-the-loop task execution and learning workflow.
   highlights:
     - Built the data-collection interface for human demonstrations.
     - Integrated multimodal sensing including RGB-D and force data.
@@ -71,6 +93,10 @@
     - Explainability
     - ACT
     - Diffusion Models
+  images:
+    - src: /assets/portfolio/failure-taxonomy.png
+      alt: Annotated examples of collaborative robot failure modes including passive waiting, redundant retrieval, capability miscalibration, and task model uncertainty.
+      caption: Visual taxonomy used to examine collaborative policy failure modes.
   highlights:
     - Designed tasks and datasets for policy evaluation.
     - Trained action-chunking transformer and diffusion-based imitation models.
@@ -86,6 +112,10 @@
     - xArm
     - robomimic
     - Sim-to-real
+  images:
+    - src: /assets/portfolio/hrc.jpg
+      alt: Overhead view of a physical robot arm moving medicine containers between two trays and a patient box.
+      caption: Physical manipulation setup used for real-world policy deployment.
   highlights:
     - Benchmarked imitation and reinforcement learning policies across simulated and real rollouts.
     - Deployed policies to hardware and ran transfer experiments.
@@ -110,6 +140,19 @@
     - src: /assets/portfolio/self-balancing-robot/control-structure.png
       alt: Control diagram showing PID loops, motor drive, encoders, gyroscope, accelerometer, and Kalman filter feedback.
       caption: Feedback-control structure.
+  videos:
+    - title: Self-balancing robot test 1
+      embed_url: https://www.youtube-nocookie.com/embed/eHIxdDJoAnc
+      url: https://www.youtube.com/watch?v=eHIxdDJoAnc
+    - title: Self-balancing robot test 2
+      embed_url: https://www.youtube-nocookie.com/embed/DwmuxPYIgAw
+      url: https://www.youtube.com/watch?v=DwmuxPYIgAw
+    - title: Self-balancing robot test 3
+      embed_url: https://www.youtube-nocookie.com/embed/wox8H3IS-xs
+      url: https://www.youtube.com/watch?v=wox8H3IS-xs
+    - title: Self-balancing robot test 4
+      embed_url: https://www.youtube-nocookie.com/embed/69Zcho9nHjE
+      url: https://www.youtube.com/watch?v=69Zcho9nHjE
   highlights:
     - Modeled the robot dynamics and controller in MATLAB, Simulink, and Simscape Multibody.
     - Built the mechanical structure, 3D-printed parts, and integrated electronics.
