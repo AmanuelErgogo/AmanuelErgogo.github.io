@@ -60,7 +60,7 @@ permalink: /
 </section>
 <section class="section" id="news"><div class="section-heading"><h2>Recent updates</h2></div><dl class="news">
 <dt>Dec 2026</dt><dd><a href="{{ '/publications/' | relative_url }}">Bloom Alpha</a> accepted to the HRI 2027 Interactivity track.</dd>
-<dt>Dec 2026</dt><dd><a href="https://arxiv.org/abs/2612.19197">Collaboration performance and failure taxonomy paper</a> accepted to HRI 2027.</dd>
+<dt>Dec 2026</dt><dd><a href="https://arxiv.org/abs/2612.19197">Collaboration performance and failure taxonomy paper</a> accepted to HRI 2027 (24.8% acceptance rate).</dd>
 <dt>May 2026</dt><dd><a href="https://therarelab.com/publications/icra26srra-towards-contextual-robot-intent-explanation-for-hierarchical-visionlanguageaction-collaboration/">Contextual robot intent explanation</a> at the ICRA SRRA workshop.</dd>
 <dt>2025</dt><dd><a href="https://arxiv.org/abs/2608.18258">VERAGMIL</a> at IROS 2025; embodied-agent intent explanation at the ICRA HCRL workshop.</dd>
 </dl></section>
