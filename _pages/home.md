@@ -12,6 +12,7 @@ permalink: /
     <p>I study how robots learn manipulation skills from human demonstrations and how reliably they use those skills alongside people. My current research focuses on failure recovery in long-horizon manipulation.</p>
     <p>I deploy learned policies on physical robots, benchmark them in simulation, and analyse failures in human–robot studies. I use these findings to develop recovery methods for vision–language–action (VLA) systems.</p>
     <p>My PhD advisor is <a href="https://zhaohanphd.com/">Zhao Han</a>. Previously, I worked on healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
+    <p>RARE Lab datasets and models I contributed to have reached <a href="{{ '/resources/#open-source-impact' | relative_url }}"><strong>55K+ lifetime downloads</strong></a>. Several dataset contributions were used to pretrain <a href="https://arxiv.org/html/2506.01844">SmolVLA</a>.</p>
     <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
   </div>
   <div class="portrait-wrap"><img class="portrait" src="/assets/portfolio/portrait.jpg" alt="Amanuel Ergogo" width="360" height="360" fetchpriority="high"></div>
@@ -58,6 +59,7 @@ permalink: /
   <p>I’ve integrated robot hardware and sensors, developed state estimation and perception algorithms, and built simulators and Gym environments for training custom robots with reinforcement learning.</p>
 </section>
 <section class="section" id="news"><div class="section-heading"><h2>Recent updates</h2></div><dl class="news">
+<dt>Dec 2026</dt><dd><a href="{{ '/publications/' | relative_url }}">Bloom Alpha</a> accepted to the HRI 2027 Interactivity track.</dd>
 <dt>Dec 2026</dt><dd><a href="https://arxiv.org/abs/2612.19197">Collaboration performance and failure taxonomy paper</a> accepted to HRI 2027.</dd>
 <dt>May 2026</dt><dd><a href="https://therarelab.com/publications/icra26srra-towards-contextual-robot-intent-explanation-for-hierarchical-visionlanguageaction-collaboration/">Contextual robot intent explanation</a> at the ICRA SRRA workshop.</dd>
 <dt>2025</dt><dd><a href="https://arxiv.org/abs/2608.18258">VERAGMIL</a> at IROS 2025; embodied-agent intent explanation at the ICRA HCRL workshop.</dd>

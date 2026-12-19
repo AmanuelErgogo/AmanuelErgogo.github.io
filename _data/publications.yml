@@ -2,7 +2,7 @@
   authors: "Amanuel Ergogo, Grant Henderson, Miguel Mateo Osorio Vela, Vidhi Mudaliar, Zhao Han"
   venue: ACM/IEEE HRI
   year: 2027
-  status: Full paper, accepted (24.8% acceptance rate)
+  status: Full paper, accepted
   type: Conference papers
   summary: "A 32-participant study of collaborative manipulation with ACT and Diffusion Policy, identifying six collaboration failure categories and three design priorities."
   links:
@@ -34,6 +34,12 @@
       url: https://amanuelergogo.github.io/VERAGMIL/
     - label: Code
       url: https://github.com/AmanuelErgogo/VERAGMIL
+- title: "Bloom Alpha: A Sociofunctional Robot Platform for Robot Learning and Projected AR"
+  authors: "Amanuel Ergogo, Sakina Rao, Ethan Tsui, Ali Habil, Mark Anjoul, Mahinur Mahi, Yasa Zaheen, Khoa Vo, Rafael Pena, Lanni Selinsky, Khanbaba Fatullayev, Thuc Anh Nguyen, Holden Walford, Kiernan Erlendsson, James Nolan, Ayisha Necholi, Divyamshu Shrestha, Hongdao Meng, Zhao Han"
+  venue: ACM/IEEE HRI
+  year: 2027
+  status: Interactivity demonstration paper, accepted
+  type: Demonstration papers
 - title: "Towards Contextual Robot Intent Explanation for Hierarchical Vision–Language–Action Collaboration"
   authors: "Amanuel Ergogo, Thuc Anh Nguyen, Mark Anjoul, Aarav Jain, Yasa Zaheen, Divyamshu Shrestha, Zhao Han"
   venue: ICRA Workshop on Semantics for Reliable Robot Autonomy
