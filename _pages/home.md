@@ -4,18 +4,35 @@ description: Amanuel Ergogo studies robot learning from demonstrations, human–
 layout: portfolio
 permalink: /
 ---
-<section class="intro intro-v4" aria-labelledby="intro-name">
-  <div class="intro-copy">
+<section class="intro intro-v4 intro-profile" aria-labelledby="intro-name">
+  <div class="intro-identity">
     <h1 id="intro-name">Amanuel Ergogo</h1>
     <p class="role">Ph.D. student · <a href="https://therarelab.com/people/amanuel-ergogo/">RARE Lab</a> · University of South Florida</p>
-    <p class="mission">Robot learning and human–robot interaction</p>
-    <p>I study how robots learn manipulation skills from human demonstrations and how reliably they use those skills alongside people. My current research focuses on failure recovery in long-horizon manipulation.</p>
-    <p>I deploy learned policies on physical robots, benchmark them in simulation, and analyse failures in human–robot studies. I use these findings to develop recovery methods for vision–language–action (VLA) systems.</p>
-    <p>My PhD advisor is <a href="https://zhaohanphd.com/">Zhao Han</a>. Previously, I worked on healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
-    <p>My RARE Lab contributions: <a href="{{ '/resources/#open-source-impact' | relative_url }}"><strong>55K+ dataset and model downloads</strong></a> · <a href="https://arxiv.org/html/2506.01844">SmolVLA</a> pretraining (Hugging Face) · <a href="https://huggingface.co/mcobzarenco/bijou-checkpoints">Bijou VLA</a> training (former CTO of <a href="https://github.com/reinfer">Re:infer</a>, acquired by UiPath) · <a href="https://github.com/chinsengi/depi">DePi</a> training dataset selection (<a href="https://topreward.github.io/webpage/">UW &amp; Ai2 affiliations</a>) · <a href="https://github.com/shoggi211/demodyne">Demodyne</a> independent evaluation.</p>
-    <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
   </div>
   <div class="portrait-wrap"><img class="portrait" src="/assets/portfolio/portrait.jpg" alt="Amanuel Ergogo" width="360" height="360" fetchpriority="high"></div>
+  <div class="intro-bio">
+    <h2 class="mission">Robot learning and human–robot interaction</h2>
+    <p>I study how robots learn manipulation skills from human demonstrations and how reliably they execute long-horizon tasks, including when people or other robots change the environment.</p>
+    <p>My work spans robot data collection, simulation, imitation and reinforcement learning, real-world deployment, benchmarking, and human–robot studies. I use failure analysis to develop adaptive execution and recovery methods for vision–language–action (VLA) systems.</p>
+    <p class="intro-background">Advised by <a href="https://zhaohanphd.com/">Zhao Han</a>. Previously, I worked on healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
+  </div>
+  <div class="intro-adoption">
+    <a class="intro-downloads" href="{{ '/resources/#open-source-impact' | relative_url }}">
+      <strong>55K+</strong>
+      <span>Lifetime dataset &amp; model downloads</span>
+      <small>My RARE Lab contributions</small>
+    </a>
+    <div class="intro-adoption-copy">
+      <div class="intro-adoption-heading"><h3>External adoption and evaluation</h3><a href="{{ '/resources/#downstream-research' | relative_url }}">Details →</a></div>
+      <ul class="intro-adoption-list">
+        <li><a href="https://arxiv.org/html/2506.01844">SmolVLA · Hugging Face</a><span>Model pretraining</span></li>
+        <li><a href="https://huggingface.co/mcobzarenco/bijou-checkpoints">Bijou VLA</a><span>Model training · former Re:infer CTO</span></li>
+        <li><a href="https://github.com/chinsengi/depi">DePi</a><span>Validated training dataset list · UW &amp; Ai2 researcher affiliations</span></li>
+        <li><a href="https://github.com/shoggi211/demodyne">Demodyne</a><span>Independent dataset evaluation</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
 </section>
 <section class="section selected-research" id="research">
   <div class="section-heading"><h2>Selected research</h2><a href="{{ '/publications/' | relative_url }}">All publications →</a></div>
