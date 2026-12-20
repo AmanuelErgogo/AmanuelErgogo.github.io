@@ -26,15 +26,30 @@ html{scroll-padding-top:1rem}body{line-height:1.6}p a:not(.primary-link){text-de
 
 .hilotel-figures.hilotel-single{grid-template-columns:minmax(0,1fr)}.hilotel-single figure{width:100%;max-width:780px;margin-inline:auto}
 
-/* Compact repository impact statistics */
-#open-source-impact{padding-top:.25rem}
-.impact-metrics{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));margin:.35rem 0 0;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.impact-metrics>div{display:flex;flex-direction:column;justify-content:center;gap:.3rem;padding:1.05rem 1.25rem;min-width:0}
-.impact-metrics>div+div{border-left:1px solid var(--line)}
-.impact-metrics dt{font-size:.88rem;color:var(--muted);font-weight:550;line-height:1.35}
-.impact-metrics dd{order:-1;font-weight:750;font-size:clamp(1.7rem,3vw,2.25rem);line-height:1.04;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:0;color:var(--ink)}
-.impact-metrics>div:first-child dd{font-size:clamp(2.05rem,4.5vw,3rem);color:var(--accent)}
-#open-source-impact .impact-source{margin:.65rem 0 .2rem;line-height:1.45}
-#open-source-impact .work-links{margin-top:.15rem}
-#downstream-research{margin-top:1.45rem;margin-bottom:.7rem}
-@media(max-width:680px){.impact-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-metrics>div{padding:.85rem .9rem}.impact-metrics>div:nth-child(3){border-left:0}.impact-metrics>div:nth-child(n+3){border-top:1px solid var(--line)}.impact-metrics dt{font-size:.83rem}}
+/* Repository impact: emphasize downloads and show the composition of the repository total. */
+#open-source-impact{padding-top:.4rem}
+#open-source-impact .impact-metrics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);margin:.55rem 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+#open-source-impact .impact-metrics dl{margin:0}
+#open-source-impact .impact-metrics dt{color:var(--muted);font-size:.92rem;font-weight:550;line-height:1.35}
+#open-source-impact .impact-metrics dd{margin:0;font-weight:750;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#open-source-impact .impact-downloads{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.55rem;padding:clamp(1.25rem,3vw,2rem);background:#edf5f2}
+#open-source-impact .impact-downloads dd{order:-1;font-size:clamp(2.9rem,6vw,4.4rem);color:var(--accent)}
+#open-source-impact .impact-repositories{padding:1.25rem clamp(1.25rem,3vw,2rem);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:.85rem;min-width:0}
+#open-source-impact .impact-total{display:flex;align-items:baseline;gap:.6rem}
+#open-source-impact .impact-total dd{order:-1;font-size:2rem;color:var(--ink)}
+#open-source-impact .impact-composition{display:flex;height:10px;gap:3px;overflow:hidden;border-radius:3px}
+#open-source-impact .impact-composition span:first-child{background:#08766b}
+#open-source-impact .impact-composition span:last-child{background:#60788a}
+#open-source-impact .impact-breakdown{display:flex;justify-content:space-between;gap:1rem}
+#open-source-impact .impact-breakdown>div{display:grid;grid-template-columns:auto auto;align-items:baseline;column-gap:.4rem}
+#open-source-impact .impact-breakdown dd{order:-1;font-size:1.4rem;color:var(--ink)}
+#open-source-impact .impact-breakdown dt::before{content:"";display:inline-block;width:.48rem;height:.48rem;margin-right:.35rem;border-radius:2px;background:#08766b;vertical-align:.12em}
+#open-source-impact .impact-breakdown>div:last-child dt::before{background:#60788a}
+#open-source-impact .impact-source{margin:.8rem 0 .15rem;line-height:1.45}
+#open-source-impact .work-links{margin-top:.1rem}
+#downstream-research{margin-top:1.65rem;margin-bottom:.7rem}
+@media(max-width:600px){
+  #open-source-impact .impact-metrics{grid-template-columns:minmax(0,1fr)}
+  #open-source-impact .impact-downloads{padding:1.25rem}
+  #open-source-impact .impact-repositories{border-left:0;border-top:1px solid var(--line);padding:1.15rem 1.25rem}
+}
