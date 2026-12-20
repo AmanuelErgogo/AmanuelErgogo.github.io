@@ -50,6 +50,7 @@ permalink: /about/
   <ul class="clean-list">
     <li>Peer reviewer: ICRA (2026, 2027), HRI and RO-MAN (2026).</li>
     <li><a href="https://blackinrobotics.org/bir-student-conference-travel">Black in Robotics Student Conference Travel Award</a>, IROS 2025.</li>
+    <li><a href="https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme">NAWA Stefan Banach Scholarship</a>, 2019.</li>
     <li>Undergraduate research mentoring; <a href="https://therarelab.com/news/2025-summer-cra-ur2phd/">CRA UR2PhD Graduate Student Mentorship Training</a>, 2025.</li>
   </ul>
 </div>
