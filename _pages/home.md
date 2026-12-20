@@ -36,6 +36,16 @@ permalink: /
       <figcaption>Six collaboration failure categories.</figcaption>
     </figure>
   </article>
+  <article class="feature feature-secondary">
+    <div class="feature-copy">
+      <p class="venue">ACM/IEEE HRI 2027 · Interactivity demonstration paper, accepted</p>
+      <h3><a href="https://therarelab.com/publications/hri27bloom-alpha-a-sociofunctional-robot-platform-for-robot-learning-and-projected-ar/">Bloom Alpha</a></h3>
+      <p class="card-subtitle">A sociofunctional robot platform for robot learning and projected AR</p>
+      <p>Bloom Alpha combines conversation, two arms that learn manipulation tasks from demonstration, and a head-mounted projector that highlights objects before the robot acts. We demonstrate it in companionship, recipe, and medication-dispensing scenarios.</p>
+      <div class="work-links"><a class="action-main" href="https://therarelab.com/publications/hri27bloom-alpha-a-sociofunctional-robot-platform-for-robot-learning-and-projected-ar/">Project →</a><a href="https://files.therarelab.com/hri27bloomalpha.pdf">Paper</a></div>
+    </div>
+    <figure class="feature-figure"><a class="figure-link" href="https://therarelab.com/publications/hri27bloom-alpha-a-sociofunctional-robot-platform-for-robot-learning-and-projected-ar/" aria-label="Open the Bloom Alpha project page"><img src="https://i0.wp.com/therarelab.com/wp-content/uploads/2026/12/Bloom-Alpha.jpg?w=1600&amp;ssl=1" alt="Bloom Alpha robot with labeled expressive head, forehead camera, chest touchscreen, two arms and wrist cameras, next to panels on embodied social interaction, learned physical interaction and situated communication" width="1600" height="451" loading="lazy"></a></figure>
+  </article>
   <div class="research-grid">
     <article class="research-card">
       <div class="research-image project-clip"><video muted playsinline loop preload="none" tabindex="0" data-autoplay="true" poster="/assets/portfolio/veragmil.jpg" width="1280" height="720" aria-label="VERAGMIL project overview showing robotic scooping and transport of different granular materials"><source src="https://raw.githubusercontent.com/AmanuelErgogo/VERAGMIL/0710bbc2d5b579f736bb13f26a1a81a4e68456b7/docs/assets/veragmil-overview.mp4" type="video/mp4"><a href="https://amanuelergogo.github.io/VERAGMIL/">Watch the project demonstration</a></video></div>
@@ -64,7 +74,7 @@ permalink: /
   <p>I’ve integrated robot hardware and sensors, developed state estimation and perception algorithms, and built simulators and Gym environments for training custom robots with reinforcement learning.</p>
 </section>
 <section class="section" id="news"><div class="section-heading"><h2>Recent updates</h2></div><dl class="news">
-<dt>Dec 2026</dt><dd><a href="{{ '/publications/' | relative_url }}">Bloom Alpha</a> accepted to the HRI 2027 Interactivity track.</dd>
+<dt>Dec 2026</dt><dd><a href="https://therarelab.com/publications/hri27bloom-alpha-a-sociofunctional-robot-platform-for-robot-learning-and-projected-ar/">Bloom Alpha</a> accepted to the HRI 2027 Interactivity track.</dd>
 <dt>Dec 2026</dt><dd><a href="https://arxiv.org/abs/2612.19197">Collaboration performance and failure taxonomy paper</a> accepted to HRI 2027 (24.8% acceptance rate).</dd>
 <dt>May 2026</dt><dd><a href="https://therarelab.com/publications/icra26srra-towards-contextual-robot-intent-explanation-for-hierarchical-visionlanguageaction-collaboration/">Contextual robot intent explanation</a> at the ICRA SRRA workshop.</dd>
 <dt>2025</dt><dd><a href="https://arxiv.org/abs/2608.18258">VERAGMIL</a> at IROS 2025; embodied-agent intent explanation at the ICRA HCRL workshop.</dd>

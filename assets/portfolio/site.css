@@ -97,7 +97,11 @@ pre{max-width:100%;overflow:auto}
 .feature h3 a,.research-card h3 a,.hilotel-copy h3 a{color:var(--ink)}
 .feature h3 a:hover,.research-card h3 a:hover,.hilotel-copy h3 a:hover{color:var(--green)}
 .feature-figure{margin:28px 0 0}
-.taxonomy-media{display:block;overflow:hidden;border:1px solid var(--rule);border-radius:2px;background:#fff}
+.taxonomy-media,.figure-link{display:block;overflow:hidden;border:1px solid var(--rule);border-radius:2px;background:#fff}
+.feature+.feature{margin-top:36px;padding-top:36px;border-top:1px solid var(--rule)}
+.feature-secondary .feature-copy h3{font-size:1.3125rem;line-height:1.25}
+.feature-secondary .venue{margin:.3rem 0 .6rem}
+.feature-secondary .feature-figure{margin-top:20px}
 .feature-figure img{width:100%;height:auto}
 figcaption{font-size:.875rem;line-height:1.45;color:var(--muted);margin-top:.55rem}
 

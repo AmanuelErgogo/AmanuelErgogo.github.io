@@ -40,6 +40,12 @@
   year: 2027
   status: Interactivity demonstration paper, accepted
   type: Demonstration papers
+  summary: "A robot that combines conversation, two arms that learn manipulation tasks from demonstration, and a head-mounted projector that highlights objects before it acts."
+  links:
+    - label: PDF
+      url: https://files.therarelab.com/hri27bloomalpha.pdf
+    - label: Project
+      url: https://therarelab.com/publications/hri27bloom-alpha-a-sociofunctional-robot-platform-for-robot-learning-and-projected-ar/
 - title: "Towards Contextual Robot Intent Explanation for Hierarchical Vision–Language–Action Collaboration"
   authors: "Amanuel Ergogo, Thuc Anh Nguyen, Mark Anjoul, Aarav Jain, Yasa Zaheen, Divyamshu Shrestha, Zhao Han"
   venue: ICRA Workshop on Semantics for Reliable Robot Autonomy
