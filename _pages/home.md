@@ -17,20 +17,8 @@ permalink: /
     <p class="intro-background">Advised by <a href="https://zhaohanphd.com/">Zhao Han</a>. Previously, I worked on healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
   </div>
   <div class="intro-adoption">
-    <a class="intro-downloads" href="{{ '/resources/#open-source-impact' | relative_url }}">
-      <strong>55K+</strong>
-      <span>Lifetime dataset &amp; model downloads</span>
-      <small>My RARE Lab contributions</small>
-    </a>
-    <div class="intro-adoption-copy">
-      <div class="intro-adoption-heading"><h3>External adoption and evaluation</h3><a href="{{ '/resources/#downstream-research' | relative_url }}">Details →</a></div>
-      <ul class="intro-adoption-list">
-        <li><a href="https://arxiv.org/html/2506.01844">SmolVLA · Hugging Face</a><span>Model pretraining</span></li>
-        <li><a href="https://huggingface.co/mcobzarenco/bijou-checkpoints">Bijou VLA</a><span>Model training · former Re:infer CTO</span></li>
-        <li><a href="https://github.com/chinsengi/depi">DePi</a><span>Validated training dataset list · UW &amp; Ai2 researcher affiliations</span></li>
-        <li><a href="https://github.com/shoggi211/demodyne">Demodyne</a><span>Independent dataset evaluation</span></li>
-      </ul>
-    </div>
+    <p>My RARE Lab contributions: <a href="{{ '/resources/#open-source-impact' | relative_url }}"><strong>55K+ lifetime dataset &amp; model downloads</strong></a></p>
+    <p>External adoption &amp; evaluation: <a href="https://arxiv.org/html/2506.01844">SmolVLA</a> pretraining (Hugging Face) · <a href="https://huggingface.co/mcobzarenco/bijou-checkpoints">Bijou VLA</a> training · <a href="https://github.com/chinsengi/depi">DePi</a> dataset selection · <a href="https://github.com/shoggi211/demodyne">Demodyne</a> independent evaluation.</p>
   </div>
   <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
 </section>
