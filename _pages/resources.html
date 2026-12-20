@@ -7,16 +7,44 @@ permalink: /resources/
 <h1>Code &amp; data</h1>
 <section class="research-theme" id="open-source-impact">
   <h2>Open-source impact</h2>
+  <p>I collect robot manipulation demonstrations, train and evaluate policies, and release datasets and model checkpoints through the RARE Lab at the University of South Florida.</p>
   <p><strong>55,374 lifetime downloads</strong> across 103 RARE Lab repositories I contributed to (74 datasets and 29 models).</p>
-  <p class="item-meta"><small>Hugging Face Hub snapshot, December 19, 2026.</small></p>
-  <h3>Downstream research use</h3>
-  <ul>
-    <li><strong><a href="https://huggingface.co/lerobot/smolvla_base">SmolVLA</a> — Hugging Face (LeRobot):</strong> A 450M-parameter open-source vision-language-action (VLA) model for affordable robot manipulation. Four contributed dataset entries (pick-and-place and medication dispensing) among 481 community datasets selected for pretraining (<a href="https://arxiv.org/html/2506.01844">paper, Appendix A.1</a>).</li>
-    <li><strong><a href="https://huggingface.co/mcobzarenco/bijou-checkpoints">Bijou VLA</a> — Marius Cobzarenco:</strong> Former CTO of <a href="https://seedcamp.com/views/the-power-of-the-seedcamp-nation-reinfer-joins-forces-with-uipath-to-help-customers-supercharge-their-digital-transformation-efforts/">Re:infer, a UCL AI spinout acquired by UiPath</a>. His personal project uses Gemma and flow matching for SO-100/101 robot control. Four contributed dataset entries included in the documented training mixture of the <a href="https://huggingface.co/mcobzarenco/bijou-checkpoints/tree/main/bijou_community_v1v2_20k_ddp4/step_010000">10K-step</a> and <a href="https://huggingface.co/mcobzarenco/bijou-checkpoints/tree/main/bijou_community_v1v2v3_20k_ddp4/step_040000">40K-step</a> released checkpoints.</li>
-    <li><strong><a href="https://github.com/chinsengi/depi">DePi</a> — Shirui Chen:</strong> Robot learning researcher with University of Washington and Allen Institute for AI affiliations on <a href="https://topreward.github.io/webpage/">TOPReward</a>. A π0-based training project for SO-100 robot manipulation; 10 RARE Lab datasets in its <a href="https://github.com/chinsengi/depi/blob/4d5fbfa2b61abda9c0a505aaf655db6eda1232e1/data_ids/dataset_list_valid.json">validated 1,476-dataset training manifest</a>. <a href="https://huggingface.co/sengi/DePi0">DePi0 model released</a>; checkpoint-specific dataset use not verified.</li>
-    <li><strong><a href="https://github.com/shoggi211/demodyne">Demodyne</a> — GitHub maintainer shoggi211:</strong> Open-source robot dynamics and demonstration-quality analysis project. Three RARE Lab datasets analyzed (66 episodes, 25,596 frames), with public results for <a href="https://github.com/shoggi211/demodyne/blob/d19e28decdba809b6f049b9f96f60c2bd5bab00f/experiments/results/census_final/therarelab__hh_p9.json">human–human trials</a>, <a href="https://github.com/shoggi211/demodyne/blob/d19e28decdba809b6f049b9f96f60c2bd5bab00f/experiments/results/census_final/therarelab__eval_act_med_dis_60E_90k_4.json">ACT evaluation</a> and <a href="https://github.com/shoggi211/demodyne/blob/d19e28decdba809b6f049b9f96f60c2bd5bab00f/experiments/results/census_final/therarelab__medkit_bottle_pickplace_so100.json">medication kitting</a>.</li>
-  </ul>
-  <div class="work-links"><a href="https://huggingface.co/therarelab">RARE Lab on Hugging Face</a><a href="https://huggingface.co/api/datasets?author=therarelab&amp;expand%5B%5D=downloadsAllTime&amp;limit=200">Dataset statistics</a><a href="https://huggingface.co/api/models?author=therarelab&amp;expand%5B%5D=downloadsAllTime&amp;limit=200">Model statistics</a></div>
+  <p class="item-meta"><small>Hugging Face Hub, December 19, 2026. Cumulative downloads, not unique users.</small></p>
+  <div class="work-links"><a href="https://huggingface.co/therarelab">RARE Lab repositories</a><a href="https://huggingface.co/api/datasets?author=therarelab&amp;expand%5B%5D=downloadsAllTime&amp;limit=200">Dataset statistics</a><a href="https://huggingface.co/api/models?author=therarelab&amp;expand%5B%5D=downloadsAllTime&amp;limit=200">Model statistics</a></div>
+  <div class="research-grid" role="group" aria-label="Documented downstream research and dataset inclusion">
+    <article class="research-card">
+      <div class="research-card-copy">
+        <h3>SmolVLA · Hugging Face</h3>
+        <p class="card-subtitle">Model pretraining · 4 dataset entries</p>
+        <p>Hugging Face’s LeRobot team developed a 450M-parameter open-source model for controlling robots from images and language. Four of my contributed pick-and-place and medication-dispensing dataset entries were among 481 community datasets selected for pretraining.</p>
+        <div class="work-links"><a href="https://huggingface.co/lerobot/smolvla_base">Released model</a><a href="https://arxiv.org/html/2506.01844">Paper (Appendix A.1)</a></div>
+      </div>
+    </article>
+    <article class="research-card">
+      <div class="research-card-copy">
+        <h3>Bijou VLA · Marius Cobzarenco</h3>
+        <p class="card-subtitle">Checkpoint training mixture · 4 dataset entries</p>
+        <p>Gemma-based vision-language-action model for SO-100/101 robot arms, developed as a personal project by the former CTO of <a href="https://seedcamp.com/views/the-power-of-the-seedcamp-nation-reinfer-joins-forces-with-uipath-to-help-customers-supercharge-their-digital-transformation-efforts/">Re:infer (a University College London AI spinout acquired by UiPath)</a>. Four contributed dataset entries are documented in the training configurations of two released checkpoints.</p>
+        <div class="work-links"><a href="https://huggingface.co/mcobzarenco/bijou-checkpoints">Model card</a><a href="https://huggingface.co/mcobzarenco/bijou-checkpoints/raw/main/bijou_community_v1v2_20k_ddp4/step_010000/bijou_config.json">10K-step config</a><a href="https://huggingface.co/mcobzarenco/bijou-checkpoints/raw/main/bijou_community_v1v2v3_20k_ddp4/step_040000/bijou_config.json">40K-step config</a></div>
+      </div>
+    </article>
+    <article class="research-card">
+      <div class="research-card-copy">
+        <h3>Demodyne</h3>
+        <p class="card-subtitle">Dataset analysis · 3 datasets</p>
+        <p>Open-source robot dynamics and data-integrity analysis project maintained by GitHub user shoggi211. Published joint-dynamics fitting and demonstration-quality analyses for three RARE Lab datasets (66 episodes, 25,596 frames).</p>
+        <div class="work-links"><a href="https://github.com/shoggi211/demodyne">Project</a><a href="https://github.com/shoggi211/demodyne/blob/d19e28decdba809b6f049b9f96f60c2bd5bab00f/experiments/results/census_final/therarelab__hh_p9.json">Human–human data</a><a href="https://github.com/shoggi211/demodyne/blob/d19e28decdba809b6f049b9f96f60c2bd5bab00f/experiments/results/census_final/therarelab__eval_act_med_dis_60E_90k_4.json">ACT evaluation</a><a href="https://github.com/shoggi211/demodyne/blob/d19e28decdba809b6f049b9f96f60c2bd5bab00f/experiments/results/census_final/therarelab__medkit_bottle_pickplace_so100.json">Medication kitting</a></div>
+      </div>
+    </article>
+    <article class="research-card">
+      <div class="research-card-copy">
+        <h3>DePi · Shirui Chen</h3>
+        <p class="card-subtitle">Training manifest · 10 datasets listed</p>
+        <p>π0-based robot manipulation project by the first author of <a href="https://topreward.github.io/webpage/">TOPReward</a> (University of Washington and Allen Institute for AI affiliations on that research). Ten RARE Lab datasets appear in DePi’s validated 1,476-entry training dataset list. A model is released; its exact training inputs are not verified.</p>
+        <div class="work-links"><a href="https://github.com/chinsengi/depi">Project</a><a href="https://huggingface.co/sengi/DePi0">Released model</a><a href="https://github.com/chinsengi/depi/blob/4d5fbfa2b61abda9c0a505aaf655db6eda1232e1/data_ids/dataset_list_valid.json">Dataset manifest</a></div>
+      </div>
+    </article>
+  </div>
 </section>
 <div class="resources">
 <article><p class="venue">Collaborative policy evaluation · HRI 2027</p><h2>Human–robot collaboration failure analysis</h2><p>Study artifacts, robot-learning models and data resources for investigating collaboration performance, failures and design implications.</p><div class="work-links"><a href="https://github.com/TheRARELab/robot-learning-failure-analysis">Repository</a><a href="https://huggingface.co/spaces/therarelab/hrc-experiment-explorer">Interactive data explorer</a><a href="https://huggingface.co/therarelab">Lab datasets &amp; models</a><a href="https://arxiv.org/abs/2612.19197">Cite the paper</a></div><p class="status">Some datasets may require access approval; follow the individual dataset terms.</p></article>
