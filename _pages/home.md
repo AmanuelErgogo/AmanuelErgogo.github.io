@@ -18,7 +18,7 @@ permalink: /
   </div>
   <div class="intro-adoption">
     <p><strong>Dataset and model downloads:</strong> <a href="{{ '/resources/#open-source-impact' | relative_url }}">55K+</a></p>
-    <p><strong>Verified External adoption &amp; evaluation:</strong> <a href="https://arxiv.org/html/2506.01844">SmolVLA</a> pretraining (Hugging Face) · <a href="https://huggingface.co/mcobzarenco/bijou-checkpoints">Bijou VLA</a> training · <a href="https://github.com/chinsengi/depi">DePi</a> dataset selection · <a href="https://github.com/shoggi211/demodyne">Demodyne</a> independent evaluation.</p>
+    <p><strong>Verified External adoption &amp; evaluation:</strong> <a href="https://arxiv.org/html/2506.01844">SmolVLA</a> pretraining (Hugging Face) · <a href="https://huggingface.co/mcobzarenco/bijou-checkpoints">Bijou VLA</a> training (former CTO of <a href="https://github.com/reinfer">Re:infer</a>, acquired by UiPath) · <a href="https://github.com/chinsengi/depi">DePi</a> training dataset selection (<a href="https://topreward.github.io/webpage/">UW &amp; Ai2 affiliations</a>) · <a href="https://github.com/shoggi211/demodyne">Demodyne</a> independent evaluation.</p>
   </div>
   <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
 </section>
