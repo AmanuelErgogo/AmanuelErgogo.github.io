@@ -1,6 +1,6 @@
 ---
 title: Home
-description: Amanuel Ergogo studies robot learning from demonstrations, human–robot interaction, and failure recovery in robotic manipulation at the University of South Florida.
+description: Amanuel Ergogo researches robot learning, human–robot interaction, and reliable long-horizon manipulation at the University of South Florida.
 layout: portfolio
 permalink: /
 ---
@@ -12,8 +12,8 @@ permalink: /
   <div class="portrait-wrap"><img class="portrait" src="/assets/portfolio/portrait.jpg" alt="Amanuel Ergogo" width="360" height="360" fetchpriority="high"></div>
   <div class="intro-bio">
     <h2 class="mission">Robot learning and human–robot interaction</h2>
-    <p>I study how robots learn manipulation skills from human demonstrations and how reliably they execute long-horizon tasks, including when people or other robots change the environment.</p>
-    <p>My work spans robot data collection, simulation, imitation and reinforcement learning, real-world deployment, benchmarking, and human–robot studies. I use failure analysis to develop adaptive execution and recovery methods for vision–language–action (VLA) systems.</p>
+    <p>My research focuses on reliable long-horizon robot manipulation, with an emphasis on the failure modes of learned policies in dynamic, interactive environments. I develop adaptive execution and failure recovery methods for vision–language–action (VLA) systems.</p>
+    <p>My work spans robot learning datasets, simulation environments, imitation and reinforcement learning, real-world policy deployment, benchmarking, and human–robot studies.</p>
     <p class="intro-background">Advised by <a href="https://zhaohanphd.com/">Zhao Han</a>. Previously, I worked on healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
   </div>
   <div class="intro-adoption">
