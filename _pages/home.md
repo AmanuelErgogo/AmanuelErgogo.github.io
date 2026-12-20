@@ -17,8 +17,8 @@ permalink: /
     <p class="intro-background">Advised by <a href="https://zhaohanphd.com/">Zhao Han</a>. Previously, I worked on healthcare robotics at <a href="https://sano.science/">Sano</a> in Poland.</p>
   </div>
   <div class="intro-adoption">
-    <p>My RARE Lab contributions: <a href="{{ '/resources/#open-source-impact' | relative_url }}"><strong>55K+ lifetime dataset &amp; model downloads</strong></a></p>
-    <p>External adoption &amp; evaluation: <a href="https://arxiv.org/html/2506.01844">SmolVLA</a> pretraining (Hugging Face) · <a href="https://huggingface.co/mcobzarenco/bijou-checkpoints">Bijou VLA</a> training · <a href="https://github.com/chinsengi/depi">DePi</a> dataset selection · <a href="https://github.com/shoggi211/demodyne">Demodyne</a> independent evaluation.</p>
+    <p><strong>Dataset and model downloads:</strong> <a href="{{ '/resources/#open-source-impact' | relative_url }}">55K+</a></p>
+    <p><strong>Verified External adoption &amp; evaluation:</strong> <a href="https://arxiv.org/html/2506.01844">SmolVLA</a> pretraining (Hugging Face) · <a href="https://huggingface.co/mcobzarenco/bijou-checkpoints">Bijou VLA</a> training · <a href="https://github.com/chinsengi/depi">DePi</a> dataset selection · <a href="https://github.com/shoggi211/demodyne">Demodyne</a> independent evaluation.</p>
   </div>
   <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Download CV</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
 </section>
