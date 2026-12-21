@@ -121,6 +121,7 @@ figcaption{font-size:.875rem;line-height:1.45;color:var(--muted);margin-top:.55r
 
 .work-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.3rem;margin-top:.35rem}
 .work-links a{display:inline-flex;align-items:center;min-height:36px;font-weight:600;font-size:.97rem}
+.link-icon{margin-right:.35em}
 
 /* Research directions */
 .direction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
