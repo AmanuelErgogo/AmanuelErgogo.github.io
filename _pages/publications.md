@@ -6,12 +6,7 @@ permalink: /publications/
 ---
 <h1>Publications</h1>
 <div class="pub-list">
-{% assign groups = site.data.publications | group_by: "type" %}
-{% for group in groups %}
-<section class="section"><h2>{{ group.name }}</h2>
-{% for pub in group.items %}
-<article><p class="venue">{{ pub.venue }} {{ pub.year }} · {{ pub.status }}</p><h3>{{ pub.title }}</h3><p class="authors">{{ pub.authors | replace: "Amanuel Ergogo", "<strong>Amanuel Ergogo</strong>" }}</p>{% if pub.summary %}<p>{{ pub.summary }}</p>{% endif %}<div class="work-links">{% for link in pub.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div></article>
-{% endfor %}
-</section>
+{% for pub in site.data.publications %}
+<article><p class="venue">{{ pub.venue }} {{ pub.year }} · {{ pub.status }}</p><h2>{{ pub.title }}</h2><p class="authors">{{ pub.authors | replace: "Amanuel Ergogo", "<strong>Amanuel Ergogo</strong>" }}</p>{% if pub.summary %}<p>{{ pub.summary }}</p>{% endif %}<div class="work-links">{% for link in pub.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</div></article>
 {% endfor %}
 </div>
