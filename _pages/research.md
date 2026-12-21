@@ -3,6 +3,7 @@ title: Research
 description: Robot learning, long-horizon manipulation, failure recovery and evaluation in shared environments.
 layout: portfolio
 permalink: /research/
+published: false
 ---
 <h1>Research</h1>
 <p class="mission">What makes learned manipulation skills reliable in practice?</p>
