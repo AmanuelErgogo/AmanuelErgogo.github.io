@@ -98,7 +98,7 @@ pre{max-width:100%;overflow:auto}
 .feature h3 a:hover,.research-card h3 a:hover,.hilotel-copy h3 a:hover{color:var(--green)}
 .feature-figure{margin:28px 0 0}
 .taxonomy-media,.figure-link{display:block;overflow:hidden;border:1px solid var(--rule);border-radius:2px;background:#fff}
-.feature+.feature{margin-top:36px;padding-top:36px;border-top:1px solid var(--rule)}
+.feature+.feature,.research-grid+.feature{margin-top:36px;padding-top:36px;border-top:1px solid var(--rule)}
 .feature-secondary .feature-copy h3{font-size:1.3125rem;line-height:1.25}
 .feature-secondary .venue{margin:.3rem 0 .6rem}
 .feature-secondary .feature-figure{margin-top:20px}
@@ -159,7 +159,7 @@ h4{font-size:1.0625rem;margin:0 0 .6rem}
 .pub-list{border-top:1px solid var(--rule);padding-top:32px}
 .pub-list article{display:flex;flex-direction:column;padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--rule)}
 .pub-list article:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-.pub-list h2{order:-2;font-size:1.1875rem;line-height:1.3;max-width:42em}
+.pub-list h3{order:-2;font-size:1.1875rem;line-height:1.3;max-width:42em}
 .pub-list .authors{order:-1;max-width:50em;font-size:.94rem;line-height:1.5;color:var(--ink-2);margin:.4rem 0 0}
 .pub-list .venue{margin:.2rem 0 .6rem}
 .pub-list article>p:not(.venue):not(.authors){max-width:40em;color:var(--ink-2)}
@@ -259,3 +259,30 @@ h4{font-size:1.0625rem;margin:0 0 .6rem}
 @media(max-width:389px){
   .site-header nav{gap:0 .8rem;font-size:.9rem}
 }
+
+.intro-bio{margin-top:22px}
+.intro-adoption{margin-top:18px;padding-top:14px}
+.intro .contact-links{margin-top:14px}
+.intro-adoption p,.project-detail p,.section-card p,.project-detail li{max-width:43em}
+.project-index{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-bottom:2rem}
+.project-detail{scroll-margin-top:1rem}
+.project-detail h2{font-size:1.5rem;margin-bottom:.35rem}
+.project-detail .clean-list{margin-bottom:1rem}
+.featured-data{margin-top:2rem;padding-top:2rem;border-top:1px solid var(--rule)}
+.skill-list{display:grid;grid-template-columns:13rem minmax(0,1fr);max-width:50em;gap:1rem}
+.skill-list dt{font-weight:600}
+.skill-list dd{margin:0}
+.citation{margin-top:.5rem;min-width:0}
+.citation summary{cursor:pointer;color:var(--green);font-weight:600;font-size:.97rem}
+.citation pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--plate);padding:1rem;font-size:.85rem}
+.citation button{background:white;font:inherit;cursor:pointer;margin-right:.65rem}
+.citation span{font-size:.9rem}
+@media(max-width:860px){.nav-wrap{padding:.8rem 0 .25rem;gap:.2rem 1rem}.site-header nav{gap:0 1rem}.skill-list{display:block}.skill-list dd{margin:.25rem 0 1rem}}
+@media(max-width:560px){.site-header nav{gap:0 .8rem;font-size:.9rem}.site-header nav a{min-height:34px}.project-detail h2{font-size:1.28rem}.site-main>h2{margin-top:2rem}.work-links{gap:0 1rem}}
+@media(max-width:700px){
+ .nav-wrap{position:relative;display:block;padding-top:1rem}
+ .site-header nav{margin-top:.45rem;justify-content:space-between;gap:0 .5rem}
+ .site-header nav .nav-cv{position:absolute;right:0;top:.55rem}
+ .intro .contact-links{gap:.15rem 1rem}
+}
+@media(max-width:375px){.site-header nav{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:1.5rem}}

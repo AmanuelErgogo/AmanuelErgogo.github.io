@@ -9,24 +9,29 @@ permalink: /resources/
   <div class="impact-metrics" aria-label="Open-source repository statistics">
     <dl class="impact-downloads">
       <dt>Lifetime downloads</dt>
-      <dd data-hub="downloads">55,038</dd>
+      <dd data-hub="downloads">56,446</dd>
     </dl>
     <div class="impact-repositories">
       <dl class="impact-total">
         <dt>Repositories</dt>
-        <dd data-hub="repositories">94</dd>
+        <dd data-hub="repositories">95</dd>
       </dl>
       <div class="impact-composition" aria-hidden="true">
-        <span data-hub-bar="datasets" style="flex:74"></span><span data-hub-bar="models" style="flex:20"></span>
+        <span data-hub-bar="datasets" style="flex:74"></span><span data-hub-bar="models" style="flex:21"></span>
       </div>
       <dl class="impact-breakdown">
         <div><dt>Datasets</dt><dd data-hub="datasets">74</dd></div>
-        <div><dt>Models</dt><dd data-hub="models">20</dd></div>
+        <div><dt>Models</dt><dd data-hub="models">21</dd></div>
       </dl>
     </div>
   </div>
-  <p class="item-meta impact-source"><small>Dataset and model contributions and their downloads as of <span data-hub="date">December 19, 2026</span>.</small></p>
+  <p class="item-meta impact-source"><small>Public RARE Lab datasets and models with at least 50 lifetime downloads each, as of <span data-hub="date">December 22, 2026</span>.</small></p>
   <div class="work-links"><a href="https://huggingface.co/therarelab">RARE Lab repositories</a><a href="https://huggingface.co/api/datasets?author=therarelab&amp;expand%5B%5D=downloadsAllTime&amp;limit=200">Dataset statistics</a><a href="https://huggingface.co/api/models?author=therarelab&amp;expand%5B%5D=downloadsAllTime&amp;limit=200">Model statistics</a></div>
+  <div class="featured-data" id="medication-kitting">
+    <h2>Medication-kitting dataset and policies</h2>
+    <p>The LeRobot dataset contains 602 demonstrations recorded on SO100 and SO101 arms. Use the released checkpoints to run ACT or Diffusion Policy.</p>
+    <div class="work-links"><a href="https://huggingface.co/datasets/therarelab/medication_kitting_so100_so101_602">Dataset</a><a href="https://huggingface.co/therarelab/act_medication_kitting_602">ACT checkpoint</a><a href="https://huggingface.co/therarelab/diffusion_policy_medication_kitting_602">Diffusion Policy checkpoint</a><a href="https://github.com/TheRARELab/robot-learning-failure-analysis#policy-checkpoints">Loading instructions</a></div>
+  </div>
   <h2 id="downstream-research">Notable uses by others</h2>
   <ul>
     <li><strong>Hugging Face used my dataset contributions to pretrain <a href="https://huggingface.co/lerobot/smolvla_base">SmolVLA</a></strong>, its 450M-parameter open-source vision-language-action model for robot manipulation (among 481 selected datasets; <a href="https://arxiv.org/html/2506.01844">paper, Appendix A.1</a>).</li>
@@ -37,9 +42,9 @@ permalink: /resources/
   </ul>
 </section>
 <div class="resources">
-<article><p class="venue">Collaborative policy evaluation · HRI 2027</p><h2>Human–robot collaboration failure analysis</h2><p>Study artifacts, robot-learning models and datasets for investigating collaboration performance, failures and design implications.</p><div class="work-links"><a href="https://github.com/TheRARELab/robot-learning-failure-analysis">Repository</a><a href="https://huggingface.co/spaces/therarelab/hrc-experiment-explorer">Interactive data explorer</a><a href="https://huggingface.co/therarelab">Lab datasets &amp; models</a><a href="https://arxiv.org/abs/2612.19197">Cite the paper</a></div></article>
-<article><p class="venue">Simulation and imitation learning · IROS 2025</p><h2>VERAGMIL</h2><p>Granular-material simulation, demonstration collection and imitation-learning benchmarking for scooping and transport tasks.</p><div class="work-links"><a href="https://github.com/AmanuelErgogo/VERAGMIL">Repository</a><a href="https://amanuelergogo.github.io/VERAGMIL/">Project &amp; demos</a><a href="https://arxiv.org/abs/2608.18258">Cite the paper</a></div></article>
-<article><p class="venue">Robot teaching · Research prototype</p><h2>VR Robot Control Interface</h2><p>Unity-based immersive robot control with ROS integration for demonstration collection. The original frontend is archived; check the repository for recovered backend components, setup and licensing limitations.</p><div class="work-links"><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface">Repository &amp; citation</a><a href="https://amanuelergogo.github.io/vr-robot-control-interface/">Project</a><a href="https://www.youtube.com/watch?v=nnZ88tiQztM">Video</a></div></article>
+<article><p class="venue">Collaborative policy evaluation · HRI 2027</p><h2>Human–robot collaboration failure analysis</h2><p>Explore the 288 study trials, inspect the failure annotations or reproduce the statistical analysis.</p><div class="work-links"><a href="https://github.com/TheRARELab/robot-learning-failure-analysis">Repository</a><a href="https://huggingface.co/spaces/therarelab/hrc-experiment-explorer">Interactive data explorer</a><a href="https://huggingface.co/collections/therarelab/collaboration-failures-hri-2027-6b171997607c3c0b24aa9fb2">Study collection</a><a href="https://arxiv.org/abs/2612.19197">Cite the paper</a></div></article>
+<article><p class="venue">Simulation and imitation learning · IROS 2025</p><h2>VERAGMIL</h2><p>Granular-material simulation, demonstration collection and imitation-learning benchmarking for scooping and transport tasks.</p><div class="work-links"><a href="https://github.com/AmanuelErgogo/VERAGMIL">Repository</a><a href="https://amanuelergogo.com/VERAGMIL/">Project &amp; demos</a><a href="https://arxiv.org/abs/2608.18258">Cite the paper</a></div></article>
+<article><p class="venue">Robot teaching · Research prototype</p><h2>VR Robot Control Interface</h2><p>Unity-based immersive robot control with ROS integration for demonstration collection. The original frontend is archived; check the repository for recovered backend components, setup and licensing limitations.</p><div class="work-links"><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface">Repository &amp; citation</a><a href="https://amanuelergogo.com/vr-robot-control-interface/">Project</a><a href="https://www.youtube.com/watch?v=nnZ88tiQztM">Video</a></div></article>
 <article><p class="venue">Human-in-the-loop robot learning · IEEE VR 2024</p><h2>HiLoTEL</h2><p>Virtual-reality supervision and intervention through a digital twin for learning and physical task execution.</p><div class="work-links"><a href="https://github.com/AmanuelErgogo/hilotel">Repository</a><a href="https://doi.org/10.1109/VRW62533.2024.00137">Cite the paper</a></div></article>
 </div><section class="section"><h2>Using these resources?</h2><p>I welcome questions about reproducing results, adapting the tools to new tasks, or collaborating on extensions. <a href="mailto:aergogo@usf.edu">Contact me.</a></p></section>
 <script defer src="{{ '/assets/portfolio/hub-stats.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

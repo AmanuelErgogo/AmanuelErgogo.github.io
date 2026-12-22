@@ -1,18 +1,11 @@
 - role: Research Assistant
-  organization: Reality, Autonomy, and Robot Experience Lab, University of South Florida
+  organization: RARE Lab, University of South Florida
   location: Tampa, Florida
-  dates: Jan 2025 - Present
-  bullets:
-    - Developed methods to explain imitation learning and reinforcement learning policy behavior and failures for safety-critical robotics applications.
-    - Designed tasks, collected datasets, and trained action-chunking transformer and diffusion-based imitation learning models.
-    - Planned experiments, analyzed results, and communicated progress across a collaborative robotics research team.
+  dates: Jan 2025 – present
+  summary: I develop methods for long-horizon manipulation and test how learned policies perform alongside people. My work spans demonstration collection, policy training, physical robot deployment and human-subjects experiments.
 
-- role: AI Robotics Researcher
+- role: Researcher, AI Robotics in Healthcare
   organization: Sano Centre for Computational Personalized Medicine
-  location: Poland
-  dates: Apr 2022 - Dec 2024
-  bullets:
-    - Built a human-in-the-loop imitation learning system for assistive manipulation with end-to-end training and evaluation loops.
-    - Developed a VR teleoperation and data collection pipeline using Quest 2, HoloLens 2, RGB-D sensing, and force sensing.
-    - Trained and benchmarked imitation and reinforcement learning policies across simulation and real robot rollouts.
-    - Deployed policies to a 7DOF UFactory xArm through ROS and ran sim-to-real transfer experiments.
+  location: Kraków, Poland
+  dates: Apr 2022 – Jan 2025
+  summary: I built VR interfaces for teaching and supervising a physical xArm7 robot. I also developed VERAGMIL to study how demonstration interfaces affect what robots learn from granular scooping tasks.

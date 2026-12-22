@@ -1,7 +1,7 @@
 ---
 title: "Projects"
-layout: gridlay
-sitemap: false
+layout: portfolio
+description: Robot learning projects by Amanuel Ergogo, from VLA failure recovery and physical robot evaluation to simulation, teleoperation and embedded control.
 permalink: /projects/
 ---
 
@@ -11,7 +11,9 @@ permalink: /projects/
     gap: .9rem;
     margin: 1rem 0 1.15rem;
   }
-  .project-media-count-1 { grid-template-columns: minmax(0, 1fr); }
+  .project-media-count-1 { display: flex; align-items: flex-start; }
+  .project-media-count-1 figure { max-width: 100%; }
+  .project-media-count-1 .project-media-item img { width: auto; }
   .project-media-count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-media-count-3 {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -30,11 +32,11 @@ permalink: /projects/
   .project-media-item img {
     display: block;
     width: 100%;
-    height: 300px;
+    height: 230px;
     object-fit: contain;
     background: #fff;
   }
-  .project-media-count-1 .project-media-item img { height: 420px; }
+  .project-media-count-1 .project-media-item img { height: auto; max-height: 340px; }
   .project-media-count-3 .project-media-main img { height: 410px; }
   .project-media-count-3 .project-media-item:not(.project-media-main) img { height: 180px; }
   .project-media-item figcaption {
@@ -94,46 +96,37 @@ permalink: /projects/
 
 <h1>Projects</h1>
 
-<p class="section-copy">Selected research and engineering projects. See the <a href="/">homepage</a> for visual research highlights or <a href="/resources/">code and datasets</a> for reusable artifacts.</p>
+<nav class="project-index" aria-label="Jump to a project">{% for project in site.data.projects %}<a href="#{{ project.id }}">{{ project.short }}</a>{% endfor %}</nav>
 
 {% for project in site.data.projects %}
-<div class="jumbotron section-card">
-  <h3>{{ project.title }}</h3>
+<div class="section-card project-detail" id="{{ project.id }}">
+  <h2>{{ project.title }}</h2>
   <p class="item-meta">{{ project.subtitle }}</p>
   <p>{{ project.description }}</p>
+  <ul class="clean-list">{% for highlight in project.highlights %}<li>{{ highlight }}</li>{% endfor %}</ul>
   {% if project.images %}
   <div class="project-media-grid project-media-count-{{ project.images.size }}" aria-label="{{ project.title }} project images">
     {% for image in project.images %}
       <figure class="project-media-item{% if forloop.first and project.images.size == 3 %} project-media-main{% endif %}">
-        <img src="{{ image.src | relative_url }}" alt="{{ image.alt }}" loading="lazy">
+        <img src="{{ image.src | relative_url | escape }}" alt="{{ image.alt }}" loading="lazy">
         {% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}
       </figure>
     {% endfor %}
   </div>
   {% endif %}
   {% if project.videos %}
-  <h4 class="project-video-heading">Original test videos</h4>
+  <h3 class="project-video-heading">Original test videos</h3>
   <div class="project-video-grid" aria-label="{{ project.title }} project videos">
     {% for video in project.videos %}
       <div class="project-video-item">
         <div class="project-video-frame">
           <iframe src="{{ video.embed_url }}" title="{{ video.title }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
-        <div class="project-video-caption"><a href="{{ video.url }}" target="_blank" rel="noreferrer">{{ video.title }}</a></div>
+        <div class="project-video-caption"><a href="{{ video.url }}" >{{ video.title }}</a></div>
       </div>
     {% endfor %}
   </div>
   {% endif %}
-  <div class="tag-row">
-    {% for tag in project.tags %}
-      <span class="tag-pill">{{ tag }}</span>
-    {% endfor %}
-  </div>
-  <ul class="clean-list">
-    {% for highlight in project.highlights %}
-      <li>{{ highlight }}</li>
-    {% endfor %}
-  </ul>
   {% if project.links.size > 0 %}
   <div class="link-row">
     {% for link in project.links %}

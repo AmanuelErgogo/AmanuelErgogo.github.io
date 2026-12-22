@@ -1,40 +1,10 @@
 - category: Robot learning
-  items:
-    - Imitation Learning
-    - Reinforcement Learning
-    - Vision-Language-Action
-    - PyTorch
-    - CUDA
-    - Diffusion Policies
-
-- category: Robotics and control
-  items:
-    - ROS
-    - ROS2
-    - MoveIt
-    - Kinematics
-    - Dynamics
-    - Motion Planning
-    - Task Planning
-
-- category: Simulation and systems
-  items:
-    - Isaac Sim
-    - Isaac Lab
-    - MuJoCo
-    - Gazebo
-    - Python
-    - C/C++
-    - Docker
-    - Linux
-    - Git
-    - SLURM
-
-- category: XR and data collection
-  items:
-    - Unity3D
-    - Quest 2
-    - HoloLens 2
-    - VR Teleoperation
-    - RGB-D
-    - Force Sensing
+  tools: π0.5, SmolVLA, ACT, Diffusion Policy, behavior cloning, DAgger, offline reinforcement learning
+- category: Planning and control
+  tools: Vision–language planning, failure recovery, motion planning, state estimation, ROS 2, MoveIt
+- category: Simulation and teleoperation
+  tools: Isaac Sim, Isaac Lab, MuJoCo, Unity, VR teleoperation, RGB-D and force sensing
+- category: Software and infrastructure
+  tools: Python, C++, C, PyTorch, Hugging Face LeRobot, CUDA, Linux, Git, Docker, SLURM
+- category: Evaluation
+  tools: Policy benchmarking, experimental design, human-subjects studies, Bayesian analysis, qualitative failure analysis

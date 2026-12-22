@@ -1,164 +1,144 @@
-- title: Human-Robot Collaboration Failure Analysis
-  subtitle: HRI 2027 - robot learning and collaborative manipulation
-  description: Evaluating generative visuomotor policies in collaborative manipulation and identifying failure modes that inform more effective, predictable robot behavior.
-  tags:
-    - Robot Learning
-    - Human-Robot Collaboration
-    - Failure Analysis
-  images:
-    - src: /assets/portfolio/hrc-collaboration.jpg
-      alt: A participant and a robot arm collaborating on a medicine sorting task with two trays and a patient box.
-      caption: Collaborative medicine-handling study setup.
+- id: adaptive-execution
+  short: PARC
+  title: Adaptive execution for long-horizon manipulation
+  subtitle: PARC · Progress-VLA · PARC-Sim · Ongoing research
+  description: A teammate can finish a planned step or move an object the robot still needs. I developed PARC to use execution history when deciding whether to retry an action, skip a completed step or revise the plan.
   highlights:
-    - Within-subjects study with 32 participants and 288 trials.
-    - Empirical comparison of human-human, ACT, and diffusion policy collaboration.
-    - Open research artifacts and an interactive data explorer.
-  links:
-    - label: Project page
-      url: https://robot-learning-failure-analysis.therarelab.com/
-    - label: Preprint
-      url: https://arxiv.org/abs/2612.19197
-    - label: Data explorer
-      url: https://huggingface.co/spaces/therarelab/hrc-experiment-explorer
-
-- title: VR Robot Control Interface
-  subtitle: Open-source Unity and ROS interface for demonstration collection
-  description: A standalone virtual reality interface for teaching robots using immersive teleoperation and passthrough interaction, tested in simulation and on physical hardware.
-  tags:
-    - Unity
-    - ROS
-    - Teleoperation
-  images:
-    - src: /assets/portfolio/vr.png
-      alt: A person using virtual reality controllers to teleoperate a robot arm while viewing the simulated scene on a monitor.
-      caption: VR teleoperation interface connected to a physical robot arm.
-  highlights:
-    - Immersive robot control and demonstration collection.
-    - Integration with simulation and physical robot arms.
-  links:
-    - label: Code
-      url: https://github.com/AmanuelErgogo/vr-robot-control-interface
-
-- title: VERAGMIL
-  subtitle: Isaac Sim environment for scooping granular foods - IROS 2025
-  description: Built a virtual environment for granular-material manipulation with robot arms and end-effectors, domain randomization, teleoperation support, and integration with imitation and reinforcement learning pipelines.
-  tags:
-    - Isaac Sim
-    - Imitation Learning
-    - Reinforcement Learning
-    - Manipulation
-  images:
-    - src: /assets/portfolio/veragmil.jpg
-      alt: Collage of a simulated robot arm scooping several types of granular food from bowls.
-      caption: VERAGMIL simulation environment and granular-food variations.
-    - src: /assets/portfolio/veragmil-scooping.jpg
-      alt: A simulated robot arm scooping green granular food from a bowl with a spoon.
-      caption: Scooping task in Isaac Sim.
-  highlights:
-    - Created a simulation workflow for scooping and transport tasks.
-    - Supported policy training and evaluation for granular-food manipulation.
-    - Turned the work into a paper and video accepted at IROS 2025.
-  links:
-    - label: Paper
-      url: https://arxiv.org/abs/2608.18258
-
-- title: HiLoTEL
-  subtitle: Human-in-the-loop robot learning through a digital twin - IEEE VR 2024
-  description: Developed a virtual reality robot interface for task execution and demonstration collection, enabling people to teach assistive manipulation tasks through teleoperation and immersive interaction.
-  tags:
-    - Quest 2
-    - HoloLens 2
-    - Unity3D
-    - Teleoperation
-  images:
-    - src: /assets/portfolio/hilotel_experimental_setup_super_bold.webp
-      alt: HiLoTEL experimental setup showing the physical robot environment alongside its virtual reality digital twin.
-      caption: Physical task environment and corresponding digital twin.
-    - src: /assets/portfolio/diagram_masked.webp
-      alt: HiLoTEL diagram connecting a human expert through task execution and learning to the physical world and digital twin.
-      caption: Human-in-the-loop task execution and learning workflow.
-  highlights:
-    - Built the data-collection interface for human demonstrations.
-    - Integrated multimodal sensing including RGB-D and force data.
-    - Used the system to support real-world manipulation learning.
-  links:
-    - label: Project page
-      url: https://sano.science/research/hilotel-virtual-reality-robot-interface-based-human-in-the-loop-task-execution-and-learning-in-the-physical-world-through-its-digital-twin/
-
-- title: Explainable policy behavior for robotics
-  subtitle: RARE Lab - safety-critical robot learning
-  description: Current work on analyzing imitation and reinforcement learning policies so their actions, failure modes, and intent become easier to inspect and communicate in collaborative robotics settings.
-  tags:
-    - Policy Analysis
-    - Explainability
-    - ACT
-    - Diffusion Models
-  images:
-    - src: /assets/portfolio/failure-taxonomy.png
-      alt: Annotated examples of collaborative robot failure modes including passive waiting, redundant retrieval, capability miscalibration, and task model uncertainty.
-      caption: Visual taxonomy used to examine collaborative policy failure modes.
-  highlights:
-    - Designed tasks and datasets for policy evaluation.
-    - Trained action-chunking transformer and diffusion-based imitation models.
-    - Studied error modes for safer and more transparent robot behavior.
+  - I built Progress-VLA and PARC-Sim to evaluate how robots adapt to these changes during multi-step tasks.
+  - In preliminary experiments, PARC improved task progress by 19.4% over a VLA baseline without execution history.
   links: []
-
-- title: Sim-to-real manipulation pipeline
-  subtitle: Training, benchmarking, and deployment on a 7DOF UFactory xArm
-  description: Built a workflow that connected simulation, data collection, policy training, benchmarking, and deployment on a physical robot for assistive manipulation tasks.
-  tags:
-    - ROS
-    - ROS2
-    - xArm
-    - robomimic
-    - Sim-to-real
-  images:
-    - src: /assets/portfolio/hrc.jpg
-      alt: Overhead view of a physical robot arm moving medicine containers between two trays and a patient box.
-      caption: Physical manipulation setup used for real-world policy deployment.
+- id: policy-evaluation
+  short: Policy evaluation
+  title: Robot learning for collaborative medication kitting
+  subtitle: ACM/IEEE HRI 2027 · Accepted full paper
+  description: I trained π0.5, SmolVLA, Action Chunking Transformer (ACT) and Diffusion Policy on demonstrations and deployed all four on a physical robot arm.
   highlights:
-    - Benchmarked imitation and reinforcement learning policies across simulated and real rollouts.
-    - Deployed policies to hardware and ran transfer experiments.
-    - Focused on practical evaluation instead of simulation-only results.
-  links: []
-
-- title: Two-Wheeled Self-Balancing Robot
-  subtitle: 2021 - model-based control from simulation to physical prototype
-  description: Designed and built a two-wheeled robot that balances upright using a control law developed from a Simscape Multibody model and deployed to the physical prototype.
-  tags:
-    - Model-Based Control
-    - Simulink
-    - Embedded Systems
-    - Mechatronics
+  - Across 288 trials, 32 participants worked with another person or a robot running ACT or Diffusion Policy. Task success was 99% for human pairs, 81% with ACT and 75% with Diffusion Policy.
+  - We identified six types of collaboration failure from video recordings. Inter-rater agreement was 0.85 (Krippendorff’s α).
+  - The findings point to three design priorities — preview the robot’s intent, communicate uncertainty and make errors easy to recover from.
+  links:
+  - label: Project page
+    url: https://robot-learning-failure-analysis.therarelab.com/
+  - label: Preprint
+    url: https://arxiv.org/abs/2612.19197
+  - label: Data explorer
+    url: https://huggingface.co/spaces/therarelab/hrc-experiment-explorer
+  - label: Analysis code
+    url: https://github.com/TheRARELab/robot-learning-failure-analysis
+  - label: Datasets and models
+    url: /resources/#medication-kitting
   images:
-    - src: /assets/portfolio/self-balancing-robot/system-overview.png
-      alt: Development workflow for the self-balancing robot, including controller design, mechanical and electronic construction, and the finished physical prototype.
-      caption: Original project overview and physical prototype.
-    - src: /assets/portfolio/self-balancing-robot/simscape-model.png
-      alt: Simscape Multibody block model of the two-wheeled self-balancing robot.
-      caption: Physical model used for controller design.
-    - src: /assets/portfolio/self-balancing-robot/control-structure.png
-      alt: Control diagram showing PID loops, motor drive, encoders, gyroscope, accelerometer, and Kalman filter feedback.
-      caption: Feedback-control structure.
+  - src: /assets/portfolio/hrc-collaboration.jpg
+    alt: A participant and a robot arm collaborating on a medicine sorting task with two trays and a patient box.
+    caption: Collaborative medicine-handling study setup.
+- id: veragmil
+  short: VERAGMIL
+  title: Learning to scoop and transport granular foods
+  subtitle: VERAGMIL · IEEE/RSJ IROS 2025
+  description: I built an Isaac Sim environment to compare manipulation policies trained on demonstrations collected with VR controllers or a 3D mouse.
+  highlights:
+  - I benchmarked behavior cloning (BC), recurrent behavior cloning (BC-RNN) and batch-constrained Q-learning (BCQ) on task success, spillage and generalization to unfamiliar foods.
+  - VR demonstrations produced more successful policies. BCQ performed best, including on foods absent from training.
+  links:
+  - label: Project
+    url: https://amanuelergogo.com/VERAGMIL/
+  - label: IEEE
+    url: https://doi.org/10.1109/IROS60139.2025.11247362
+  - label: Code
+    url: https://github.com/AmanuelErgogo/VERAGMIL
+  images:
+  - src: /assets/portfolio/veragmil.jpg
+    alt: Collage of a simulated robot arm scooping several types of granular food from bowls.
+    caption: VERAGMIL simulation environment and granular-food variations.
+  - src: /assets/portfolio/veragmil-scooping.jpg
+    alt: A simulated robot arm scooping green granular food from a bowl with a spoon.
+    caption: Scooping task in Isaac Sim.
+- id: bloom
+  short: Bloom Alpha
+  title: Bloom Alpha
+  subtitle: ACM/IEEE HRI 2027 · Accepted Interactivity demonstration
+  description: I mentored undergraduate researchers on a bimanual robot that combines conversation, learned manipulation and projected augmented reality.
+  highlights:
+  - The head-mounted projector highlights objects before the robot acts, giving people a preview of its intended action.
+  - We demonstrated the platform in companionship, recipe assistance and medication dispensing.
+  links:
+  - label: PDF
+    url: https://files.therarelab.com/hri27bloomalpha.pdf
+  - label: Project
+    url: https://therarelab.com/publications/hri27bloom-alpha-a-sociofunctional-robot-platform-for-robot-learning-and-projected-ar/
+  images:
+  - src: https://i0.wp.com/therarelab.com/wp-content/uploads/2026/12/Bloom-Alpha.jpg?w=1600&ssl=1
+    alt: Bloom Alpha with two arms, wrist cameras, a head-mounted projector and a touchscreen.
+- id: hilotel
+  short: HiLoTEL
+  title: Human-in-the-loop robot learning through a digital twin
+  subtitle: HiLoTEL · IEEE VR Workshops 2024 · Poster
+  description: I connected a Quest 2 headset, a Unity digital twin and a physical xArm7 through ROS 2. I trained the policy with DAgger using corrections from the operator.
+  highlights:
+  - The autonomous policy completed 10 of 15 pick-and-place trials. With operator assistance it completed 14 of 15, matching manual teleoperation.
+  - Operators remained hands-free for 71% of execution time in the assisted condition.
+  links:
+  - label: IEEE
+    url: https://doi.org/10.1109/VRW62533.2024.00137
+  - label: Project
+    url: https://sano.science/research/hilotel-virtual-reality-robot-interface-based-human-in-the-loop-task-execution-and-learning-in-the-physical-world-through-its-digital-twin/
+  - label: Code
+    url: https://github.com/AmanuelErgogo/hilotel
+  images:
+  - src: /assets/portfolio/hilotel_experimental_setup_super_bold.webp
+    alt: HiLoTEL experimental setup showing the physical robot environment alongside its virtual reality digital twin.
+    caption: Physical task environment and corresponding digital twin.
+  - src: /assets/portfolio/diagram_masked.webp
+    alt: HiLoTEL diagram connecting a human expert through task execution and learning to the physical world and digital twin.
+    caption: Human-in-the-loop task execution and learning workflow.
+- id: teleoperation
+  short: VR teleoperation
+  title: VR robot control interface
+  subtitle: IEEE UK and Ireland RAS Chapter Conference 2023 · Poster
+  description: I built a Unity and ROS 2 interface to collect manipulation demonstrations in simulation and on a physical xArm7.
+  highlights:
+  - The interface supports immersive VR and passthrough control for tasks including stacking and insertion.
+  links:
+  - label: Project
+    url: https://amanuelergogo.com/vr-robot-control-interface/
+  - label: Demo
+    url: https://www.youtube.com/watch?v=nnZ88tiQztM
+  - label: Repository and limitations
+    url: https://github.com/AmanuelErgogo/vr-robot-control-interface
+  images:
+  - src: /assets/portfolio/vr.webp
+    alt: Teleoperation demonstrations showing pick-and-place, stacking and insertion.
+- title: Two-wheeled self-balancing robot
+  subtitle: Embedded control · 2021
+  description: I designed and built a two-wheeled robot that balances using feedback from a gyroscope, an accelerometer and wheel encoders.
+  images:
+  - src: /assets/portfolio/self-balancing-robot/system-overview.png
+    alt: Development workflow for the self-balancing robot, including controller design, mechanical and electronic construction, and the finished physical prototype.
+    caption: Original project overview and physical prototype.
+  - src: /assets/portfolio/self-balancing-robot/simscape-model.png
+    alt: Simscape Multibody block model of the two-wheeled self-balancing robot.
+    caption: Physical model used for controller design.
+  - src: /assets/portfolio/self-balancing-robot/control-structure.png
+    alt: Control diagram showing PID loops, motor drive, encoders, gyroscope, accelerometer, and Kalman filter feedback.
+    caption: Feedback-control structure.
   videos:
-    - title: Self-balancing robot test 1
-      embed_url: https://www.youtube-nocookie.com/embed/eHIxdDJoAnc
-      url: https://www.youtube.com/watch?v=eHIxdDJoAnc
-    - title: Self-balancing robot test 2
-      embed_url: https://www.youtube-nocookie.com/embed/DwmuxPYIgAw
-      url: https://www.youtube.com/watch?v=DwmuxPYIgAw
-    - title: Self-balancing robot test 3
-      embed_url: https://www.youtube-nocookie.com/embed/wox8H3IS-xs
-      url: https://www.youtube.com/watch?v=wox8H3IS-xs
-    - title: Self-balancing robot test 4
-      embed_url: https://www.youtube-nocookie.com/embed/69Zcho9nHjE
-      url: https://www.youtube.com/watch?v=69Zcho9nHjE
+  - title: Self-balancing robot test 1
+    embed_url: https://www.youtube-nocookie.com/embed/eHIxdDJoAnc
+    url: https://www.youtube.com/watch?v=eHIxdDJoAnc
+  - title: Self-balancing robot test 2
+    embed_url: https://www.youtube-nocookie.com/embed/DwmuxPYIgAw
+    url: https://www.youtube.com/watch?v=DwmuxPYIgAw
+  - title: Self-balancing robot test 3
+    embed_url: https://www.youtube-nocookie.com/embed/wox8H3IS-xs
+    url: https://www.youtube.com/watch?v=wox8H3IS-xs
+  - title: Self-balancing robot test 4
+    embed_url: https://www.youtube-nocookie.com/embed/69Zcho9nHjE
+    url: https://www.youtube.com/watch?v=69Zcho9nHjE
   highlights:
-    - Modeled the robot dynamics and controller in MATLAB, Simulink, and Simscape Multibody.
-    - Built the mechanical structure, 3D-printed parts, and integrated electronics.
-    - Combined gyroscope, accelerometer, and encoder feedback with Kalman filtering and PID control.
+  - I modeled the dynamics in Simscape Multibody, designed the controller in Simulink and integrated the electronics into a 3D-printed structure.
+  - The controller combines Kalman filtering with PID feedback.
   links:
-    - label: Original project archive
-      url: https://sites.google.com/view/amanuel-personal-projects/home?authuser=0
-    - label: Balancing demo
-      url: https://www.youtube.com/watch?v=eHIxdDJoAnc
+  - label: Original project archive
+    url: https://sites.google.com/view/amanuel-personal-projects/home?authuser=0
+  id: balancing-robot
+  short: Self-balancing robot
