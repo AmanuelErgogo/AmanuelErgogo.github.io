@@ -25,8 +25,8 @@ permalink: /
   <article class="feature" id="parc">
     <div class="feature-copy">
       <p class="venue">PARC · Ongoing research</p>
-      <h3>Should a robot retry a failed step or move on?</h3>
-      <p>If a robot misses a grasp and a teammate picks up the object, retrying the grasp would duplicate work. I developed PARC to help a vision–language planner use execution history to decide what to do next.</p>
+      <h3>Adaptive execution for long-horizon manipulation</h3>
+      <p>I developed PARC to help robots recover from skill failures and adapt to changes made by people or other robots. Its vision–language planner uses execution history and verified task outcomes to decide whether to retry a skill, skip a completed subtask or revise the plan.</p>
       <p>In preliminary experiments, PARC improved <strong>task progress by 19.4%</strong> over a VLA baseline without execution history.</p>
       <div class="work-links"><a href="/projects/#adaptive-execution">Progress-VLA and PARC-Sim</a></div>
     </div>
