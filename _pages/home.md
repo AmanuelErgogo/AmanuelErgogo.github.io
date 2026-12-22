@@ -13,7 +13,7 @@ permalink: /
   <div class="intro-bio">
     <h2 class="mission">Robot learning for reliable manipulation</h2>
     <p>I develop vision–language–action (VLA) systems for long-horizon collaborative manipulation. I study how robots can recover from failed actions and adapt when a person or another robot changes the task.</p>
-    <p>I’ve worked in robotics for over four years at USF and <a href="https://sano.science/">Sano</a> in Poland. I built simulation environments at Sano and deployed π0.5, SmolVLA, ACT and Diffusion Policy on a physical robot arm at USF.</p>
+    <p>I have over four years of experience across the <a href="/about/#robot-learning">robot learning pipeline</a> at <a href="https://sano.science/">Sano</a> in Poland and at USF. I use simulation to improve reachability and dexterity, build teleoperation interfaces and datasets for custom tasks, and train policies for real robots. At USF, I deployed π0.5, SmolVLA, ACT and Diffusion Policy on a physical arm and studied how ACT and Diffusion Policy fail during collaborative manipulation.</p>
   </div>
   <div class="intro-adoption">
     <p>Hugging Face used datasets I developed to pretrain <a href="https://arxiv.org/html/2506.01844">SmolVLA</a>. RARE Lab datasets and models I contributed to have reached <a href="/resources/#open-source-impact"><strong data-hub="downloads-short">56K+</strong> downloads</a>. <a href="/resources/#downstream-research">See how others use this work</a></p>
