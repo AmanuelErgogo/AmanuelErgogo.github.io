@@ -12,8 +12,8 @@ permalink: /
   <div class="portrait-wrap"><img class="portrait" src="/assets/portfolio/portrait.jpg" alt="Amanuel Ergogo" width="360" height="360" fetchpriority="high"></div>
   <div class="intro-bio">
     <h2 class="mission">Robot learning for reliable manipulation</h2>
-    <p>I develop vision–language–action (VLA) systems for long-horizon collaborative manipulation. I study how robots can recover from failed actions and adapt when a person or another robot changes the task.</p>
-    <p>I’ve spent over four years at <a href="https://sano.science/">Sano</a> and USF working across the <a href="/about/#robot-learning">robot learning pipeline</a>. I use simulation to improve reachability and dexterity, build teleoperation interfaces for custom tasks, and collect demonstrations to train robot policies. At USF, I deployed π0.5, SmolVLA, ACT and Diffusion Policy on a physical arm.</p>
+    <p>I develop vision–language–action (VLA) systems for long-horizon collaborative manipulation. I study how robots can use execution history to recover from failures and recognize when a person or another robot has already completed a step.</p>
+    <p>I’ve spent over four years at <a href="https://sano.science/">Sano</a> and USF building simulators and teleoperation tools, collecting demonstrations and <a href="/about/#robot-learning">evaluating robot policies</a>. At USF, I trained and deployed π0.5, SmolVLA, ACT and Diffusion Policy on a robot arm to assemble medication kits.</p>
   </div>
   <div class="intro-adoption">
     <p>Hugging Face used datasets I developed to pretrain <a href="https://arxiv.org/html/2506.01844">SmolVLA</a>. RARE Lab datasets and models I contributed to have reached <a href="/resources/#open-source-impact"><strong data-hub="downloads-short">56K+</strong> downloads</a>. <a href="/resources/#downstream-research">See how others use this work</a></p>
