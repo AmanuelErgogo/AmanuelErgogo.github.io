@@ -1,0 +1,356 @@
+---
+title: "Probabilistic Foundations of Robot Learning"
+description: "A graduate-level, evidence-based guide to behavior cloning, ACT, diffusion and flow policies, VLAs, reinforcement learning, and world models."
+layout: portfolio
+permalink: /robot-learning/
+---
+<link rel="stylesheet" href="{{ '/assets/portfolio/robot-learning.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="{{ '/assets/portfolio/robot-learning.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<div class="rl-guide">
+<header class="rl-hero">
+  <p class="rl-kicker"><a href="/resources/">Resources</a> / Graduate-level learning guide</p>
+  <h1>Probabilistic Foundations of Robot Learning</h1>
+  <p class="rl-lead">From behavior cloning and generative action models to reinforcement learning and world–action models.</p>
+  <p>Learn to identify the distribution a robot learning system represents, how it factors decisions over time, and what objective determines its behavior.</p>
+  <div class="rl-meta"><span>Prerequisites: probability, calculus, optimization, deep learning</span><span>7 chapters · 4 derivation exercises</span></div>
+  <div class="rl-pillars">
+    <a href="#parameterization"><strong>Distribution parameterization</strong><span>What behavior is plausible?</span><span class="rl-formula">\(p(A\mid c)\)</span></a>
+    <a href="#temporal"><strong>Temporal factorization</strong><span>How do decisions and states evolve?</span><span class="rl-formula">\(p(A,F\mid c)\)</span></a>
+    <a href="#objectives"><strong>Distribution optimization</strong><span>Which behavior is desirable?</span><span class="rl-formula">\(\max_\pi J(\pi)\)</span></a>
+  </div>
+</header>
+<div class="rl-columns">
+<aside class="rl-toc" aria-label="Chapter navigation">
+  <strong>Contents</strong>
+  <nav><a href="#foundations">Foundations</a><a href="#parameterization">Distribution parameterization</a><a href="#temporal">Temporal factorization</a><a href="#world">World models &amp; WAMs</a><a href="#objectives">Imitation &amp; reinforcement learning</a><a href="#comparison">Comparison &amp; evaluation</a><a href="#exercises">Derivation exercises</a><a href="#references">Primary readings</a></nav>
+  <a class="rl-top" href="#main">Back to top ↑</a>
+</aside>
+<div class="rl-content">
+<section id="foundations" class="rl-chapter">
+<h2><span>1</span> Foundations</h2>
+<p class="rl-intro">Start with the probability model of a physical interaction, not the network architecture.</p>
+<h3>1.1 Separate the design dimensions</h3>
+<div class="rl-table"><table><thead><tr><th>Dimension</th><th>Question</th><th>Examples</th></tr></thead><tbody>
+<tr><th>Learning objective</th><td>What is optimized?</td><td>Imitation, RL, self-supervised prediction</td></tr>
+<tr><th>Distribution family</th><td>How is probability represented?</td><td>Gaussian, categorical, CVAE, diffusion, flow</td></tr>
+<tr><th>Temporal structure</th><td>How do variables depend over time?</td><td>Markov, recurrence, chunks, autoregression</td></tr>
+<tr><th>Conditioning</th><td>What information is available?</td><td>Vision, language, proprioception, history</td></tr>
+<tr><th>Architecture</th><td>What approximates the mathematical function?</td><td>Transformer, CNN, U-Net, MLP</td></tr>
+<tr><th>Decision mechanism</th><td>How is an action chosen?</td><td>Sampling, search, MPC, actor</td></tr>
+</tbody></table></div>
+<div class="rl-note"><strong>Key distinction.</strong> A diffusion policy can be trained through imitation or RL. A VLA can use categorical, Gaussian, diffusion or flow heads. A Transformer is a function approximator, not a distribution or objective.</div>
+<h3>1.2 Notation and the trajectory distribution</h3>
+<div class="rl-table"><table><thead><tr><th>Symbol</th><th>Definition</th></tr></thead><tbody>
+<tr><td>\(s_t,o_t,a_t\)</td><td>Environment state, observation, continuous action at physical time \(t\)</td></tr>
+<tr><td>\(h_t=(o_0,a_0,\ldots,o_t)\)</td><td>Observation–action history</td></tr>
+<tr><td>\(c_t=f(h_t,\ell)\)</td><td>Policy context, including an optional language or task goal \(\ell\)</td></tr>
+<tr><td>\(A_t=a_{t:t+H-1}\)</td><td>Predicted action chunk of horizon \(H\)</td></tr>
+<tr><td>\(F_t=o_{t+1:t+H}\)</td><td>Future observations (or future latent states)</td></tr>
+<tr><td>\(K\leq H\)</td><td>Execution horizon before replanning</td></tr>
+<tr><td>\(u\in[0,1],\,\xi\)</td><td>Generative time (not physical time), base noise or latent</td></tr>
+<tr><td>\(p_E,\pi_\theta,\pi_{\rm ref}\)</td><td>Expert distribution, learned policy, reference policy</td></tr>
+</tbody></table></div>
+<p>A partially observable Markov decision process (POMDP) describes state transitions \(P\), observation likelihood \(\Omega\), and rewards. A policy sees history, not necessarily the true state.</p>
+<div class="rl-diagram rl-loop" aria-label="Closed-loop decision process"><div><strong>History / goal</strong><span>\(h_t,\ell\)</span></div><b>→</b><div><strong>Policy</strong><span>\(\pi(a_t\mid h_t,\ell)\)</span></div><b>→</b><div><strong>Environment</strong><span>\(P(s_{t+1}\mid s_t,a_t)\)</span></div><b>→</b><div><strong>Observation</strong><span>\(\Omega(o_{t+1}\mid s_{t+1})\)</span></div><p>↳ The next observation updates the history and closes the loop.</p></div>
+<div class="rl-eq">\[p_\pi(\tau\mid\ell)=\rho_0(s_0)\Omega(o_0\mid s_0)\prod_{t=0}^{T-1}\pi(a_t\mid h_t,\ell)P(s_{t+1}\mid s_t,a_t)\Omega(o_{t+1}\mid s_{t+1}).\]</div>
+<p>The Bayesian belief state \(b_t(s)=p(s_t=s\mid h_t)\) is a sufficient statistic for standard POMDP control with an appropriate time/goal representation. Learned context embeddings approximate such information; they need not be sufficient or calibrated.</p>
+<h3>1.3 Maximum likelihood and forward KL</h3>
+<p>For demonstrations sampled from \(p_E(c,A)=d^E(c)p_E(A\mid c)\), conditional maximum likelihood minimizes</p>
+<div class="rl-eq">\[\mathcal L_{\rm MLE}=-\mathbb E_{p_E}\log\pi_\theta(A\mid c)=H_E(A\mid C)+\mathbb E_{d^E}D_{\rm KL}(p_E(\cdot\mid c)\Vert\pi_\theta(\cdot\mid c)).\]</div>
+<p>This population identity assumes compatible densities or probability mass functions and well-defined terms. Deterministic policies may be singular; Gaussian likelihood or a specified loss supplies a useful training formulation. Empirical NLL minimizes an estimate of this risk, not the unknown population divergence directly.</p>
+<h3>1.4 Statistical learning: identify the source of error</h3>
+<div class="rl-table"><table><thead><tr><th>Error</th><th>Cause</th><th>Typical intervention</th></tr></thead><tbody><tr><th>Approximation</th><td>Restricted distribution or function family</td><td>Expressive distribution, better architecture</td></tr><tr><th>Estimation</th><td>Finite, non-independent data</td><td>More diverse episodes, regularization</td></tr><tr><th>Optimization</th><td>Training fails to reach useful solution</td><td>Optimization and diagnostics</td></tr><tr><th>Conditioning</th><td>Missing information about state or goal</td><td>Better sensing or history representation</td></tr><tr><th>Distribution shift</th><td>Deployment contexts differ from training</td><td>Interaction data, recovery, adaptation</td></tr></tbody></table></div>
+<p>Frame count is not independent sample count. Robot trajectories are temporally correlated; episode-, environment-, or participant-level splits can be essential for honest evaluation.</p>
+</section>
+
+<section id="parameterization" class="rl-chapter">
+<h2><span>2</span> Distribution parameterization</h2>
+<p class="rl-intro">Distinguish a point prediction from a distribution over valid alternatives.</p>
+<h3>2.1 Behavior cloning and Gaussian regression</h3>
+<p>For \(\pi_\theta(a\mid c)=\mathcal N(\mu_\theta(c),\sigma^2I)\), with fixed variance,</p>
+<div class="rl-eq">\[-\log\pi_\theta(a\mid c)=\frac{\|a-\mu_\theta(c)\|^2}{2\sigma^2}+\frac d2\log(2\pi\sigma^2).\]</div>
+<p>Consequently MLE is equivalent to MSE minimization. The conditional-mean identity follows from an orthogonal error decomposition:</p>
+<div class="rl-eq">\[\mathbb E[\|A-f(c)\|^2\mid c]=\operatorname{tr}\operatorname{Cov}(A\mid c)+\|\mathbb E[A\mid c]-f(c)\|^2.\]</div>
+<p>The population MSE minimizer is \(f^*(c)=\mathbb E[A\mid c]\). A mean need not be a valid action: a gripper can reach around an obstacle from either side, while the mean may collide.</p>
+<figure class="rl-figure">
+  <div class="rl-fighead"><h4>Interactive: mode averaging</h4><span>Two Gaussian action modes</span></div>
+  <label for="mix-weight">Probability of the right mode <output id="mix-val">50%</output></label><input id="mix-weight" type="range" min="0" max="100" value="50">
+  <canvas id="mix-plot" height="245" role="img" aria-label="Mixture density and deterministic mean; sliders update the distribution"></canvas>
+  <div class="rl-legend"><span><i class="rl-green"></i>Expert density</span><span><i class="rl-orange"></i>MSE prediction</span></div>
+  <p class="rl-live" id="mix-result" aria-live="polite"></p><figcaption>Illustrative one-dimensional distribution: modes at −2 and +2, standard deviation 0.35. The mean changes with mixture weights; it can lie in a low-density region. Real actions are multidimensional and constrained by environment dynamics.</figcaption>
+</figure>
+<p>For a learned positive-definite covariance, Gaussian NLL also includes \(\log\det\Sigma_\theta\):</p>
+<div class="rl-eq">\[\mathcal L=\tfrac12\mathbb E[(a-\mu)^\top\Sigma^{-1}(a-\mu)+\log\det\Sigma+d\log(2\pi)].\]</div>
+<p>Sample via \(a=\mu+L\xi,\ LL^\top=\Sigma,\ \xi\sim\mathcal N(0,I)\). A Gaussian mixture extends expressivity through \(p(a\mid c)=\sum_jw_j(c)\mathcal N(a;\mu_j,\Sigma_j)\), trained by mixture NLL and sampled by choosing a component then an action. Gaussian and mixture policies remain forms of imitation learning if fitted to demonstrations.</p>
+<h4>Multimodality versus missing information</h4>
+<div class="rl-eq">\[\operatorname{Cov}(A\mid C)=\mathbb E[\operatorname{Cov}(A\mid C,Z)\mid C]+\operatorname{Cov}(\mathbb E[A\mid C,Z]\mid C).\]</div>
+<p>A hidden variable \(Z\) may account for apparent multimodality. E.g., an occluded object may be on either side of a shelf. Sampling both strategies cannot identify the correct strategy in a particular scene if the information is unavailable. Better sensing and representation can be as important as richer generative models.</p>
+
+<h3>2.2 Action Chunking with Transformers (ACT)</h3>
+<p>ACT uses a conditional variational autoencoder with a Transformer decoder and an action chunk \(A\) <a class="rl-cite" href="#ref-act">[ACT]</a>.</p>
+<div class="rl-diagram rl-act" aria-label="ACT training and inference"><div><strong>Training input</strong><span>Observation + demonstrated chunk</span></div><b>→</b><div><strong>CVAE encoder</strong><span>\(q_\phi(z\mid A,c)\)</span></div><b>→</b><div><strong>Decoder</strong><span>\(\hat A=f_\theta(c,z)\)</span></div><p>Inference: observation + \(z=0\) in original ACT → decoder → action chunk</p></div>
+<div class="rl-eq">\[p_\theta(A\mid c)=\int p_\theta(A\mid c,z)p(z\mid c)\,dz,\quad p(z)=\mathcal N(0,I).\]</div>
+<p>Introduce \(q_\phi(z\mid A,c)\), a diagonal Gaussian; Jensen's inequality yields</p>
+<div class="rl-eq">\[\log p_\theta(A\mid c)\geq\operatorname{ELBO}=\mathbb E_q[\log p_\theta(A\mid c,z)]-D_{\rm KL}(q_\phi\Vert p).\]</div>
+<p>The gap equals \(D_{\rm KL}(q_\phi(z\mid A,c)\Vert p_\theta(z\mid A,c))\). For \(q=\mathcal N(\mu,\operatorname{diag}\sigma^2)\),</p>
+<div class="rl-eq">\[D_{\rm KL}(q\Vert\mathcal N(0,I))=\tfrac12\sum_j(\mu_j^2+\sigma_j^2-\log\sigma_j^2-1).\]</div>
+<p>Original ACT trains with an \(L_1\) reconstruction term (consistent with a fixed-scale Laplace likelihood up to constants) and KL penalty:</p>
+<div class="rl-eq">\[\mathcal L_{\rm ACT}=\mathbb E_{A,c,z\sim q_\phi}\|A-f_\theta(c,z)\|_1+\beta\mathbb E_{A,c}D_{\rm KL}(q_\phi\Vert\mathcal N(0,I)).\]</div>
+<p>Sampling during training uses \(z=\mu+\sigma\odot\epsilon\). The original inference sets \(z=0\), not random sampling from the learned posterior; a stochastic CVAE variant can sample the prior. A weighted KL objective is not the ordinary ELBO unless scaling matches. Posterior collapse, prior mismatch, and deterministic latent selection can limit usable diversity.</p>
+
+<h3>2.3 Diffusion Policy: learn a score in action space</h3>
+<p>Instead of predicting a final action directly, learn a local denoising field on noisy action chunks <a class="rl-cite" href="#ref-diffusion">[Diffusion Policy]</a>. Write \(x_0=\operatorname{vec}(A)\). Define noise levels \(n=1,\ldots,N\), \(\alpha_n=1-\beta_n\), and \(\bar\alpha_n=\prod_{i=1}^n\alpha_i\).</p>
+<div class="rl-eq">\[q(x_n\mid x_{n-1})=\mathcal N(\sqrt{\alpha_n}x_{n-1},\beta_nI),\quad x_n=\sqrt{\bar\alpha_n}x_0+\sqrt{1-\bar\alpha_n}\epsilon.\]</div>
+<p>The corruption-kernel score is \(-\epsilon/\sqrt{1-\bar\alpha_n}\). Denoising score matching regresses this target; the population optimal predictor is the marginal score \(\nabla_{x_n}\log p_n(x_n\mid c)\) by conditional expectation. A common weighted parameterization predicts noise:</p>
+<div class="rl-eq">\[\mathcal L_{\rm diff}=\mathbb E_{A,c,n,\epsilon}\|\epsilon-\epsilon_\theta(x_n,n,c)\|^2,\qquad s_\theta=-\frac{\epsilon_\theta}{\sqrt{1-\bar\alpha_n}}.\]</div>
+<figure class="rl-figure">
+  <div class="rl-fighead"><h4>Interactive: corruption hides modes</h4><span>Gaussian forward diffusion marginal</span></div>
+  <label for="noise-level">Signal scale \(\bar\alpha\) <output id="noise-val">1.00</output></label><input id="noise-level" type="range" min="0" max="100" value="100">
+  <canvas id="noise-plot" height="245" role="img" aria-label="Density of corrupted bimodal distribution"></canvas>
+  <div class="rl-legend"><span><i class="rl-green"></i>Noisy marginal</span><span><i class="rl-gray"></i>Standard Gaussian reference</span></div>
+  <figcaption>The exact marginal of the toy mixture after corruption: means \(\pm2\sqrt{\bar\alpha}\), variance \(\bar\alpha(0.35)^2+1-\bar\alpha\). The slider changes a probability distribution, not a simulated neural denoiser.</figcaption>
+</figure>
+<p><strong>Inference.</strong> Start at \(x_N\sim\mathcal N(0,I)\) when the terminal forward marginal is approximately Gaussian. A standard DDPM update (with scheduler-specific reverse variance) is</p>
+<div class="rl-eq">\[x_{n-1}=\frac{1}{\sqrt{\alpha_n}}\left(x_n-\frac{\beta_n}{\sqrt{1-\bar\alpha_n}}\epsilon_\theta(x_n,n,c)\right)+\sigma_n\xi_n,\quad \xi_n\sim\mathcal N(0,I).\]</div>
+<p>Reshape \(x_0\) into a chunk. DDIM and other samplers use different updates. Iterative inference trades numerical accuracy against latency. Multimodality arises because the denoising direction depends on the current sample, rather than predicting one conditional mean action.</p>
+<h4>Continuous-time formulation</h4>
+<p>For a forward SDE \(dX_u=f(X_u,u)du+g(u)dW_u\) with scalar state-independent diffusion coefficient, the reverse-time SDE and probability-flow ODE are <a class="rl-cite" href="#ref-sde">[Score SDE]</a>:</p>
+<div class="rl-eq">\[dX_u=[f(X_u,u)-g(u)^2\nabla_x\log p_u(X_u\mid c)]\,du+g(u)d\bar W_u,\]</div>
+<div class="rl-eq">\[\frac{dX_u}{du}=f(X_u,u)-\tfrac12g(u)^2\nabla_x\log p_u(X_u\mid c).\]</div>
+<p>These equations use data-to-noise time and are integrated backwards for generation. With an exact score and suitable regularity, the SDE and ODE share time-indexed marginals.</p>
+
+<h3>2.4 Conditional flow matching</h3>
+<p>Flow matching directly learns a velocity field. Use noise-to-data time here: \(\xi\sim\mathcal N(0,I),\,A\sim p_E(A\mid c)\) independently given context, and \(X_u=(1-u)\xi+uA\). The linear path derivative is \(A-\xi\).</p>
+<div class="rl-eq">\[\mathcal L_{\rm CFM}=\mathbb E_{A,c,\xi,u}\|v_\theta(X_u,u,c)-(A-\xi)\|^2.\]</div>
+<div class="rl-eq">\[v^*(x,u,c)=\mathbb E[A-\xi\mid X_u=x,u,c],\qquad \partial_u p_u+\nabla\cdot(p_uv^*)=0.\]</div>
+<p>The optimal vector field transports the probability path under appropriate regularity/existence conditions. Endpoint noise, couplings and timestep distributions can differ from this simplified path <a class="rl-cite" href="#ref-fm">[Flow Matching]</a>.</p>
+<div class="rl-diagram rl-flow" aria-label="Flow generation process"><div><strong>Base noise</strong><span>\(x_0=\xi\)</span></div><b>→</b><div><strong>Velocity field</strong><span>\(v_\theta(x,u,c)\)</span></div><b>→</b><div><strong>ODE integration</strong><span>\(x_{j+1}=x_j+\Delta u\,v_\theta\)</span></div><b>→</b><div><strong>Action chunk</strong><span>\(A=x_N\)</span></div></div>
+<p>Under an invertible differentiable flow, the log density obeys the instantaneous change of variables:</p>
+<div class="rl-eq">\[\log p_1(X_1\mid c)=\log p_0(X_0)-\int_0^1\nabla_x\!\cdot v_\theta(X_u,u,c)\,du.\]</div>
+<p>This does not make exact likelihood inexpensive in high dimensions. A flow-matching loss is not an exact NLL. A straight generative interpolation is not a straight or collision-free physical motion.</p>
+
+<h3>2.5 Vision–language–action (VLA) models</h3>
+<p>VLA models condition action generation on multimodal or semantic context, often using a pretrained vision-language model. Distribution parameterization is a separate design choice.</p>
+<div class="rl-table"><table><thead><tr><th></th><th>Token-based VLA: RT-2</th><th>Continuous flow VLA: \(\pi_0\)</th></tr></thead><tbody>
+<tr><th>Action representation</th><td>Discrete action tokens</td><td>Continuous action chunks</td></tr>
+<tr><th>Distribution</th><td>\(\prod_jp_\theta(y_j\mid y_{&lt;j},c)\)</td><td>\(A=\Phi_\theta(\xi,c)\)</td></tr>
+<tr><th>Training</th><td>Token cross-entropy</td><td>Conditional flow matching</td></tr>
+<tr><th>Inference</th><td>Autoregressive decode, dequantize</td><td>ODE integration</td></tr>
+</tbody></table></div>
+<p>RT-2 discretizes continuous action dimensions into 256 uniform bins <a class="rl-cite" href="#ref-rt2">[RT-2]</a>. With midpoint dequantization and an in-range action, bin width \(\Delta_j=(u_j-l_j)/B\) implies</p>
+<div class="rl-eq">\[\mathcal L_{\rm token}=-\mathbb E\sum_j\log p_\theta(y_j\mid y_{&lt;j},c),\qquad |a_j-\hat a_j|\leq\Delta_j/2.\]</div>
+<p>For a uniform residual, the quantization MSE is \(\Delta_j^2/12\). In robot joint space, \(\delta x\approx J(q)\delta q\) locally maps residual errors to end-effector errors. Incorrect tokens and clipping can produce additional errors. Greedy token decoding need not maximize the joint sequence probability.</p>
+<p>\(\pi_0\) combines a pretrained VLM and flow-based action expert <a class="rl-cite" href="#ref-pi0">[π₀]</a>. In the noise-to-data notation above, \(c=f_{\rm VLM}(I,q,\ell)\) and \(A=\Phi_\theta(\xi,c)\). Continuous generation avoids explicit action-token quantization but still requires numerical integration and adequate training coverage.</p>
+</section>
+
+<section id="temporal" class="rl-chapter">
+<h2><span>3</span> Temporal factorization and conditioning</h2>
+<p class="rl-intro">A long action prediction horizon is not a long memory, and neither guarantees long-horizon success.</p>
+<h3>3.1 Single-step, autoregressive, and joint chunk policies</h3>
+<p>A Markovian policy is \(\pi(a_t\mid s_t)\) or the observation approximation \(\pi(a_t\mid o_t)\). History-conditioned policies use \(\pi(a_t\mid h_t,\ell)\); recurrent state may summarize history as \(b_t=f(b_{t-1},o_t,a_{t-1})\).</p>
+<div class="rl-eq">\[p(A_t\mid c_t)=\prod_{j=0}^{H-1}p(a_{t+j}\mid a_{t:t+j-1},c_t).\]</div>
+<p>This chain rule is always possible for a joint distribution. Independent predictions \(\prod_jp(a_{t+j}\mid c_t)\) instead discard conditional action dependencies. ACT generates chunks jointly conditional on a latent; diffusion and flow generate chunks jointly through iterative transforms; autoregressive models generate sequentially.</p>
+<p>The distribution of a proposed chunk is not generally the same as the closed-loop distribution induced by replanning on future observations. In the trajectory factorization, the future policy factors depend on observations generated by preceding actions. A fixed open-loop chunk cannot react to information not yet observed.</p>
+<h3>3.2 Receding-horizon control</h3>
+<figure class="rl-figure">
+  <div class="rl-fighead"><h4>Interactive: prediction versus execution</h4><span>30 Hz illustrative control rate</span></div>
+  <label for="pred-h">Prediction horizon <output id="pred-val">12 actions</output></label><input id="pred-h" type="range" min="4" max="24" value="12">
+  <label for="exec-k">Execution horizon <output id="exec-val">4 actions</output></label><input id="exec-k" type="range" min="1" max="12" value="4">
+  <div id="timeline" class="rl-timeline" aria-label="Overlapping prediction and execution horizons"></div>
+  <div class="rl-legend"><span><i class="rl-green"></i>Executed prefix</span><span><i class="rl-gray"></i>Proposed, not yet executed</span></div>
+  <p id="horizon-result" class="rl-live" aria-live="polite"></p>
+  <figcaption>The policy generates \(H\) actions and executes only \(K\) before acquiring new information and replanning. This diagram assumes synchronous inference and ignores overlap with perception/control.</figcaption>
+</figure>
+<p>For a synchronous controller, generating the next chunk without a pause requires policy and other loop latency to fit approximately within \(K/f_c\), where \(f_c\) is control frequency. Asynchronous pipelines alter this budget; observation freshness still matters.</p>
+<p>Temporal ensembling aggregates overlapping predictions for the same physical step, e.g.</p>
+<div class="rl-eq">\[a_t=\frac{\sum_{r\in\mathcal I_t}w_r\hat a_{t\mid r}}{\sum_{r\in\mathcal I_t}w_r}.\]</div>
+<p>It may smooth commands but can retain stale predictions or average incompatible modes. Chunking changes the trade-off between policy calls, consistency, and feedback; it does not remove the effects of distribution shift.</p>
+<h3>3.3 Compounding errors and distribution shift</h3>
+<p>Imitation training samples \(c\sim d^E\); deployment visits \(c\sim d^\pi\). If \(g\in[0,1]\), the gap in expected error obeys</p>
+<div class="rl-eq">\[|\mathbb E_{d^\pi}g-\mathbb E_{d^E}g|\leq\operatorname{TV}(d^\pi,d^E).\]</div>
+<p>If an imitation policy has probability of deviating at most \(\epsilon\) on expert histories per step, a union bound gives \(P(\text{deviation by }t)\leq\min(1,t\epsilon)\). With bounded per-step excess cost after divergence,</p>
+<div class="rl-eq">\[\mathbb E[C_\pi-C_E]\leq\sum_{t=1}^T\min(1,t\epsilon)\leq \epsilon T(T+1)/2=O(T^2\epsilon).\]</div>
+<p>This worst-case result has assumptions and a trivial \(T\) cap. It is not a universal empirical error law. DAgger collects labels at learner-induced states and improves horizon dependence with additional cost-to-go and online learning assumptions <a class="rl-cite" href="#ref-dagger">[DAgger]</a>.</p>
+<p>External disturbances, novel objects, lighting, changes in physical parameters, and other agents can also alter the visitation distribution even if imitation is accurate.</p>
+</section>
+
+<section id="world" class="rl-chapter">
+<h2><span>4</span> World models and world–action models</h2>
+<p class="rl-intro">Distinguish behavior generation, consequence prediction, and planning.</p>
+<div class="rl-distributions">
+<div><strong>Policy</strong><span>\(p(A\mid C)\)</span><small>Which action is plausible?</small></div>
+<div><strong>World model</strong><span>\(p(F\mid C,A)\)</span><small>What happens if we execute it?</small></div>
+<div><strong>Inverse model</strong><span>\(p(A\mid C,F)\)</span><small>How could we reach this future?</small></div>
+<div><strong>Joint WAM</strong><span>\(p(A,F\mid C)\)</span><small>Which action and future are jointly plausible?</small></div>
+</div>
+<div class="rl-eq">\[p(A,F\mid C)=p(A\mid C)p(F\mid C,A)=p(F\mid C)p(A\mid C,F).\]</div>
+<p>These factorizations are mathematical identities, not interchangeable trained architectures. Learning the joint from demonstration data does not automatically establish calibrated interventional dynamics \(p(F\mid C,\operatorname{do}(A))\). Observational and interventional predictions coincide under appropriate sufficient-state, sequential exchangeability, support and consistency assumptions.</p>
+<h3>4.1 Pixel-space models</h3>
+<p>An action-conditioned observation model represents</p>
+<div class="rl-eq">\[p_\psi(F_t\mid h_t,A_t)=\prod_{j=0}^{H-1}p_\psi(o_{t+j+1}\mid h_t,o_{t+1:t+j},a_{t:t+j}).\]</div>
+<p>Fit conditional NLL, a variational bound, diffusion or flow matching, depending on the observation parameterization. Pixel prediction can preserve interpretable visual detail but also spend capacity on nuisance textures or lighting. Contact force, friction and occluded state may be absent from images.</p>
+<h3>4.2 Latent dynamics and Dreamer</h3>
+<p>Latent world models learn a compact state for predicting dynamics and rewards. A recurrent state-space model (RSSM) uses a deterministic recurrent state \(m_t\), distinct from observation history \(h_t\):</p>
+<div class="rl-eq">\[m_t=f_\psi(m_{t-1},z_{t-1},a_{t-1}),\quad z_t\sim q_\phi(z_t\mid m_t,o_t),\quad \hat z_t\sim p_\psi(z_t\mid m_t).\]</div>
+<p>Observation and reward decoders are \(p_\psi(o_t\mid m_t,z_t)\) and \(p_\psi(r_t\mid m_t,z_t)\). A foundational variational objective is</p>
+<div class="rl-eq">\[\mathcal L_{\rm RSSM}=\mathbb E_q\sum_t[-\log p_\psi(o_t\mid m_t,z_t)-\log p_\psi(r_t\mid m_t,z_t)+\beta D_{\rm KL}(q_\phi\Vert p_\psi)].\]</div>
+<p>DreamerV3 uses categorical stochastic latents, separate dynamics and representation KL gradients, free nats, continuation and other prediction objectives. The equation is the basic abstraction, not its full implementation. Its actor and critic learn from imagined latent trajectories <a class="rl-cite" href="#ref-dreamer">[DreamerV3]</a>.</p>
+<div class="rl-eq">\[\hat G_t=\sum_{j=0}^{H-1}\gamma^j\hat r_{t+j}+\gamma^H V_\omega(m_{t+H},z_{t+H}).\]</div>
+<h3>4.3 JEPA and predictive embeddings</h3>
+<p>A joint-embedding predictive architecture can learn to predict future representations rather than reconstruct pixels. An illustrative action-conditioned objective is</p>
+<div class="rl-eq">\[z_t=E_\phi(o_t),\quad \hat z_{t+j}=F_\psi(z_t,A_{t:t+j-1}),\quad \mathcal L_{\rm JEPA}=\mathbb E\sum_j d(\hat z_{t+j},\operatorname{sg}[E_{\bar\phi}(o_{t+j})]).\]</div>
+<p>Here \(d\) is a latent discrepancy and \(\operatorname{sg}\) stops gradients. V-JEPA 2-AC uses action-conditioned latent prediction and robotic planning <a class="rl-cite" href="#ref-jepa">[V-JEPA 2]</a>. Deterministic embedding prediction does not by itself define a calibrated stochastic density. Multiple future modes require a suitable probabilistic extension.</p>
+<p>For a goal embedding \(z_g\), a planner may solve \(\min_A d(\hat z_{t+H}(A),z_g)+\eta C(A)\). Representation quality is control-dependent: task-relevant states, transitions and rewards must remain distinguishable. A useful latent representation is not automatically sufficient.</p>
+<h3>4.4 Joint world–action models</h3>
+<p>Define joint vector \(Y=[\operatorname{vec}(A),\operatorname{vec}(Z^+)]\). A generic joint flow implementation can train with \(Y_u=(1-u)\xi+uY\):</p>
+<div class="rl-eq">\[\mathcal L_{\rm joint}=\mathbb E\|v_\theta(Y_u,u,C)-(Y-\xi)\|^2,\quad (A,Z^+)=\Phi_\theta(\xi,C).\]</div>
+<p>Different modalities may use different scaling, paths and model components. DreamZero is a representative joint video-action model <a class="rl-cite" href="#ref-wam">[DreamZero]</a>. Dreamer and V-JEPA 2 are related world-model approaches but not necessarily joint video-action WAMs under this narrower definition.</p>
+<p>Sampling joint actions and futures does not automatically allow an arbitrary candidate action to be clamped and evaluated. Conditional generation or a separate action-conditioned predictor may be needed. Predictive accuracy for novel interventions must be measured.</p>
+<h3>4.5 World-model error propagation</h3>
+<p>For true dynamics \(z_{t+1}=f(z_t,a_t)\), model \(\hat f\), common actions, uniform error \(\delta\) and model Lipschitz constant \(L\), errors satisfy \(e_{t+1}\leq Le_t+\delta\). Starting at \(e_0=0\),</p>
+<div class="rl-eq">\[e_H\leq \delta\sum_{j=0}^{H-1}L^j=\begin{cases}\delta(L^H-1)/(L-1),&L\ne1\\H\delta,&L=1.\end{cases}\]</div>
+<p>Stable dynamics can bound error, neutral dynamics permit linear growth, and expansive dynamics permit exponential growth. This is a simplified bound, not a guarantee in contact-rich stochastic systems.</p>
+</section>
+
+<section id="objectives" class="rl-chapter">
+<h2><span>5</span> Distribution matching and policy improvement</h2>
+<p class="rl-intro">Imitation models how a demonstrator acts. Reward optimization changes the distribution toward higher expected utility.</p>
+<h3>5.1 KL direction</h3>
+<div class="rl-eq">\[D_{\rm KL}(p\Vert q)=\mathbb E_p\log(p/q)\geq0.\]</div>
+<p>Forward KL \(D_{\rm KL}(p_E\Vert\pi)\) penalizes missing expert mass. Reverse KL \(D_{\rm KL}(\pi\Vert p_E)\) penalizes mass placed in low-expert-density regions. With a restricted unimodal approximating family, separated modes often produce coverage-seeking vs. mode-seeking solutions. Neither property is universal: if both distributions can coincide and global optimization succeeds, either direction minimizes at equality.</p>
+<h3>5.2 Reinforcement learning and policy gradients</h3>
+<div class="rl-eq">\[J(\pi)=\mathbb E_{\tau\sim p_\pi}\left[\sum_{t=0}^{T-1}\gamma^t r_t\right],\qquad \mathcal A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s).\]</div>
+<p>For an infinite-horizon discounted MDP with normalized occupancy \(d^\pi_\gamma(s)=(1-\gamma)\sum_{t\geq0}\gamma^tP(s_t=s)\), the policy gradient is</p>
+<div class="rl-eq">\[\nabla_\theta J=\frac{1}{1-\gamma}\mathbb E_{d^\pi_\gamma,\pi_\theta}[\nabla_\theta\log\pi_\theta(a\mid s)\,\mathcal A^\pi(s,a)].\]</div>
+<p>Likelihood ratios are straightforward for categorical or Gaussian policies; implicit continuous generative policies require additional techniques. The theorem assumes appropriate differentiability, integrability and state/history sufficiency.</p>
+<h3>5.3 KL-regularized policy improvement</h3>
+<p>At a fixed context and fixed action utility \(Q\), optimize</p>
+<div class="rl-eq">\[\max_\pi\{\mathbb E_\pi Q(c,a)-\lambda D_{\rm KL}(\pi(\cdot\mid c)\Vert\pi_{\rm ref}(\cdot\mid c))\}.\]</div>
+<p>A Lagrange multiplier for normalization gives \(Q-\lambda(\log(\pi/\pi_{\rm ref})+1)+\eta=0\). Thus</p>
+<div class="rl-eq">\[\boxed{\pi^*(a\mid c)=\frac{\pi_{\rm ref}(a\mid c)\exp(Q(c,a)/\lambda)}{Z(c)}},\quad Z(c)=\mathbb E_{\pi_{\rm ref}}[\exp(Q/\lambda)].\]</div>
+<p>Assume \(\lambda&gt;0\) and finite \(Z\). For the constrained version, \(\lambda\) is the dual variable for the KL budget. Exact support zeros of the reference cannot gain probability under finite reverse KL.</p>
+<figure class="rl-figure">
+  <div class="rl-fighead"><h4>Interactive: reward-tilted actions</h4><span>Fixed context, exact two-action solution</span></div>
+  <label for="temperature">KL temperature \(\lambda\) <output id="temp-val">0.50</output></label><input id="temperature" type="range" min="0.1" max="3" step="0.05" value="0.5">
+  <div class="rl-bars" id="reward-bars" aria-label="Reference and improved action probability bars"></div>
+  <p id="reward-result" class="rl-live" aria-live="polite"></p>
+  <figcaption>Reference probabilities 0.4 and 0.6; utilities 1.0 and 0.2. Low temperature concentrates mass on the better action. This is a fixed-context example, not an entire sequential RL solution.</figcaption>
+</figure>
+<p>For sequential control the regularized soft Bellman equations are</p>
+<div class="rl-eq">\[Q_\lambda^*(s,a)=r(s,a)+\gamma\mathbb E_{P}[V_\lambda^*(s')],\qquad V_\lambda^*(s)=\lambda\log\mathbb E_{\pi_{\rm ref}}e^{Q_\lambda^*(s,a)/\lambda}.\]</div>
+<p>The optimal policy is \(\pi^*_\lambda(a\mid s)=\pi_{\rm ref}(a\mid s)e^{(Q_\lambda^*-V_\lambda^*)/\lambda}\).</p>
+<h3>5.4 Reward-weighted regression and generative imitation</h3>
+<p>For behavior distribution \(\mu\), construct \(q_\lambda(a\mid c)\propto\mu(a\mid c)e^{\mathcal A(c,a)/\lambda}\), then fit \(q_\lambda\) via forward KL:</p>
+<div class="rl-eq">\[\mathcal L_{\rm AWR}=-\mathbb E_{c\sim d_{\cal D},a\sim\mu}[w(c,a)\log\pi_\theta(a\mid c)],\quad w=e^{\mathcal A/\lambda}/Z(c).\]</div>
+<p>Practical AWR uses approximate advantages and often unnormalized/clipped weights <a class="rl-cite" href="#ref-awr">[AWR]</a>. Unnormalized context-dependent weights also change effective context weighting; they are not always the same optimization with restricted models.</p>
+<div class="rl-eq">\[\mathcal L_{\rm weighted\ diff}=\mathbb E[w(c,A)\|\epsilon-\epsilon_\theta(x_n,n,c)\|^2],\]</div>
+<div class="rl-eq">\[\mathcal L_{\rm weighted\ FM}=\mathbb E[w(c,A)\|v_\theta(X_u,u,c)-(A-\xi)\|^2].\]</div>
+<p>For nonnegative finite weights on clean data and appropriate population consistency, the target conditional distribution is \(p_w(A\mid c)=w(c,A)\mu(A\mid c)/Z(c)\). This does not add missing recovery actions or guarantee correct rewards. Weight concentration reduces effective sample size \(N_{\rm eff}=(\sum_iw_i)^2/\sum_iw_i^2\).</p>
+<h3>5.5 PPO and GRPO</h3>
+<p>PPO's clipped surrogate uses the ratio to the data-collecting policy <a class="rl-cite" href="#ref-ppo">[PPO]</a>:</p>
+<div class="rl-eq">\[\rho_t=\frac{\pi_\theta(a_t\mid c_t)}{\pi_{\rm old}(a_t\mid c_t)},\qquad J_{\rm clip}=\mathbb E[\min(\rho_t\hat{\mathcal A}_t,\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\hat{\mathcal A}_t)].\]</div>
+<p>Generalized advantage estimation uses \(\delta_t=r_t+\gamma V(c_{t+1})-V(c_t)\) and \(\hat{\mathcal A}_t=\sum_j(\gamma\lambda_{\rm GAE})^j\delta_{t+j}\) with appropriate terminal handling. Clipping discourages large ratio changes, not a strict KL constraint. Optional reference regularization \(-\beta\mathbb E_cD_{\rm KL}(\pi_\theta\Vert\pi_{\rm ref})\) is conceptually distinct from clipping to \(\pi_{\rm old}\).</p>
+<p>GRPO, originally introduced for language-model optimization <a class="rl-cite" href="#ref-grpo">[GRPO]</a>, samples groups of outputs with a common prompt and computes group-relative advantages \(\hat{\mathcal A}_i=(R_i-\bar R)/(s_R+\varepsilon)\). It replaces a learned critic in that setting and applies a token-level PPO-style surrogate plus reference KL. A robot chunk-level analogue can use candidate rewards and corresponding chunk ratios, provided these ratios are estimable; this is not the original algorithm. Physical resets, sparse rewards, model-evaluator error and group-dependent normalization complicate such adaptations.</p>
+<h3>5.6 Diffusion RL and flow RL</h3>
+<p>DPPO treats stochastic denoising as an extended sampling process <a class="rl-cite" href="#ref-dppo">[DPPO]</a>. For path \(\zeta=(x_N,\ldots,x_0)\), \(x_0=A\),</p>
+<div class="rl-eq">\[p_\theta(\zeta\mid c)=p(x_N)\prod_{n=N}^1 p_\theta(x_{n-1}\mid x_n,c),\quad \nabla_\theta\log p_\theta(\zeta\mid c)=\sum_n\nabla_\theta\log p_\theta(x_{n-1}\mid x_n,c).\]</div>
+<p>For a final reward independent of \(\theta\) conditional on the path, the fixed-context score-function gradient is \(\mathbb E[R(c,A)\nabla\log p_\theta(\zeta\mid c)]\). Tractable stochastic transition likelihoods enable policy optimization without evaluating the full marginal action density. By data processing, path KL bounds marginal action KL from above.</p>
+<p>For a differentiable flow sampler \(A=\Phi_\theta(\xi,c)\), a differentiable critic gives</p>
+<div class="rl-eq">\[\nabla_\theta\mathbb E_\xi Q_\omega(c,\Phi_\theta(\xi,c))=\mathbb E_\xi[\nabla_AQ_\omega(c,A)\,\partial_\theta\Phi_\theta(\xi,c)].\]</div>
+<p>A poor critic can be exploited. Weighted flow matching is an alternative. Flow Policy Optimization (FPO) constructs a PPO-compatible ratio proxy from conditional flow-matching losses <a class="rl-cite" href="#ref-fpo">[FPO]</a>. Schematically, \(\tilde\rho=\exp(\mathcal L_{\rm old}-\mathcal L_\theta)\); this is not in general the exact \(\pi_\theta(A\mid c)/\pi_{\rm old}(A\mid c)\). Solver, loss estimator and algorithm details matter.</p>
+<h3>5.7 Predictive action selection: a general synthesis</h3>
+<p>A baseline policy proposes \(A_i\sim\pi_{\rm ref}(\cdot\mid C)\); an action-conditioned world model predicts \(F_{ij}\sim p_\psi(\cdot\mid C,A_i)\). Candidate utility is estimated by the mean over predicted futures:</p>
+<div class="rl-eq">\[\hat U(C,A_i)=\frac1N\sum_j U(C,A_i,F_{ij}),\quad A^*=\arg\max_i\hat U(C,A_i).\]</div>
+<p>Alternatively, resample candidates with weights proportional to \(e^{\hat U/\lambda}\). This approximates a reward-tilted reference distribution when the world model is accurate and samples sufficiently cover the relevant actions. Uncertainty and physical constraints may require a validated independent safety mechanism.</p>
+<div class="rl-diagram rl-loop" aria-label="Predictive action selection"><div><strong>Behavior prior</strong><span>Sample candidate chunks</span></div><b>→</b><div><strong>World model</strong><span>Predict outcomes</span></div><b>→</b><div><strong>Utility / constraints</strong><span>Score candidates</span></div><b>→</b><div><strong>Controller</strong><span>Execute prefix, reobserve</span></div></div>
+</section>
+
+<section id="comparison" class="rl-chapter">
+<h2><span>6</span> Unified comparison and evaluation</h2>
+<p class="rl-intro">Compare models at the level of distributions, objectives, and inference mechanisms—not popularity or scale.</p>
+<div class="rl-table rl-matrix"><table><thead><tr><th>Method</th><th>Mathematical target</th><th>Training</th><th>Inference / multimodality</th><th>Representative work</th></tr></thead><tbody>
+<tr><th>MSE / Gaussian BC</th><td>\(\mathcal N(\mu,\Sigma)\)</td><td>NLL / MSE</td><td>Direct prediction or sample; unimodal Gaussian</td><td>Behavior cloning</td></tr>
+<tr><th>ACT</th><td>\(\int p(A\mid c,z)p(z)dz\)</td><td>\(L_1+\beta\mathrm{KL}\)</td><td>Parallel chunk; original deterministic \(z=0\)</td><td><a href="#ref-act">ACT</a></td></tr>
+<tr><th>Diffusion</th><td>\(p(A\mid c)\) via score</td><td>Noise / score regression</td><td>Iterative denoising; continuous modes</td><td><a href="#ref-diffusion">Diffusion Policy</a></td></tr>
+<tr><th>Flow matching</th><td>\(A=\Phi(\xi,c)\)</td><td>Velocity regression</td><td>ODE; continuous modes</td><td><a href="#ref-fm">FM</a></td></tr>
+<tr><th>Token VLA</th><td>\(\prod_jp(y_j\mid y_{&lt;j},c)\)</td><td>Cross-entropy</td><td>Autoregression; discrete modes</td><td><a href="#ref-rt2">RT-2</a></td></tr>
+<tr><th>Flow VLA</th><td>\(p(A\mid o,q,\ell)\)</td><td>CFM</td><td>ODE; continuous modes</td><td><a href="#ref-pi0">π₀</a></td></tr>
+<tr><th>RL</th><td>Reward-optimized policy</td><td>Expected return / surrogate</td><td>Parameterization-dependent</td><td><a href="#ref-ppo">PPO</a>, <a href="#ref-dppo">DPPO</a>, <a href="#ref-fpo">FPO</a></td></tr>
+<tr><th>Latent world model</th><td>Latent transition + actor</td><td>Variational prediction + RL</td><td>Imagination; latent stochasticity</td><td><a href="#ref-dreamer">DreamerV3</a></td></tr>
+<tr><th>JEPA world model</th><td>Future embedding</td><td>Predictive discrepancy</td><td>Planning; not inherently probabilistic</td><td><a href="#ref-jepa">V-JEPA 2</a></td></tr>
+<tr><th>Joint WAM</th><td>\(p(A,F\mid c)\)</td><td>Joint generative learning</td><td>Joint samples; action and outcome modes</td><td><a href="#ref-wam">DreamZero</a></td></tr>
+</tbody></table></div>
+<h3>6.1 Failure modes and diagnostics</h3>
+<div class="rl-table"><table><thead><tr><th>Failure mechanism</th><th>Diagnostic</th><th>Evaluation / mitigation</th></tr></thead><tbody>
+<tr><th>Mode averaging</th><td>Invalid intermediate strategy</td><td>Mode coverage; richer distribution</td></tr>
+<tr><th>Partial observability</th><td>Conflicting behavior under identical context</td><td>Ablate history and sensing; belief sufficiency</td></tr>
+<tr><th>Covariate shift</th><td>Errors on learner-induced states</td><td>Closed-loop recovery, interaction data</td></tr>
+<tr><th>Quantization</th><td>Precision floor</td><td>Physical action residuals; continuous decoder</td></tr>
+<tr><th>Latency / stale chunks</th><td>Execution reacts too late</td><td>End-to-end latency and disturbance response</td></tr>
+<tr><th>Sampling inconsistency</th><td>Repeated strategy switches</td><td>Temporal coherence, persistent context</td></tr>
+<tr><th>World-model drift</th><td>Multi-step predictions leave valid state space</td><td>Rollout error and intervention tests</td></tr>
+<tr><th>Reward misspecification</th><td>High predicted reward, poor actual outcomes</td><td>Task metrics and independent constraints</td></tr>
+<tr><th>Miscalibration</th><td>Confidence unrelated to failure</td><td>Brier score, reliability diagrams, risk–coverage</td></tr>
+</tbody></table></div>
+<h3>6.2 Evaluate claims at the correct level</h3>
+<p>Distribution learning: likelihood where tractable, distributional discrepancy, coverage and diversity. Control: success, time, recovery, smoothness, constraint violations. World model: predictive calibration, multi-step accuracy, effect prediction. Deployment: end-to-end latency, training data, compute and physical resets.</p>
+<p>In comparisons, control for dataset, action representation, context, control frequency, parameter budget and inference compute. Distinguish mathematical identities, conditional theoretical results, empirical findings and hypotheses. For example, diffusion expressivity does not establish superiority over ACT on every task.</p>
+<h3>6.3 Uncertainty and risk</h3>
+<p>Predictive uncertainty includes aleatoric variability and epistemic model uncertainty. In a Bayesian model with parameter \(\psi\), total covariance decomposes</p>
+<div class="rl-eq">\[\operatorname{Cov}(F\mid C,A,\mathcal D)=\mathbb E_\psi[\operatorname{Cov}(F\mid C,A,\psi)]+\operatorname{Cov}_\psi(\mathbb E[F\mid C,A,\psi]).\]</div>
+<p>Here expectations use \(p(\psi\mid\mathcal D)\). Generative diversity alone is not calibrated epistemic uncertainty. A chance-constrained controller may require \(P_\pi(\text{violation})\leq\delta\); model-predicted feasibility is not a real-world guarantee.</p>
+</section>
+
+<section id="exercises" class="rl-chapter">
+<h2><span>7</span> Self-check derivations</h2>
+<p class="rl-intro">Attempt each problem before revealing the solution. Work at the level of distributions, not specific APIs.</p>
+<div class="rl-exercise">
+<h3>1. MSE, maximum likelihood and modes</h3><p>Let \(p_E(a\mid c)=\tfrac12\mathcal N(-2,0.01)+\tfrac12\mathcal N(2,0.01)\). A policy has density \(\mathcal N(\mu,1)\). Derive its NLL, optimal mean, and minimum population MSE. Why might the resulting deterministic behavior fail?</p>
+<details><summary>Show solution</summary><p>NLL is \(\tfrac12(a-\mu)^2+\tfrac12\log(2\pi)\). Differentiating expected NLL gives \(\mu^*=\mathbb E[A]=0\). By total variance, the minimum MSE is \(0.01+4=4.01\). The mean need not belong to a high-density mode. The statistical objective, not limited network capacity, causes averaging.</p></details>
+</div>
+<div class="rl-exercise">
+<h3>2. Conditional flow matching and the continuity equation</h3><p>For \(X_u=(1-u)\xi+uA\), derive the MSE-optimal velocity and show that it satisfies the marginal continuity equation in the weak sense.</p>
+<details><summary>Show solution</summary><p>Squared-error regression gives \(v^*(x,u,c)=\mathbb E[A-\xi\mid X_u=x,u,c]\). For smooth compactly supported \(\varphi\),</p><div class="rl-eq">\[\frac d{du}\mathbb E\varphi(X_u)=\mathbb E[\nabla\varphi(X_u)^\top(A-\xi)]=\int\nabla\varphi^\top v^*p_u\,dx.\]</div><p>Integration by parts (under suitable regularity) yields \(\partial_up_u+\nabla\cdot(p_uv^*)=0\). The model learns a local field, not a final mean action.</p></details>
+</div>
+<div class="rl-exercise">
+<h3>3. KL-constrained improvement</h3><p>For reference probabilities (0.4, 0.6) and utilities (1.0, 0.2), derive the optimizer of \(\max_\pi\mathbb E_\pi Q\) subject to \(D_{\rm KL}(\pi\Vert\pi_{\rm ref})\leq\epsilon\). Evaluate the penalized solution at \(\lambda=0.5\).</p>
+<details><summary>Show solution</summary><p>The normalization multiplier in the penalized Lagrangian leads to \(\pi^*\propto\pi_{\rm ref}e^{Q/\lambda}\), with the dual temperature chosen for the constraint. At 0.5, \(\pi^*(a_1)=0.4e^2/(0.4e^2+0.6e^{0.4})\approx0.768\); the other probability is 0.232. As \(\lambda\to\infty\), the solution approaches the reference (for bounded utility).</p></details>
+</div>
+<div class="rl-exercise">
+<h3>4. Multimodality or missing information?</h3><p>A robot must choose left or right around an occluded obstacle. The correct path is determined by \(Z\in\{0,1\}\), equally likely given observation \(C\). If \(A\) is deterministic given \(Z\), compute \(H(A\mid C)\), \(H(A\mid C,Z)\), and \(I(A;Z\mid C)\). Can a perfect generative imitation model resolve the hidden state?</p>
+<details><summary>Show solution</summary><p>In bits, \(H(A\mid C)=1,\ H(A\mid C,Z)=0,\ I(A;Z\mid C)=1\). A policy that only sees \(C\) can faithfully learn both modes but cannot know which path is correct for this particular hidden state. Conditioning on the informative variable resolves ambiguity if it is actually observed.</p></details>
+</div>
+<h3>What to master next</h3>
+<ol class="rl-study"><li><strong>Likelihood and statistical learning:</strong> derive BC risk and study trajectory-level covariate shift.</li><li><strong>Variational inference:</strong> derive CVAE ELBO and implement latent chunk prediction.</li><li><strong>Generative modeling:</strong> implement a two-mode diffusion and flow policy; inspect sampled distributions.</li><li><strong>Decision optimization:</strong> derive KL-regularized policy improvement and reward-weighted learning.</li><li><strong>Predictive control:</strong> compare a direct policy with an action-conditioned planner under controlled disturbances.</li></ol>
+<div class="rl-note"><strong>Unifying result (under specified regularization).</strong> A baseline behavior prior, a model of consequences, and a utility function can be combined as \(\pi^*(A\mid C)\propto\pi_{\rm ref}(A\mid C)\exp(\mathbb E_{F\sim p_\psi}[U(C,A,F)]/\lambda)\). This is a particular fixed-context decision objective, not a claim that every architecture optimizes it.</div>
+</section>
+
+<section id="references" class="rl-chapter">
+<h2>Primary readings</h2>
+<p>Original papers and mathematical foundations, grouped by subject. The guide distinguishes simplified pedagogical equations from paper-specific implementations.</p>
+<div class="rl-refs">
+<h3>Imitation and action generation</h3>
+<p id="ref-dagger">Ross, Gordon &amp; Bagnell (2011). <a href="https://proceedings.mlr.press/v15/ross11a.html">A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning.</a> AISTATS.</p>
+<p id="ref-act">Zhao et al. (2023). <a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware.</a> RSS.</p>
+<p id="ref-sde">Song et al. (2021). <a href="https://arxiv.org/abs/2011.13456">Score-Based Generative Modeling through Stochastic Differential Equations.</a> ICLR.</p>
+<p id="ref-diffusion">Chi et al. (2023). <a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion.</a> RSS.</p>
+<p id="ref-fm">Lipman et al. (2023). <a href="https://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling.</a> ICLR.</p>
+<h3>Vision–language–action</h3>
+<p id="ref-rt2">Brohan et al. (2023). <a href="https://arxiv.org/abs/2307.15818">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control.</a> CoRL.</p>
+<p id="ref-pi0">Black et al. (2024). <a href="https://arxiv.org/abs/2410.24164">π₀: A Vision-Language-Action Flow Model for General Robot Control.</a> Preprint.</p>
+<h3>Reinforcement learning</h3>
+<p id="ref-ppo">Schulman et al. (2017). <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms.</a></p>
+<p id="ref-awr">Peng et al. (2019). <a href="https://arxiv.org/abs/1910.00177">Advantage-Weighted Regression.</a></p>
+<p id="ref-grpo">Shao et al. (2024). <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.</a></p>
+<p id="ref-dppo">Ren et al. (2024). <a href="https://arxiv.org/abs/2409.00588">Diffusion Policy Policy Optimization.</a></p>
+<p id="ref-fpo">McAllister et al. (2025). <a href="https://arxiv.org/abs/2507.21053">Flow Matching Policy Gradients.</a></p>
+<h3>World models</h3>
+<p id="ref-dreamer">Hafner et al. (2023; 2025 journal version). <a href="https://arxiv.org/abs/2301.04104">Mastering Diverse Domains through World Models.</a> <a href="https://doi.org/10.1038/s41586-025-08744-2">Nature.</a></p>
+<p id="ref-jepa">Assran et al. (2025). <a href="https://arxiv.org/abs/2506.09985">V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning.</a></p>
+<p id="ref-wam">Ye et al. (2026). <a href="https://arxiv.org/abs/2602.15922">World Action Models are Zero-shot Policies.</a> Preprint.</p>
+</div>
+<p class="rl-scope">Educational scope: mathematical foundations and representative research, not an exhaustive literature survey or universal empirical ranking. Experimental evidence is required for any claim about real-world performance.</p>
+</section>
+</div></div></div>
