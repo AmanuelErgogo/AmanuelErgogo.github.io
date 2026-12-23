@@ -155,9 +155,9 @@
   - src: /assets/portfolio/msc-localization/simulation-environment.png
     alt: Top-down CoppeliaSim indoor environment with obstacles and a red LiDAR scan region.
     caption: Simulated indoor environment and LiDAR observations (Fig. 6.4).
-  - src: /assets/portfolio/msc-localization/sensor-fusion.png
+  - src: /assets/portfolio/msc-localization/sensor-fusion.svg
     alt: Motion prediction, LiDAR scan matching and IMU measurements feeding a Kalman fusion stage.
-    caption: Multi-sensor localization pipeline (Fig. 1.1).
+    caption: Multi-sensor localization pipeline (redrawn from Fig. 1.1).
   - src: /assets/portfolio/msc-localization/ekf-trajectory.png
     alt: Plot comparing the motion model, ICP, fused pose estimate and ground-truth trajectory.
     caption: Estimated trajectories against simulation ground truth (Fig. 6.11).
