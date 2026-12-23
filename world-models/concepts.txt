@@ -1,0 +1,110 @@
+@Foundations|classical,rl
+Embodied AI|Intelligence expressed through a body that senses and acts in an environment.
+Physical AI|A broad term for AI that models or interacts with the physical world.
+Robot learning|Learning robot behavior or models of the robot and its surroundings from experience.
+Agent|An entity that observes, makes decisions and acts.
+Embodiment|The physical or simulated body through which an agent interacts. Its reach and sensors constrain what is feasible.
+Environment|The external system in which the agent operates, including objects and other agents.
+State|Variables sufficient to describe the system for a specified prediction or decision problem. Some may be hidden.
+Observation|A sensor measurement that provides potentially incomplete information about the state.
+Action|An intervention performed by an agent, such as closing a gripper.
+Transition|A change from one state to another over a specified interval.
+Dynamics|The rules or probability distributions governing how states evolve over time.
+Trajectory|A time-ordered sequence of states, observations or actions.
+Horizon|The number of steps or duration considered during prediction, planning or execution.
+Markov decision process (MDP)|A sequential decision problem with states, actions, transition probabilities and rewards. The current state and action suffice to predict the next state distribution.
+Partially observable MDP (POMDP)|A decision problem in which the agent receives observations generated from a potentially hidden state.
+Belief state|A probability distribution over possible current states given observations, actions and prior knowledge.
+State estimation|Inferring the current state from noisy observations, past actions and a model. An extended Kalman filter is one example.
+@Model functions|manip,wam,vla
+Perception model|Extracts information about the current observation, such as object locations or masks.
+State estimator|Combines available evidence to infer the current or hidden state.
+Forward dynamics model|Predicts the state resulting from a specified action and current state.
+Inverse dynamics model (IDM)|Infers actions compatible with a transition. Several trajectories may connect the same pair of observations.
+Policy|Selects an action or distribution over actions given available observations, history or goals.
+Reward model|Estimates immediate reward or a preference score for a state, action or behavior.
+Value model|Estimates expected cumulative future reward under a policy from a state or state–action pair.
+World model (WM)|In predictive robotics, a model of task-relevant world evolution. Action conditioning lets it forecast consequences of candidate interventions. Classical robotics also uses the term for a shared representation of the current world.
+World-action model (WAM)|Couples future world modeling with executable action generation in training, inference or both. Definitions vary on whether explicit prediction is required at deployment.
+Foundation model|A broadly pretrained model adaptable to multiple downstream tasks.
+Vision-language model (VLM)|Connects visual inputs with natural language for understanding or generation.
+Vision-language-action model (VLA)|A model that grounds visual observations and language in actions. It can also include future prediction.
+Visual planner|Predicts a goal-directed sequence of images or visual features that guides action selection.
+Latent action model (LAM)|Infers abstract actions from transitions. These representations may require adaptation to control a particular robot.
+Learned simulator|A learned approximation of an environment that supports interaction or trajectory rollouts.
+@World representations|embodied,manip
+Pixel space|Images or videos represent the scene. Predictions are visually interpretable but can be expensive to generate.
+Latent space|Learned features represent information relevant to prediction. Control can proceed without decoding images.
+3D and 4D representations|Geometry, positions, depth and object structure in space, with time added for dynamic scenes.
+Motion representation|Encodes optical flow, point trajectories or object displacement.
+Physical state|Variables such as pose, velocity, contact, force or deformation.
+Symbolic representation|Entities, predicates and relations encode facts such as holding(bottle). Transition rules can predict effects.
+Latent variable|An unobserved quantity inferred or learned from data.
+Embedding|A learned vector or array of vectors representing input information.
+Token|A unit processed by a model that can encode text, images, actions or other information.
+Encoder|Maps observations into internal representations.
+Decoder|Maps internal representations into outputs such as images or executable commands.
+Scene graph|A graph with entities as nodes and their relationships as edges.
+Affordance|An interaction that an environment or object supports relative to an agent’s capabilities.
+Object-centric representation|Represents individual objects and their interactions separately.
+Spatial grounding|Associates represented information with physical locations or entities.
+@Action representations|vla,wam
+Torque command|A motor torque target.
+Joint-space action|A target specified in joint coordinates, such as six joint angles.
+Cartesian action|A command expressed in workspace coordinates, such as an end-effector pose.
+Relative action|A change from a reference, such as moving two centimeters along a local axis.
+Action token|An encoded unit representing a motor command or part of a trajectory.
+Action chunk|Several future commands predicted together. A controller may execute only a prefix.
+Latent action|A learned code representing change or behavior. Camera motion and other agents can confound its interpretation.
+Skill|A reusable behavior such as grasping, inserting or opening.
+Semantic action|A high-level operation such as retrieving a red bottle.
+Subgoal|An intermediate desired state, such as having the bottle in the tray.
+@Architectures and learning|wam,rl,embodied
+Transformer|A neural network architecture using attention to combine information across tokens.
+Autoregressive model|Generates elements progressively, conditioned on previous elements.
+Diffusion model|Learns to generate samples through a reverse noising process, often by iterative denoising.
+Flow matching|Trains a vector field to transport samples from a simple distribution toward a target distribution.
+Variational autoencoder (VAE)|Learns a probabilistic latent representation through approximate inference and reconstruction.
+Vector quantized VAE (VQ-VAE)|An autoencoder that represents inputs using a discrete codebook.
+Recurrent state-space model (RSSM)|Combines recurrent memory with stochastic state variables to model dynamics.
+Joint embedding predictive architecture (JEPA)|Predicts target representations from context representations.
+Video JEPA (V-JEPA)|Applies joint embedding prediction to video.
+Mixture of experts (MoE)|Routes computation through specialized neural network components.
+Mixture of transformers (MoT)|Combines specialized transformers that may exchange information across modalities.
+Self-supervised learning|Obtains supervisory signals from the data itself.
+Imitation learning|Learns behavior from demonstrations or other examples of behavior.
+Behavior cloning|Uses supervised learning to predict demonstrated actions from available inputs.
+Reinforcement learning (RL)|Optimizes behavior to maximize expected cumulative reward.
+Model-based RL|Uses a model of environment dynamics for planning or policy improvement.
+Model-free RL|Learns policies or values without using a transition model for planning or simulated experience.
+Predictive pretraining|Learns representations by predicting future or hidden information before downstream adaptation.
+Post-training|Adapts a pretrained model to downstream tasks, embodiments or desired behavior.
+Joint prediction|Models future world representations and actions together in a shared generative process.
+@Planning and execution|rl,robot,manip
+Rollout|A sequence of predicted or executed transitions.
+Imagination rollout|A trajectory generated internally with a predictive model.
+Counterfactual prediction|Estimates what would have happened under an alternative intervention. Causal interpretation requires assumptions beyond observational fit.
+Planning|Choosing a sequence of decisions to achieve a goal.
+Model predictive control (MPC)|Uses a dynamics model to repeatedly optimize future controls, execute an initial portion and replan with fresh observations.
+Receding-horizon control|Moves the decision horizon forward as new observations arrive. A policy can also execute action chunks this way.
+Trajectory optimization|Optimizes a sequence of states or actions against an objective and constraints.
+Monte Carlo tree search (MCTS)|Uses sampled outcomes to explore a decision tree.
+Closed-loop control|Uses feedback from the actual environment to revise commands.
+Open-loop control|Executes predetermined commands without revising them from feedback during the execution interval.
+Execution monitoring|Checks whether ongoing behavior is proceeding as expected.
+Effect verification|Tests whether the intended environmental change actually occurred.
+Failure recovery|Chooses a corrective action, retry or revised plan after detecting a discrepancy.
+Execution history|Records completed and failed steps, attempts, assignments and verified effects across a task.
+@Methods and benchmarks|robot,wam
+World Models (2018)|Ha and Schmidhuber learn compressed observations and temporal dynamics for control.|ha
+PlaNet|Plans online by evaluating action sequences in a learned latent dynamics model.|planet
+DreamerV3|Trains an actor and critic on imagined latent trajectories.|dreamer
+UniPi|Generates a visual plan from a task description and extracts control commands using inverse dynamics.|unipi
+LAPA|Learns discrete action codes from video, then adapts them using robot action data.|lapa
+DINO-WM|Predicts spatial patch features and optimizes actions toward a goal in feature space.|dino
+V-JEPA 2-AC|Adapts video representations with robot trajectories for action-conditioned latent prediction and planning.|jepa
+DreamZero|Uses a pretrained video diffusion backbone to model future video and actions together.|zero
+Fast-WAM|Co-trains on video and actions, then generates actions without explicit future video at test time.|fast
+ACT|Action Chunking with Transformers predicts sequences of commands from demonstrations.|act
+Diffusion Policy|Generates action sequences through conditional denoising and uses a receding horizon.|dp
+RoboWM-Bench|Evaluates whether behaviors recovered from generated manipulation videos can be executed to complete a task.|bench
