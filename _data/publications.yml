@@ -91,3 +91,24 @@
   links:
   - label: Software repository
     url: https://github.com/AmanuelErgogo/vr-robot-control-interface
+- title: Mobile Robot Localization Based on Extended Kalman Filter
+  authors: Amanuel Ergogo
+  venue: Wrocław University of Science and Technology
+  year: 2021
+  status: Master's thesis
+  type: Theses
+  links:
+  - label: Read thesis
+    url: /publications/msc-mobile-robot-localization/
+  - label: PDF
+    url: /assets/portfolio/msc-localization/msc-thesis.pdf
+  - label: Project
+    url: /projects/#mobile-localization
+  bibtex: |
+    @mastersthesis{ergogo2021localization,
+      author = {Ergogo, Amanuel},
+      title = {Mobile Robot Localization Based on Extended Kalman Filter},
+      school = {Wrocław University of Science and Technology},
+      year = {2021},
+      url = {https://amanuelergogo.com/publications/msc-mobile-robot-localization/}
+    }

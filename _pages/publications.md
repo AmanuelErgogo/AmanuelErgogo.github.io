@@ -6,7 +6,7 @@ permalink: /publications/
 ---
 <h1>Publications</h1>
 <a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a>
-{% assign groups = "Conference papers|Demonstration papers|Workshops and posters" | split: "|" %}
+{% assign groups = "Conference papers|Demonstration papers|Workshops and posters|Theses" | split: "|" %}
 {% for group in groups %}
 <h2>{{ group }}</h2>
 <div class="pub-list">

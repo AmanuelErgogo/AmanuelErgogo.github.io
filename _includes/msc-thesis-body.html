@@ -1,0 +1,1221 @@
+{% raw %}
+<article class="thesis-article"><p class="item-meta">Master of Science thesis · 2021</p>
+<h1>Mobile Robot Localization Based on Extended Kalman Filter</h1>
+<p><strong>Amanuel Ergogo</strong><br>Wrocław University of Science and Technology · Faculty of Electronics<br>Field: Automatics and Robotics · Specialization: Embedded Robotics<br>Supervisor: Dr. Eng. Mateusz Cholewiński, PWr</p>
+<div class="thesis-links"><a href="/assets/portfolio/msc-localization/msc-thesis.pdf">Original PDF</a><a href="/assets/portfolio/msc-localization/msc-thesis.pdf" download>Download PDF</a><a href="/projects/#mobile-localization">Project overview</a><a href="#contents">Contents</a></div>
+<h2 class="likesectionHead" id="abstract"><a id="x1-1000"></a>Abstract</h2>
+<p id="abstract1"><a id="Q1-1-2"></a>
+</p><p class="noindent">Mobile robot localization is a fundamental challenge in robotics, particularly in
+unknown, GPS-denied indoor environments, where accurate determination of the robot’s
+position and orientation is crucial for autonomous navigation. This thesis presents a
+method for localizing a non-holonomic differential-drive robot equipped with a 2D laser
+rangefinder, an inertial measurement unit (IMU), and encoders. The 2D laser scanner
+captures range measurement data to detect environmental features and compute the
+robot’s relative configuration. This external sensory information is then used to
+correct the robot’s predicted position and orientation based on its motion model.
+The robot’s pose is estimated by combining the pose obtained from LiDAR
+odometry, the motion model, and IMU measurements using an Extended Kalman
+Filter (EKF). To achieve this, various Iterative Closest Point (ICP) algorithm
+variants are employed for laser scan matching and are tested under different
+environmental conditions. Experimental results are evaluated by comparing
+the robot’s estimated poses against ground-truth values, with the experiments
+conducted in a simulated environment using a differential-drive robot model in
+CoppeliaSim.
+</p>
+<h2 class="likesectionHead" id="acknowledgment"><a id="x1-2000"></a>Acknowledgment</h2>
+<p id="acknowledgment1"><a id="Q1-1-4"></a>
+</p><p class="noindent">I would like to express my deepest gratitude to my supervisor, Dr. Eng. Mateusz
+Cholewiński, for his invaluable guidance, insightful feedback, and unwavering support
+throughout the course of this research. I extend my heartfelt thanks to the professors at
+the Electronics Faculty for their dedication to my academic growth. Finally, I owe a
+special debt of gratitude to my family for their continuous encouragement and
+unwavering belief in me throughout this journey.
+
+</p>
+<h2 class="likechapterHead" id="contents"><a id="x1-3000"></a>Contents</h2>
+<div class="tableofcontents">
+<span class="chapterToc"> <a href="#abstract">Abstract</a></span>
+<br/> <span class="chapterToc"> <a href="#acknowledgment">Acknowledgment</a></span>
+<br/> <span class="chapterToc">1 <a href="#introduction" id="QQ2-1-7">INTRODUCTION</a></span>
+<br/> <span class="sectionToc">1.1 <a href="#introduction1" id="QQ2-1-8">Introduction</a></span>
+<br/> <span class="sectionToc">1.2 <a href="#problem-statement" id="QQ2-1-9">Problem Statement</a></span>
+<br/> <span class="sectionToc">1.3 <a href="#previous-works" id="QQ2-1-10">Previous Works</a></span>
+<br/> <span class="sectionToc">1.4 <a href="#proposed-approaches" id="QQ2-1-11">Proposed Approaches</a></span>
+<br/> <span class="chapterToc">2 <a href="#robot-kinematics" id="QQ2-1-13">ROBOT KINEMATICS</a></span>
+<br/> <span class="sectionToc">2.1 <a href="#differential-drive-kinematic-model" id="QQ2-1-14">Differential Drive Kinematic Model</a></span>
+<br/> <span class="sectionToc">2.2 <a href="#wheels-and-their-constraints" id="QQ2-1-17">Wheels and their constraints</a></span>
+<br/> <span class="sectionToc">2.3 <a href="#robot-dynamics" id="QQ2-1-18">Robot Dynamics</a></span>
+<br/> <span class="sectionToc">2.4 <a href="#kinematics-vs-dynamics" id="QQ2-1-19">Kinematics Vs. Dynamics</a></span>
+<br/> <span class="chapterToc">3 <a href="#lidar-odometry" id="QQ2-1-21">LIDAR ODOMETRY</a></span>
+<br/> <span class="sectionToc">3.1 <a href="#light-detection-and-ranging-sensors" id="QQ2-1-22">LIGHT DETECTION AND RANGING SENSORS</a></span>
+<br/> <span class="subsectionToc">3.1.1 <a href="#operating-principles-of-lidar-sensors" id="QQ2-1-25">Operating principles of LIDAR sensors</a></span>
+<br/> <span class="subsectionToc">3.1.2 <a href="#basic-lidar-sensor-models" id="QQ2-1-27">Basic LIDAR sensor models</a></span>
+<br/> <span class="subsectionToc">3.1.3 <a href="#sources-of-measurement-noise" id="QQ2-1-29">Sources of Measurement Noise</a></span>
+<br/> <span class="subsectionToc">3.1.4 <a href="#lidar-point-clouds" id="QQ2-1-30">LIDAR point clouds</a></span>
+<br/> <span class="subsectionToc">3.1.5 <a href="#localization-via-point-cloud-registration" id="QQ2-1-32">Localization via point cloud registration</a></span>
+<br/> <span class="sectionToc">3.2 <a href="#the-iterative-closest-point-icp-algorithm" id="QQ2-1-33">The Iterative Closest Point (ICP) Algorithm</a></span>
+<br/> <span class="subsectionToc">3.2.1 <a href="#scan-registration-techniques" id="QQ2-1-35">Scan registration techniques</a></span>
+<br/> <span class="subsectionToc">3.2.2 <a href="#method-of-searching-correspondence" id="QQ2-1-39">Method of searching correspondence</a></span>
+<br/> <span class="subsectionToc">3.2.3 <a href="#metrics-for-minimization" id="QQ2-1-43">Metrics for Minimization</a></span>
+<br/> <span class="subsectionToc">3.2.4 <a href="#minimization-and-covariance" id="QQ2-1-47">Minimization and Covariance</a></span>
+<br/> <span class="chapterToc">4 <a href="#kalman-filter" id="QQ2-1-50">KALMAN FILTER</a></span>
+<br/> <span class="sectionToc">4.1 <a href="#kalman-filter1" id="QQ2-1-51">Kalman Filter</a></span>
+<br/> <span class="sectionToc">4.2 <a href="#extended-kalman-filter" id="QQ2-1-54">Extended Kalman Filter</a></span>
+<br/> <span class="subsectionToc">4.2.1 <a href="#linearizing-the-kalman-filter" id="QQ2-1-55">Linearizing the Kalman Filter</a></span>
+<br/> <span class="sectionToc">4.3 <a href="#extended-kalman-filter-design-for-the-robot-localization" id="QQ2-1-56">Extended Kalman Filter Design for The Robot Localization</a></span>
+<br/> <span class="subsectionToc">4.3.1 <a href="#design-the-state-variables" id="QQ2-1-57">Design the State Variables</a></span>
+<br/> <span class="subsectionToc">4.3.2 <a href="#design-motion-model" id="QQ2-1-58">Design Motion Model</a></span>
+<br/> <span class="subsectionToc">4.3.3 <a href="#design-robot-motion-covariance" id="QQ2-1-59">Design Robot Motion Covariance</a></span>
+<br/> <span class="subsectionToc">4.3.4 <a href="#design-measurement-model-and-covariance" id="QQ2-1-60">Design Measurement Model and Covariance</a></span>
+<br/> <span class="chapterToc">5 <a href="#experimental-setup" id="QQ2-1-61">EXPERIMENTAL SETUP</a></span>
+<br/> <span class="sectionToc">5.1 <a href="#experimental-setup1" id="QQ2-1-62">Experimental Setup</a></span>
+<br/> <span class="chapterToc">6 <a href="#result" id="QQ2-1-65">RESULT</a></span>
+<br/> <span class="sectionToc">6.1 <a href="#icp-convergence-speed-test" id="QQ2-1-66">ICP Convergence speed test</a></span>
+<br/> <span class="sectionToc">6.2 <a href="#scan-matching-error" id="QQ2-1-70">Scan Matching Error</a></span>
+<br/> <span class="subsectionToc">6.2.1 <a href="#general-unconstrained-indoor-environment" id="QQ2-1-71">General unconstrained indoor Environment</a></span>
+<br/> <span class="sectionToc">6.3 <a href="#imu-corrected-lidar-odometry" id="QQ2-1-75">IMU corrected Lidar odometry</a></span>
+<br/> <span class="sectionToc">6.4 <a href="#localization-error" id="QQ2-1-78">Localization Error</a></span>
+<br/> <span class="subsectionToc">6.4.1 <a href="#constant-velocity-model-assumption" id="QQ2-1-81">Constant velocity model assumption</a></span>
+<br/> <span class="chapterToc">7 <a href="#conclusion" id="QQ2-1-84">CONCLUSION</a></span>
+<br/> <span class="sectionToc">7.1 <a href="#conclusion1" id="QQ2-1-85">Conclusion</a></span>
+</div>
+<h2 class="likechapterHead" id="list-of-figures"><a id="x1-4000"></a>List of Figures</h2>
+<div class="tableofcontents"><span class="lofToc">1.1 <a href="#methodologies-followed">Methodologies followed</a></span><br/><span class="lofToc">2.1 <a href="#robot-reference-frames-ddrm">Robot reference frames [10]</a></span><br/><span class="lofToc">2.2 <a href="#wheel-velocities-and-inertial-frame">Wheel velocities
+and Inertial frame</a></span><br/><span class="lofToc">2.3 <a href="#block-diagram-of-a-mobile-robot-including-actuator-and-body-dynamics-ddrm">Block diagram of a mobile robot including actuator and body
+dynamics [10].</a></span><br/><span class="lofToc">3.1 <a href="#lidar-mounted-on-autonomous-vehicles-left-waymo-right-uber-source-selfdrivingcarstateestimation">LiDAR mounted on autonomous vehicles: Left - Waymo, Right - Uber
+(Source: [8])</a></span><br/><span class="lofToc">3.2 <a href="#examples-of-lidar-sensors-used-on-autonomous-vehicles">Examples of LiDAR sensors used on autonomous vehicles</a></span><br/><span class="lofToc">3.3 <a href="#lidar-timeofflight-operating-principle">LiDAR
+time-of-flight operating principle</a></span><br/><span class="lofToc">3.4 <a href="#measurement-model-for-a-d-lidar-sensor-source-selfdrivingcarstateestimation">Measurement model for a 2D LiDAR sensor
+(source: [8])</a></span><br/><span class="lofToc">3.5 <a href="#operations-on-point-cloud">Operations on point cloud</a></span><br/><span class="lofToc">3.6 <a href="#scan-matching">Scan matching</a></span><br/><span class="lofToc">3.7 <a href="#robot-localized-with-respect-to-corners">Robot localized with
+respect to corners</a></span><br/><span class="lofToc">3.8 <a href="#correspondences">Correspondences</a></span><br/><span class="lofToc">5.1 <a href="#the-robot">The robot</a></span><br/><span class="lofToc">5.2 <a href="#experimental-setup2">Experimental setup</a></span><br/><span class="lofToc">6.1 <a href="#a-corridor-with-a-corner-used-to-test-pointtopoint-and-pointtoline-metrics-a-and-point-clouds-from-two-consecutive-observations-b">A
+corridor with a corner used to test point-to-point and point-to-line metrics (a), and point
+clouds from two consecutive observations (b)</a></span><br/><span class="lofToc">6.2 <a href="#ppicp-squared-error-convergence-for-a-scenario-in-figure-envicp-b-and-result-after-applying-computed-transform-a-units-are-in-meters-and-radian">PPICP squared error convergence
+for a scenario in Figure 6.1 (b) and result after applying computed transform (a),
+units are in meters and radian</a></span><br/><span class="lofToc">6.3 <a href="#plicp-squared-error-convergence-for-a-scenario-in-figure-envicp-b-and-result-after-applying-computed-transform-a-units-are-in-meters-and-radian">PLICP squared error convergence for a scenario in
+Figure 6.1 (b) and result after applying computed transform (a) units are in meters and
+radian</a></span><br/><span class="lofToc">6.4 <a href="#a-sample-unconstrained-general-environment">A sample unconstrained general environment</a></span><br/><span class="lofToc">6.5 <a href="#icpcomputed-path-and-ground-truth-">ICP-computed path and
+ground truth </a></span><br/><span class="lofToc">6.6 <a href="#icp-orientation-error-in-radians-for-a-general-unconstrained-indoor-environment-shown-in-figure-envgeneral">ICP orientation error in radians for a general unconstrained indoor
+environment shown in Figure 6.4</a></span><br/><span class="lofToc">6.7 <a href="#imucorrected-lidar-odometry-path">IMU-corrected LiDAR odometry path</a></span><br/><span class="lofToc">6.8 <a href="#heading-error-for-imucorrected-lidar-odometry-rad">Heading
+error for IMU-corrected LiDAR odometry (rad).</a></span><br/><span class="lofToc">6.9 <a href="#position-predicted-based-on-motion-model-icp-pose-and-ground-truth">Position predicted based on
+motion model, ICP pose, and ground truth</a></span><br/><span class="lofToc">6.10 <a href="#orientation-errors-from-the-motion-model-and-icp">Orientation errors from the motion
+model and ICP</a></span><br/><span class="lofToc">6.11 <a href="#position-predicted-based-on-motion-model-icp-pose-estimated-and-ground-truth-for-the-environment-scenario-described-above">Position predicted based on motion model, ICP pose, estimated
+and ground truth for the environment scenario described above</a></span><br/><span class="lofToc">6.12 <a href="#predicted-icp-and-estimated-orientation-errors-for-the-environment-scenario-described-above">Predicted,
+ICP, and estimated orientation errors for the environment scenario described above.</a></span><br/>
+</div>
+<h2 class="chapterHead" id="introduction"><span class="titlemark">Chapter 1</span> — <a id="x1-50001"></a>INTRODUCTION</h2>
+<h3 class="sectionHead" id="introduction1"><span class="titlemark">1.1    </span> <a id="x1-60001.1"></a>Introduction</h3>
+<p class="noindent">Localization is a critical component for autonomous mobile robots, as it enables efficient
+and accurate navigation within their environments <span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>. This chapter examines
+localization systems, challenges, principles, and techniques for mobile robots. First, we
+divide the localization problem into three groups based on the robot’s initial position <span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>.
+Then we will present essential approaches for localizing mobile robots, such as the
+probabilistic approach, autonomous map construction, and radio-frequency identification
+(RFID)-based approaches <span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>.
+</p><p class="indent">   For successful navigation, a robot must possess key abilities such as perception,
+localization, cognition, and motion control. During perception, the robot interprets,
+organizes, and identifies sensory information in order to understand the physical
+environment in which the robot operates. Robot perception devices can be proprioceptive
+sensors, such as compasses, encoders, accelerometers, and IMUs, or exteroceptive
+sensors, such as range and vision sensors. This thesis combines information from
+different sensors to improve perception. In localization, the robot uses information from
+external sensors to determine its present location in the working area <span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>. The robot plans
+the necessary steps to attain the objective during the cognitive phase. Motion control
+allows the robot to follow the required trajectory by adjusting its motor outputs
+<span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>.
+   
+</p>
+<h3 class="sectionHead" id="problem-statement"><span class="titlemark">1.2    </span> <a id="x1-70001.2"></a>Problem Statement</h3>
+<p class="noindent">With the growing demand for autonomous mobile robots, the dynamic nature of their
+operational environments presents significant challenges. Additional localization
+challenges motivate the search for more reliable strategies. Nonlinearities in the robot
+motion model and sensor noise make localization a problem involving uncertainty. Robot
+localization problems can be divided into three categories based on the initial location
+information: position tracking, global positioning/localization, and the kidnapped robot
+problem <span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>. The initial location of the robot is known in position tracking, and
+the goal is to monitor the robot at each time step during its navigation in the
+environment <span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>. The localization method uses the robot’s prior position to update its
+present location during navigation <span class="cite">[<a href="#Xsiciliano2008springer">15</a>]</span>. This is accomplished by continuously
+monitoring the robot’s path. Odometry and sensor data are used in position tracking.
+However, if there is a lot of ambiguity, the robot might not be able to find its
+
+way around. Ambiguity therefore increases uncertainty in position tracking
+<span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>.
+</p><p class="indent">   In global localization, the robot has no knowledge of its initial position
+<span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>. The robot must therefore determine its position within its surroundings
+(Negenborn, 2003) <span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>. During pose tracking, the robot may also be moved
+(kidnapped) to an unknown location. In the kidnapped robot problem, the robot must
+recover its pose without necessarily knowing that it has been moved <span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>. As a
+result, relocalization is required for every autonomous robot. In the majority of
+cases, the current sensor data is used to estimate the pose. Essentially, the best
+match between known data and sensor data resolves the relocation problem
+<span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>.
+</p>
+<h3 class="sectionHead" id="previous-works"><span class="titlemark">1.3    </span> <a id="x1-80001.3"></a>Previous Works</h3>
+<p class="noindent">Various approaches have been developed for mobile robot localization, particularly from
+a probabilistic perspective <span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>. Probabilistic map-based localization techniques estimate
+the likelihood of a robot being in a specific position, using sensor data that is inherently
+influenced by measurement errors. Consequently, the robot’s position in a given
+configuration can only be expressed probabilistically through methods such as Markov
+localization and Kalman filter-based localization. Both techniques utilize the law of total
+probability in the prediction update phase, while Bayes’ rule is employed for perception
+updating <span class="cite">[<a href="#XLocaliza27_online">6</a>, <a href="#XSelf_Driving_Car_State_Estimation">8</a>]</span>.
+</p><p class="indent">   Most modern systems are equipped with multiple sensors that estimate the values of
+variables describing the object’s actual state, which cannot be directly measured. For
+example, a GPS receiver estimates location and velocity, which are treated as hidden
+variables, with measurements derived from the differential time of satellite signal arrivals
+<span class="cite">[<a href="#Xsiciliano2008springer">15</a>]</span>.
+</p><p class="indent">   One of the key challenges in tracking and control systems is achieving accurate
+estimation of hidden variables in the presence of uncertainty. In the case of GPS
+receivers, measurement uncertainty is influenced by factors such as thermal noise,
+atmospheric conditions, satellite position variations, and receiver clock precision, among
+others.
+</p><p class="indent">   The Kalman Filter is one of the most prominent and widely used techniques for state
+estimation. It predicts hidden variables based on noisy and imprecise observations and
+forecasts the future state of the system using previous estimates. Named after Rudolf E.
+Kalman (May 19, 1930 – July 2, 2016), who introduced the filter in his 1960 paper on
+discrete-data linear filtering <span class="cite">[<a href="#XKalmanFi59_online">2</a>]</span>, the Kalman Filter has since found extensive applications
+in fields such as target tracking (e.g., radar), navigation systems, control systems, and
+
+computer graphics.
+</p><p class="indent">   Kalman filter-based localization efficiently handles location tracking by fusing sensor
+data, making it highly effective for tracking a robot from an known initial location <span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>. It
+is particularly useful in continuous world representations. However, in certain cases,
+such as when a robot collides with an obstacle or when the state uncertainty
+becomes too high, the unimodal assumption in the Kalman Filter can result in
+failure to capture multiple possible robot positions, causing localization errors
+<span class="cite">[<a href="#XLocaliza27_online">6</a>]</span>.
+</p><p class="indent">   In addition to probabilistic approaches, scan matching algorithms are widely used for
+motion estimation. These methods can be categorized based on their focus on
+environmental features:
+</p><ol class="enumerate1">
+<li class="enumerate" id="x1-8002x1"><span class="ptmb8t-x-x-109">Feature-based  Techniques:  </span>These  methods  detect  unique  geometrical
+     patterns,  such  as  line  segments,  corners,  or  edges,  from  laser  readings
+     <span class="cite">[<a href="#XKeepingT18_online">3</a>]</span>. While these features can provide valuable information for ego-motion
+     estimation, their computation can be computationally expensive.
+     </li>
+<li class="enumerate" id="x1-8004x2"><span class="ptmb8t-x-x-109">Compact Data Techniques: </span>These methods extract mathematical properties
+     from  range  measurements,  such  as  histograms  <span class="cite">[<a href="#XKeepingT18_online">3</a>]</span>,  motion  fields  <span class="cite">[<a href="#XPDFPosit19_online">7</a>]</span>,  or
+     principal  eigenvectors.  However,  these  techniques  are  highly  sensitive  to
+     measurement noise and dynamic objects in the environment.
+     </li>
+<li class="enumerate" id="x1-8006x3"><span class="ptmb8t-x-x-109">Point    Matching    Approaches:    </span>These    methods    directly    establish
+     correspondences between spatial locations in two laser scans by employing
+     raw laser data. They are particularly effective in unstructured and dynamic
+     environments.  Since  exact  point  correspondence  is  often  unattainable  due
+     to sensor constraints, point matching is typically treated as an optimization
+     problem, with its precision limited by environmental conditions and sensor
+     capabilities.</li></ol>
+<h3 class="sectionHead" id="proposed-approaches"><span class="titlemark">1.4    </span> <a id="x1-90001.4"></a>Proposed Approaches</h3>
+<p class="noindent">In this thesis, the Kalman filter is utilized to represent the robot’s pose at time <span class="pcrr8t-x-x-109">t </span>as a
+multivariate normal probability distribution. The mean represents the expected pose, and
+the covariance quantifies its uncertainty. The Kalman filter updates the robot’s pose using
+the robot’s kinematic motion model based on odometry. It then corrects the predicted
+pose using range measurements processed by the iterative closest point (ICP)
+scan-matching algorithm. This correction is intended to improve the robot’s pose
+estimate.
+</p>
+<figure class="figure">
+<p class="noindent" id="methodologies-followed"><img alt="Figure 1.1: Methodologies followed" loading="lazy" src="/assets/portfolio/msc-localization/figures/ekf/ekf_block_diagram.png"/> <a id="x1-9001r1"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 1.1: </span><span class="content">Methodologies followed                                      </span></figcaption>
+</figure>
+<p class="indent">   This study investigates motion estimation using 2D laser point matching. Onboard
+laser scanners are popular in mobile robots due to performance improvements and cost
+reductions. Each laser scan provides a detailed contour of the environment, enabling
+motion calculation by identifying correspondences between consecutive scans.
+Although 3D scanners are increasingly used for off-road navigation, 2D range
+finders remain the most common choice for mobile robots on relatively flat
+terrain.
+</p><p class="indent">   Scan matching, or registration, determines the translation and rotation of laser scan
+curves to maximize overlap with either a known map (for position estimation) or a
+previous scan (for motion estimation). This study employs consecutive scan matching,
+using dead reckoning to provide an initial estimate.
+
+</p>
+<h2 class="chapterHead" id="robot-kinematics"><span class="titlemark">Chapter 2</span> — <a id="x1-100002"></a>ROBOT KINEMATICS</h2>
+<p class="noindent">Kinematics in mobile robotics helps identify and quantify the constraints related to a
+robot’s design, which in turn define its mobility limitations. Kinematic analysis also
+allows us to determine the possible paths and trajectories a robot can follow. This thesis
+focuses on differential-drive wheeled robots, which are limited to movement in 2D space
+<span class="cite">[<a href="#Xpioneer">4</a>]</span>.
+</p><p class="indent">   The robot can be modeled as a rigid body moving freely in space, with six degrees of
+freedom, <span class="mathjax-inline">\([x,y,z,\phi ,\psi ,\theta ]^T.\)</span> However, for a ground robot constrained to a planar surface, <span class="mathjax-inline">\(x\)</span> and <span class="mathjax-inline">\(y\)</span> describe the
+robot’s position and <span class="mathjax-inline">\(\theta \)</span> describes the orientation in the plane. Although the workspace is
+two-dimensional, the configuration space (C-space) includes both planar position and
+heading. A configuration specifies the pose of the system. The C-space comprises all
+possible configurations<span class="cite">[<a href="#Xpioneer">4</a>]</span>.
+</p><p class="indent">   To describe the motion of a mobile robot, we must first define the reference
+frames. If we view the robot as a rigid body, there are two basic frames. They
+are the world-fixed global reference frame and the robot-fixed local reference
+frame.
+   
+</p>
+<h3 class="sectionHead" id="differential-drive-kinematic-model"><span class="titlemark">2.1    </span> <a id="x1-110002.1"></a>Differential Drive Kinematic Model</h3>
+<p class="noindent">A differential-drive robot has two independently actuated wheels mounted on a
+common axis.<span class="cite">[<a href="#XDDRM">10</a>]</span>. Because each wheel contributes to the robot’s motion, we
+must compute each contribution in order to completely characterize the robot’s
+motion.
+</p><p class="indent">   Figures <a href="#robot-reference-frames-ddrm">2.1</a>-<a href="#wheel-velocities-and-inertial-frame">2.2</a> below show the robot, the wheel velocities, and the local frame,
+where: </p>
+<ul class="itemize1">
+<li class="itemize"><span class="mathjax-inline">\(\dot \phi _1\)</span> and <span class="mathjax-inline">\(\dot \phi _2\)</span> are the rotational speeds of the left and right wheels, respectively,
+     </li>
+<li class="itemize"><span class="mathjax-inline">\(r\)</span> is the wheel radius, while the distance between the two wheels is <span class="mathjax-inline">\(l\)</span>,
+     </li>
+<li class="itemize"><span class="mathjax-inline">\(v_1\)</span>  and  <span class="mathjax-inline">\(v_2\)</span>  denote  the  contributions  of  the  left  and  right  wheels  to  the  robot’s
+     forward velocity.</li></ul>
+<p class="indent">   Since the wheels contribute to the robot’s mobility individually, we may examine
+each contribution separately <span class="cite">[<a href="#XDDRM">10</a>]</span>: <br class="newline"/><span class="mathjax-inline">\(v_i = \frac {\dot \phi _i r}{2}\)</span> , <span class="mathjax-inline">\(\omega _i = \frac {\dot \phi _i r}{l}\)</span>, where <span class="mathjax-inline">\(i = \{1, 2\}\)</span> </p><figure class="figure">
+<p class="noindent" id="robot-reference-frames-ddrm"><img alt="Figure 2.1: Robot reference frames [ 10 ]" loading="lazy" src="/assets/portfolio/msc-localization/figures/robot_frames.png"/> <a id="x1-11001r1"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 2.1: </span><span class="content">Robot reference frames <span class="cite">[<a href="#XDDRM">10</a>]</span> </span></figcaption>
+</figure>
+<figure class="figure">
+<p class="noindent" id="wheel-velocities-and-inertial-frame"><img alt="Figure 2.2: Wheel velocities and Inertial frame" loading="lazy" src="/assets/portfolio/msc-localization/figures/wheel_vel.png"/> <a id="x1-11002r2"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 2.2: </span><span class="content">Wheel velocities and Inertial frame                             </span></figcaption>
+</figure>
+
+<h3 class="sectionHead" id="wheels-and-their-constraints"><span class="titlemark">2.2    </span> <a id="x1-120002.2"></a>Wheels and their constraints</h3>
+<p class="noindent">Point <span class="mathjax-inline">\(P\)</span> is halfway between the two wheels, so each wheel contributes to the
+linear speed of the robot in the direction of <span class="mathjax-inline">\(XR\)</span><span class="cite">[<a href="#XDDRM">10</a>]</span>. Each wheel also contributes
+to the angular speed of the robot. <span class="mathjax-inline">\(v_1 \)</span> contributes to clockwise rotation around
+point <span class="mathjax-inline">\( P\)</span> while <span class="mathjax-inline">\(v_2\)</span> contributes to counterclockwise rotation.  These equations follow
+from the relationship between the angular and linear speeds of a wheel. By
+superposition, the linear velocity along <span class="mathjax-inline">\(X_R\)</span> and the angular velocity about <span class="mathjax-inline">\(Z_R\)</span> are<span class="cite">[<a href="#XDDRM">10</a>]</span>: </p><div class="mathjax-block">\[ v = v_1 + v_2 \]</div>
+<div class="mathjax-block">\[\omega = -\omega _1 + \omega _2\]</div>
+<p class="indent">   Forward kinematics determines the robot’s motion in the global frame given the
+control inputs. The five required quantities are the two geometric parameters <span class="mathjax-inline">\(l \)</span>and <span class="mathjax-inline">\(r\)</span>, the
+current robot orientation <span class="mathjax-inline">\(\theta \)</span>, and the two wheel-speed inputs, <span class="mathjax-inline">\(\dot \phi _1\)</span> and <span class="mathjax-inline">\(\dot \phi _2\)</span>.<span class="cite">[<a href="#XDDRM">10</a>]</span> </p><div class="mathjax-block">\[ \begin {bmatrix} \dot {x} \\ \dot {y} \\ \dot {\theta }\end {bmatrix} = f(l, r, \theta , \dot {\phi _1},\dot {\phi _2}) \]</div><p><span class="mathjax-inline">\(f\)</span> is the function that
+solves the forward kinematics problem. </p><div class="mathjax-env mathjax-equation">\begin{equation} \dot {X} = \begin {bmatrix} \dot {x} \\ \dot {y} \\ \dot {\theta }\end {bmatrix} = \begin {bmatrix} \cos \theta &amp; -\sin \theta &amp; 0 \\ \sin \theta &amp; \cos \theta &amp; 0 \\ 0 &amp; 0 &amp; 1\end {bmatrix} \begin {bmatrix} r/2 &amp; r/2 \\ 0 &amp; 0 \\ -r/l &amp; r/l\end {bmatrix}\begin {bmatrix} \dot \phi _1 \\ \dot \phi _2 \end {bmatrix} \label {equ:xdot} \tag{2.1}\end{equation}</div><p><a id="x1-12001r1"></a>
+</p><h3 class="sectionHead" id="robot-dynamics"><span class="titlemark">2.3    </span> <a id="x1-130002.3"></a>Robot Dynamics</h3>
+<p class="noindent">A kinematic model’s inputs do not directly describe actual inputs (e.g., forces and/or
+torques). In other words, when we consider only a kinematic model, we ignore the
+dynamics of a system. As a result, it is critical to derive the dynamic model and
+investigate its properties. There are two approaches for deriving dynamic models. The
+Newton-Euler approach, which is based on direct interpretations of Newton’s Second
+Law of Motion, defines the system in terms of all the forces and momentum operating on
+it. The Lagrange approach, on the other hand, utilizes the ideas of work and energy to
+derive the equations of motion indirectly. The Lagrange technique is used in this case
+because of its systematic formulation and handling of constraint forces that do no work.
+A system’s Lagrangian is defined as the difference between its kinetic and potential
+energy.<span class="cite">[<a href="#XDDRM">10</a>]</span>. </p><div class="mathjax-env mathjax-equation">\begin{equation}L(q,\dot {q}) = T (q, \dot {q}) - U(q) = 1/2\dot {q}^T I(q) \dot {q} - U(q)\tag{2.2}\end{equation}</div><p><a id="x1-13001r2"></a> where, <span class="mathjax-inline">\(T (q, \dot {q}) \)</span>and <span class="mathjax-inline">\(U(q)\)</span> are the kinetic and potential energy, respectively, and <span class="mathjax-inline">\(I(q)\)</span> is the
+inertia matrix of the mechanical system. The Lagrange equation for a non-holonomic
+system is given by </p><div class="mathjax-env mathjax-equation">\begin{equation} \frac {\partial }{\partial t}\left (\frac {\partial L}{\partial \dot {q}}\right )^T - \left (\frac {\partial L}{\partial {q}}\right )^T = S(q)\tau + V (q)\lambda \tag{2.3}\end{equation}</div><p><a id="x1-13002r3"></a> where, <span class="mathjax-inline">\(S(q)\)</span> is a (<span class="mathjax-inline">\(n\)</span> by <span class="mathjax-inline">\(m\)</span>) matrix mapping the (<span class="mathjax-inline">\(m = n - k\)</span>) external inputs <span class="mathjax-inline">\(\tau \)</span> to
+generalized forces, <span class="mathjax-inline">\(V (q) \)</span>is the transpose of <span class="mathjax-inline">\(V^T(q)\)</span> in Equation 2.5 governing the nonholonomic
+constraint. <span class="mathjax-inline">\(\lambda \in R^m\)</span> is the vector of the Lagrange multipliers representing the forces
+required to impose this constraint in the configuration plane. <span class="mathjax-inline">\(V (q)\lambda \)</span> represents the
+generalized reaction forces<span class="cite">[<a href="#XDDRM">10</a>]</span>. The dynamic model of the robot is then generated
+using the Lagrange representation in the preceding equations. </p><div class="mathjax-env mathjax-equation">\begin{equation} \begin {bmatrix}m&amp;0&amp;0 \\ 0&amp;m&amp;0 \\ 0&amp;0&amp;I\end {bmatrix} \begin {bmatrix}\ddot x \\ \ddot y \\ \ddot \theta \end {bmatrix} = \begin {bmatrix}\cos \theta &amp; 0 \\ \sin \theta &amp; 0 \\ 0 &amp; 1\end {bmatrix} \begin {bmatrix}\tau _l \\ \tau _a\end {bmatrix} + \begin {bmatrix}\sin \theta \\ -\cos \theta \\ 0 \end {bmatrix} \lambda \label {eq: label} \tag{2.4}\end{equation}</div><p><a id="x1-13003r4"></a> </p><div class="mathjax-env mathjax-equation">\begin{equation} \begin {bmatrix}\sin \theta &amp; -\cos \theta &amp; 0 \end {bmatrix} \dot q = 0 \tag{2.5}\end{equation}</div><p><a id="x1-13004r5"></a>The relations
+between linear velocity (<span class="mathjax-inline">\(v\)</span>), angular velocity (<span class="mathjax-inline">\(\omega \)</span>) and the generalized velocities ( <span class="mathjax-inline">\(\dot q\)</span>) are
+
+given below. Here, <span class="mathjax-inline">\(\tau _l\)</span> and <span class="mathjax-inline">\(\tau _a\)</span> represent the linear force and angular torque of the
+mobile robot, respectively. The model is expressed in an inertial frame and
+the term <span class="mathjax-inline">\(n(q,\dot q)\)</span> is absent<span class="cite">[<a href="#XDDRM">10</a>]</span>. </p><div class="mathjax-block">\[v = \sqrt {\dot x^2 + \dot y^2} \]</div> <div class="mathjax-block">\[\omega = \dot \theta \]</div><p> Using the derivatives of the preceding equations, the
+dynamic model represented in matrix form in Equation <a href="#x1-13003r4">2.4</a> can be rewritten in a
+more familiar form. </p><div class="mathjax-env mathjax-equation">\begin{equation}\begin {bmatrix}\dot x \\ \dot y \\ \dot \theta \\ \dot {v} \\ \dot \omega \end {bmatrix} = \begin {bmatrix} v\cos \theta \\ v\sin \theta \\ \omega \\ \frac {\tau _l}{m} \\ \frac {\tau _a}{I} \end {bmatrix} \tag{2.6}\end{equation}</div><p><a id="x1-13005r6"></a> Similar to the linear and angular velocity of the robot and
+wheels’ angular velocity, angular torque <span class="mathjax-inline">\(\tau _a\)</span> and linear force <span class="mathjax-inline">\(\tau _l\)</span> are related to the
+torques of each wheel by the equation below. </p><div class="mathjax-env mathjax-equation">\begin{equation} \tau _l = \frac {\tau _R + \tau _L}{r}, \tau _a = \frac {l\left ( \tau _R - \tau _L\right )}{2r} \label {eq: wheel torque} \tag{2.7}\end{equation}</div><p><a id="x1-13006r7"></a> The actuators that drive each wheel
+generate these torques and velocities. It is critical to recognize that these actuators
+have their own internal dynamics and cannot respond to velocity commands
+instantaneously.<span class="cite">[<a href="#XDDRM">10</a>]</span>.
+   
+   </p><h3 class="sectionHead" id="kinematics-vs-dynamics"><span class="titlemark">2.4    </span> <a id="x1-140002.4"></a>Kinematics Vs. Dynamics</h3>
+<p class="noindent">The kinematics and dynamics of a differential drive mobile robot were derived in earlier
+sections. In robotics, the kinematic model is frequently used as the foundation for
+control design. This is justified by assuming that the motor is strong enough to
+render the dynamic effects insignificant. This section contrasts the kinematic and
+dynamic models and analyzes the limits of the kinematic model. The kinematic
+model considers <span class="mathjax-inline">\(v\)</span> and <span class="mathjax-inline">\(\omega \)</span> as the main inputs of the plant. This implies that the
+system’s linear and angular velocity are realized instantly. The validity of this
+assumption depends on the actuator dynamics<span class="cite">[<a href="#XDDRM">10</a>]</span>? </p><div class="mathjax-env mathjax-equation">\begin{equation} \begin {bmatrix} v \\ \omega \end {bmatrix} = M \begin {bmatrix}\omega _R \\ \omega _L\end {bmatrix} \tag{2.8}\end{equation}</div><p><a id="x1-14001r8"></a>where <span class="mathjax-inline">\(M\)</span> is a transformation matrix
+defined as: </p><div class="mathjax-env mathjax-equation">\begin{equation}M = \begin {bmatrix} \frac {r}{2}, \frac {r}{2} \\ \frac {r}{l}, \frac {-r}{l}\end {bmatrix}\tag{2.9}\end{equation}</div><p><a id="x1-14002r9"></a> <span class="mathjax-inline">\(r\)</span> and <span class="mathjax-inline">\(l\)</span> are the radius of the wheels and the distance between them
+respectively.
+   </p><figure class="figure">
+<p class="noindent" id="block-diagram-of-a-mobile-robot-including-actuator-and-body-dynamics-ddrm"><img alt="Figure 2.3: Block diagram of a mobile robot including actuator and body dynamics [ 10 ] ." loading="lazy" src="/assets/portfolio/msc-localization/figures/actuator_and_body_dynamics_block_diagram.png"/> <a id="x1-14003r3"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 2.3: </span><span class="content">Block diagram of a mobile robot including actuator and body dynamics
+<span class="cite">[<a href="#XDDRM">10</a>]</span>.
+</span></figcaption>
+</figure>
+<h2 class="chapterHead" id="lidar-odometry"><span class="titlemark">Chapter 3</span> — <a id="x1-150003"></a>LIDAR ODOMETRY</h2>
+<p class="noindent">Odometry based on cameras or range sensors estimates a robot’s motion by analyzing
+successive observations. This chapter explores the principles, methods, and challenges of
+LiDAR-based odometry in mobile robotics. It focuses on using laser-based range sensors
+to obtain point cloud data and discusses various algorithms, such as the Iterative Closest
+Point (ICP) algorithm, to determine relative motion between consecutive scans. The goal
+is to achieve accurate localization by leveraging these range measurements to track the
+robot’s position in its environment.
+</p>
+<h3 class="sectionHead" id="light-detection-and-ranging-sensors"><span class="titlemark">3.1    </span> <a id="x1-160003.1"></a>LIGHT DETECTION AND RANGING SENSORS</h3>
+<p class="noindent">LiDAR is a technique for measuring distances by aiming a laser at an object and
+measuring the time it takes for the reflected light to return to the receiver<span class="cite">[<a href="#XLidarWik80_online">5</a>]</span>. LIDAR
+emerged in the 1960s, shortly after the laser was invented. An early application was
+the ground-based ceilometer, used by meteorologists to measure cloud-base
+height. LiDAR is now widely used for surveying, mapping, and mobile robot
+localization.
+</p>
+<figure class="figure multi-panel" id="x1-16001r1"><span></span>
+<p class="noindent" id="lidar-mounted-on-autonomous-vehicles-left-waymo-right-uber-source-selfdrivingcarstateestimation"><img alt="Figure 3.1: LiDAR mounted on autonomous vehicles: Left - Waymo, Right - Uber
+(Source: [ 8 ] ) (panel 1)" loading="lazy" src="/assets/portfolio/msc-localization/figures/lidar1.png"/> <a id="x1-16002r2"></a><img alt="Figure 3.1: LiDAR mounted on autonomous vehicles: Left - Waymo, Right - Uber
+(Source: [ 8 ] ) (panel 2)" loading="lazy" src="/assets/portfolio/msc-localization/figures/lidar2.png"/><a id="x1-16003r1"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 3.1: </span><span class="content">LiDAR mounted on autonomous vehicles: Left - Waymo, Right - Uber
+(Source: <span class="cite">[<a href="#XSelf_Driving_Car_State_Estimation">8</a>]</span>)                                                          </span></figcaption>
+</figure>
+<figure class="figure multi-panel">
+<p class="noindent" id="examples-of-lidar-sensors-used-on-autonomous-vehicles"><img alt="Figure 3.2: Examples of LiDAR sensors used on autonomous vehicles (panel 1)" loading="lazy" src="/assets/portfolio/msc-localization/figures/velodyne.png"/> <img alt="Figure 3.2: Examples of LiDAR sensors used on autonomous vehicles (panel 2)" loading="lazy" src="/assets/portfolio/msc-localization/figures/Hokuyo_sick.png"/> <a id="x1-16004r2"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 3.2: </span><span class="content">Examples of LiDAR sensors used on autonomous vehicles          </span></figcaption>
+</figure>
+<h4 class="subsectionHead" id="operating-principles-of-lidar-sensors"><span class="titlemark">3.1.1    </span> <a id="x1-170003.1.1"></a>Operating principles of LIDAR sensors</h4>
+<p class="noindent">The time-of-flight (ToF) principle is a method for determining the distance
+between a sensor and an object based on the time difference between the emission
+of a signal and its return to the sensor after being reflected by an object <span class="cite">[<a href="#XToF">9</a>]</span>.
+</p><figure class="figure">
+<p class="noindent" id="lidar-timeofflight-operating-principle"><img alt="Figure 3.3: LiDAR time-of-flight operating principle" loading="lazy" src="/assets/portfolio/msc-localization/figures/sensors-20-05706-g002.png"/> <a id="x1-17001r3"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 3.3: </span><span class="content">LiDAR time-of-flight operating principle                        </span></figcaption>
+<span class="cite">[<a href="#XSelf_Driving_Car_State_Estimation">8</a>]</span>
+</figure>
+<div class="mathjax-block">\[r = \frac {1}{2} c ~ t\]</div><p> Here, <span class="mathjax-inline">\(r\)</span> is the distance to the target, <span class="mathjax-inline">\(c\)</span> is the speed of light, and <span class="mathjax-inline">\(t\)</span> is the round-trip travel
+time of the light.
+</p><p class="indent">   Direct ToF sensors send out short pulses of light that last just a few nanoseconds and
+then measure the time it takes for some of the emitted light to come back. Indirect ToF
+sensors send out continuous, modulated light and measure the phase of the reflected light
+to calculate the distance to an object<span class="cite">[<a href="#XToF">9</a>]</span>.
+</p>
+<h4 class="subsectionHead" id="basic-lidar-sensor-models"><span class="titlemark">3.1.2    </span> <a id="x1-180003.1.2"></a>Basic LIDAR sensor models</h4>
+<figure class="figure">
+<p class="noindent" id="measurement-model-for-a-d-lidar-sensor-source-selfdrivingcarstateestimation"><img alt="Figure 3.4: Measurement model for a 2D LiDAR sensor (source: [ 8 ] )" loading="lazy" src="/assets/portfolio/msc-localization/figures/lidar_model.png"/> <a id="x1-18001r4"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 3.4: </span><span class="content">Measurement model for a 2D LiDAR sensor (source: <span class="cite">[<a href="#XSelf_Driving_Car_State_Estimation">8</a>]</span>)          </span></figcaption>
+</figure>
+<p class="indent">   Forward Sensor Model </p><div class="mathjax-env mathjax-equation">\begin{equation} \begin {bmatrix} r \\ \alpha \\ 0 \end {bmatrix} = h\left ( x, y, 0\right ) = \begin {bmatrix} \sqrt {x^2 + y^2} \\ \operatorname {atan2}(y,x) \\ 0 \end {bmatrix} \tag{3.1}\end{equation}</div><p><a id="x1-18002r1"></a>
+</p><p class="indent">   Inverse Sensor Model </p><div class="mathjax-env mathjax-equation">\begin{equation} \begin {bmatrix} x \\ y \\ 0 \end {bmatrix} = h^{-1}\left (r,\alpha ,0\right ) = \begin {bmatrix} r\cos \alpha \\ r\sin \alpha \\ 0 \end {bmatrix} \tag{3.2}\end{equation}</div><p><a id="x1-18003r2"></a>
+</p><h4 class="subsectionHead" id="sources-of-measurement-noise"><span class="titlemark">3.1.3    </span> <a id="x1-190003.1.3"></a>Sources of Measurement Noise</h4>
+<p class="noindent">Noise in a lidar sensor can arise from one of the following sources:
+     </p><ol class="enumerate1">
+<li class="enumerate" id="x1-19002x1">Uncertainty in determining the exact time of arrival of the reflected signal
+     </li>
+<li class="enumerate" id="x1-19004x2">Uncertainty in measuring the exact orientation of the mirror
+     </li>
+<li class="enumerate" id="x1-19006x3">Interaction with the target (surface absorption, specular reflection, etc.)
+     </li>
+<li class="enumerate" id="x1-19008x4">Variation of propagation speed (e.g., through materials)</li></ol>
+<p class="noindent">Forward sensor model (with noise) </p><div class="mathjax-env mathjax-equation">\begin{equation} \begin {bmatrix} r \\ \alpha \\ 0 \end {bmatrix} = h\left ( x, y, 0,v\right ) = \begin {bmatrix} \sqrt {x^2 + y^2} \\ \operatorname {atan2}(y,x) \\ 0 \end {bmatrix} + v \tag{3.3}\end{equation}</div><p><a id="x1-19009r3"></a> </p><div class="mathjax-block">\[v \sim \mathcal {N}\left (0,R\right )\]</div>
+<h4 class="subsectionHead" id="lidar-point-clouds"><span class="titlemark">3.1.4    </span> <a id="x1-200003.1.4"></a>LIDAR point clouds</h4>
+<p class="noindent">A LiDAR point cloud is a data structure representing environmental features using the
+Cartesian coordinates of measurements from a LiDAR scan. Spatial operations on
+point clouds include translation, rotation, and scaling, as depicted in the figure
+below.
+</p>
+<div class="mathjax-block">\[P_s\:' = S_s\:'_s C_s\:'_s \left (P_s - R_s ^s\:'^s\right )\]</div><p> Where, <span class="mathjax-inline">\(P_s\:'\)</span>, <span class="mathjax-inline">\(S_s\:'_s\)</span>, <span class="mathjax-inline">\(C_s\:'_s\)</span> and <span class="mathjax-inline">\( R_s ^s\:'^s\)</span> represent the transformed point coordinates, scale, rotation, and
+translation, respectively. </p><figure class="figure">
+<p class="noindent" id="operations-on-point-cloud"><img alt="Figure 3.5: Operations on point cloud" loading="lazy" src="/assets/portfolio/msc-localization/figures/operation_on_point_cloud.png"/> <a id="x1-20001r5"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 3.5: </span><span class="content">Operations on point cloud                                     </span></figcaption>
+</figure>
+<p class="indent">   On this basis, we can use point clouds for useful self-driving tasks, such as fitting a
+3D plane to find the road surface, feature-based localization, and mapping. Among point
+cloud implementation libraries, the Point Cloud Library (PCL) is a widely used
+library that implements many useful tools for working with point clouds in
+C++.
+</p>
+<h4 class="subsectionHead" id="localization-via-point-cloud-registration"><span class="titlemark">3.1.5    </span> <a id="x1-210003.1.5"></a>Localization via point cloud registration</h4>
+<p class="noindent">Laser point clouds and depth sensors are used for robot localization and mapping. Point
+cloud registration is a method for determining the relative displacement between two
+point clouds. The essence of point cloud registration is to minimize the distance between
+point clouds measured from two viewpoints under a coordinate transformation. The
+transformation matrix obtained from point cloud registration will be used to calculate the
+robot’s current pose. Details on the approaches and methods followed by this thesis are
+presented in the coming chapters.
+</p><p class="indent">   Scan matching is a technique for registering laser scans taken at various poses of the
+robot motion and computing the relative pose transformation. Because laser data can
+provide more accurate motion estimates than wheel odometry, scan matching
+is crucial in mobile robot motion estimates. Besl and McKay introduce the
+famous Iterative Closest Point (ICP) algorithm, which searches for corresponding
+matched points between two consecutive laser scans using the nearest-neighbor
+search. A cost function is created and solved using Horn’s exact closed-form
+method based on these matched points. Censi proposes a variant of traditional
+ICP, which uses a point-to-line metric instead of the original point-to-point
+metric.
+   
+</p>
+<h3 class="sectionHead" id="the-iterative-closest-point-icp-algorithm"><span class="titlemark">3.2    </span> <a id="x1-220003.2"></a>The Iterative Closest Point (ICP) Algorithm</h3>
+<p class="noindent">Scan matching is a commonly used method for estimating changes in pose
+from LiDAR point clouds. Its goal is to determine the relative pose between the
+two robot positions where the scans were obtained, as shown in Figure <a href="#scan-matching">3.6</a>.
+</p><figure class="figure multi-panel" id="x1-22001r1"><span></span>
+<p class="noindent" id="scan-matching"><img alt="Figure 3.6: Scan matching (panel 1)" loading="lazy" src="/assets/portfolio/msc-localization/figures/pl-pp/pointCloud.png"/> <a id="x1-22002r2"></a><img alt="Figure 3.6: Scan matching (panel 2)" loading="lazy" src="/assets/portfolio/msc-localization/figures/pl-pp/transformed.png"/><a id="x1-22003r6"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 3.6: </span><span class="content">Scan matching                                              </span></figcaption>
+</figure>
+<p class="indent">   The ICP algorithm determines the transformation between a point cloud and a
+reference surface (or another point cloud) by minimizing the squared errors between
+the corresponding entities. The "iterative" nature of ICP is derived from the
+fact that correspondences are recomputed as the solution approaches a local
+minimum of the error function. ICP typically works well when the initial estimate is
+sufficiently close to the correct transformation. Otherwise, it may converge to
+an incorrect local minimum. ICP has been widely used in the field of mobile
+robotics to match 2D and 3D laser scans, a problem termed "scan matching". In
+general, ICP is an algorithm that answers the question, "What motion of the
+robot best aligns the two point clouds acquired during the robot’s motion?"
+The following sections present scan registration, correspondence search, error
+metrics for minimization, outlier rejection, and error covariance of the ICP
+algorithm.
+   
+</p>
+<h4 class="subsectionHead" id="scan-registration-techniques"><span class="titlemark">3.2.1    </span> <a id="x1-230003.2.1"></a>Scan registration techniques</h4>
+<p class="noindent">Different approaches can be used to register point clouds against the robot’s current
+observations. The first is map-based registration, which either uses a pre-built map or
+builds a map while localizing. The second is consecutive laser scan registration, which is
+used in this thesis.
+</p>
+<h5 class="subsubsectionHead" id="mapbased"><a id="x1-24000"></a>Map-based</h5>
+<p class="noindent">In map-based registration, the environmental features observed by the robot depend on
+whether the map is geometric or topological. One geometric representation is an
+occupancy grid, which describes the probability that an obstacle occupies each grid cell.
+Corners and straight lines are commonly used geometric features.
+</p><p class="indent">   Figure <a href="#robot-localized-with-respect-to-corners">3.7</a> shows an example of extracted corners using a simple five-point algorithm
+that calculates angles based on inclination and intersection of lines extracted from the
+Hokuyo laser range finder model to perceive the environment. The laser has a
+detectable range of 100 mm to 5 m and a 180<span class="ptmr8c-x-x-109">° </span>scanning range with 0.25<span class="ptmr8c-x-x-109">° </span>angular
+resolution.
+</p><p class="indent">   First, the laser range measurements are converted into the sensor’s Cartesian
+coordinate frame. The corners are then extracted, filtered using an angular threshold, and
+transformed into the global coordinate frame, as shown. </p><figure class="figure">
+<p class="noindent" id="robot-localized-with-respect-to-corners"><img alt="Figure 3.7: Robot localized with respect to corners" loading="lazy" src="/assets/portfolio/msc-localization/figures/corner_extraction.png"/> <a id="x1-24001r7"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 3.7: </span><span class="content">Robot localized with respect to corners                          </span></figcaption>
+</figure>
+<h5 class="subsubsectionHead" id="consecutive-scan-frames"><a id="x1-25000"></a>Consecutive scan frames</h5>
+<p class="noindent">In this approach, two consecutive scans are chosen for matching based on the speed of
+the robot and the computational capability of the lidar odometry algorithm. Each laser
+scan in traditional <span class="ptmri8t-x-x-109">frame-to-frame </span>laser odometry is compared to the preceding
+scan. The relative transformations are composed over time to determine the
+robot’s location in the fixed frame. Noise in the scans is unavoidable. As a result,
+even for a stationary robot, the incremental transformations may be non-zero.
+This might cause the robot’s position and orientation measurement to slowly
+deviate.
+</p><p class="indent">   To solve this, we use keyframe-based matching. The difference in poses between the
+current laser scan and a "keyframe" scan is computed. After the robot travels a given
+distance, the keyframe scan is updated. As a result, if the robot remains still,
+the keyframe scan will not change, and the pose estimate is less susceptible to
+drift.
+   
+</p>
+<h4 class="subsectionHead" id="method-of-searching-correspondence"><span class="titlemark">3.2.2    </span> <a id="x1-260003.2.2"></a>Method of searching correspondence</h4>
+<p class="noindent">In each iteration, ICP must search the other point cloud for the nearest neighbor of each
+point in the current cloud, which can be computationally expensive. Downsampling the
+original point cloud can accelerate this procedure. Identifying these nearest
+neighbors establishes correspondences between the two point clouds. Common
+correspondence-search methods include KD-trees, projection, and invariant feature
+search. Geometric features can be used to reduce the search space for correspondence
+between two point clouds and to improve the accuracy in selecting the corresponding
+points as demonstrated by Rabbani<span class="cite">[<a href="#Xrabbani2007integrated">14</a>]</span> and Brenner<span class="cite">[<a href="#Xbrenner2008coarse">11</a>]</span>. This thesis focuses on the
+KD-tree.
+</p>
+<h5 class="subsubsectionHead" id="kdtree"><a id="x1-27000"></a>KD-tree</h5>
+<p class="noindent">Within the iterative closest point technique, an approximate nearest neighbor method is
+used to determine correspondences. The k-d tree serves as the basis for the approach. To
+find nearest neighbors, the typical k-d tree does a preliminary backtracking search. The
+
+root node represents the entire space, and the leaf nodes represent subspaces containing
+mutually exclusive small subsets of P<span class="cite">[<a href="#XApproxim22_online">1</a>]</span>. At any node, only one of the k dimensions is
+used as a discriminator, or key, to partition the space<span class="cite">[<a href="#XApproxim22_online">1</a>]</span>. When the tree is searched, the
+single scalar value of the key of <span class="mathjax-inline">\(\mathbf q\)</span> is compared against the node key value, and the
+appropriate branch is followed<span class="cite">[<a href="#XApproxim22_online">1</a>]</span>. When a leaf node is encountered, all of the B points
+resident in the leaf’s bin region are tested against <span class="mathjax-inline">\(\mathbf q\)</span> and the closest bin point <span class="mathjax-inline">\(\mathbf p_b\)</span> is
+determined<span class="cite">[<a href="#XApproxim22_online">1</a>]</span>.
+</p>
+<h5 class="subsubsectionHead" id="svd-decomposition"><a id="x1-28000"></a>SVD Decomposition</h5>
+<p class="noindent">Singular value decomposition (SVD) factorizes the cross-covariance matrix between two
+point clouds <span class="mathjax-inline">\(p\)</span> and <span class="mathjax-inline">\(q\)</span>. Even when scans are aligned, their cross-covariance generally
+depends on the spatial distribution of the points and need not equal the identity matrix.
+ICP iteratively updates correspondences and estimates the transformation that minimizes
+registration error. The transformation for the current correspondences can be computed
+using SVD of their cross-covariance.
+</p><p class="indent">   If the correct correspondences are known for a given pair of successive scans p and q,
+the optimal relative rotation and translation may be computed in closed form. We can
+compute the cross-covariance between corresponding points. Let <span class="mathjax-inline">\(C = \{\{i,j\}:p_i \leftrightarrow q_j\}\)</span> denote the set
+of all correspondences, with <span class="mathjax-inline">\(|C|=N\)</span>. The cross-covariance <span class="mathjax-inline">\(K\)</span> is computed as follows:
+</p><div class="eqnarray"><div class="mathjax-env mathjax-eqnarray">\begin{align} K &amp;= E [(q_j - \mu _Q)(p_i - \mu _P)^T] \nonumber \\ &amp;= \frac {1}{N}\sum _{\{i,j\} \in C}{(q_j - \mu _Q)(p_i - \mu _P)^T} \propto \sum _{\{i,j\} \in C}{(q_j - \mu _Q)(p_i - \mu _P)^T} \tag{3.4}\end{align}</div></div>
+<p class="indent">   Each point is two-dimensional, i.e., <span class="mathjax-inline">\(p_i, q_j \in {\rm I\!R}^2\)</span> , so the cross-covariance has the form: </p><div class="mathjax-env mathjax-equation">\begin{equation} K = \begin {bmatrix} cov(q_x, p_x) &amp; cov(q_x, p_y) \\ cov(q_y, p_x) &amp; cov(q_y, p_y) \end {bmatrix} \tag{3.5}\end{equation}</div><p><a id="x1-28001r4"></a> We then
+compute its SVD decomposition using the cross-covariance:
+   </p><div class="mathjax-env mathjax-equation">\begin{equation} K = USV^T \tag{3.6}\end{equation}</div><p><a id="x1-28002r5"></a> </p><div class="mathjax-env mathjax-equation">\begin{equation} K = U\begin {bmatrix} \sigma _x^2 &amp; 0 \\ 0 &amp; \sigma _y^2 \end {bmatrix}V^T \tag{3.7}\end{equation}</div><p><a id="x1-28003r6"></a> Where <span class="mathjax-inline">\(U, V \in {\rm I\!R}^{2*2}\)</span> are unitary and <span class="mathjax-inline">\(\sigma _x ^2 , \sigma _y ^2\)</span> are singular values of <span class="mathjax-inline">\(K\)</span>. SVD identifies the principal
+directions of the cross-covariance and its singular values <span class="mathjax-inline">\(S\)</span>. The rigid alignment uses <span class="mathjax-inline">\(UV^T\)</span> for
+rotation when its determinant is positive; it does not scale the point clouds.
+</p><div class="eqnarray"><div class="mathjax-env mathjax-eqnarray">\begin{align} R &amp;= UV^T \tag{3.8}\\ t &amp;= \mu _Q - R \mu _P \tag{3.9}\end{align}</div></div>
+<p class="indent">   These equations assume that <span class="mathjax-inline">\(UV^T\)</span> is a proper rotation. If its determinant is negative, a
+reflection correction is necessary. Full rank alone does not establish uniqueness in every
+case.
+</p><p class="indent">   For the proper-rotation case, the minimum of the error function is expressed below
+(using singular values of the unnormalized cross-covariance): </p><div class="mathjax-env mathjax-equation">\begin{equation} E(R,t) = \sum _{i=1}^{N_p}(||x_i^{'}||^2 + ||y_i^{'}||^2) - 2(\sigma _x^2 + \sigma _y^2) \tag{3.10}\end{equation}</div><p><a id="x1-28004r7"></a>
+</p><h5 class="subsubsectionHead" id="least-squares-based-icp-"><a id="x1-29000"></a> Least squares based ICP </h5>
+<p class="noindent">Each ICP iteration can also be formulated as a least-squares problem, minimizing the
+sum of squared distances between corresponding scan points. </p><div class="mathjax-env mathjax-equation">\begin{equation} E = \sum _i\lVert R p_i + t - q_i\rVert ^2 \rightarrow \mathrm {min} \tag{3.11}\end{equation}</div><p><a id="x1-29001r8"></a> To minimize this
+
+function, we update the pose<span class="mathjax-inline">\( R, t\)</span> (also known as a vector <span class="mathjax-inline">\(x=[x,y,\theta ]^T)\)</span> that transforms scan <span class="mathjax-inline">\(P\)</span> in order
+for it to overlap with a query scan <span class="mathjax-inline">\(Q\)</span>. Because of the rotation, the function is
+non-linear. Points from scan <span class="mathjax-inline">\(P\)</span> are transformed with <span class="mathjax-inline">\(R\)</span> and <span class="mathjax-inline">\(t\)</span> as follows: </p><div class="mathjax-block">\[h_i(x) = R_\theta p_i + t \]</div><p> Where pose <span class="mathjax-inline">\(X\)</span> is
+represented by rotational matrix <span class="mathjax-inline">\(R = \begin {bmatrix} \cos \theta &amp; - \sin \theta \\ \sin \theta &amp; \cos \theta \end {bmatrix} \)</span>and translation vector <span class="mathjax-inline">\(t = [x,y]^T\)</span>. We define the residuals
+</p><div class="eqnarray"><div class="mathjax-env mathjax-eqnarray">\begin{align} e(x) &amp;= [e_{i,j}(x)]_{(i,j)\in C}, \tag{3.12}\\ e_{i,j}(x) &amp;= h_i(x) - q_j = R_\theta p_i + t - q_j \tag{3.13}\end{align}</div></div>
+<p class="indent">   As a result, we can formulate the minimization problem as follows: </p><div class="eqnarray"><div class="mathjax-env mathjax-eqnarray">\begin{align} {x}_{query} &amp;= argmin_{x}{E(x)} \tag{3.14}\\ &amp;= argmin_{x}{\sum _{{i, j} in C}{||{e_{i,j}(x)}||^2}} \tag{3.15}\\ &amp;= argmin_{x}{\sum _{{i, j} in C}{||{{h}_i(x) - q_j}||^2}} \tag{3.16}\end{align}</div></div>
+<p class="indent">   For this nonlinear problem, we use the Gauss–Newton method to obtain a
+least-squares solution. We linearize the residuals around the current estimate <span class="mathjax-inline">\(x\)</span>. A
+Gauss–Newton step solves the following equation <span class="mathjax-inline">\(H \Delta x = - E^\prime (x)\)</span>. Here, <span class="mathjax-inline">\(\Delta x\)</span> is the change in pose in <span class="mathjax-inline">\(x\)</span>, <span class="mathjax-inline">\(y\)</span>, and <span class="mathjax-inline">\( \theta \)</span>
+in this case and <span class="mathjax-inline">\(H\)</span> is the Hessian of <span class="mathjax-inline">\(E\)</span>. The gradient <span class="mathjax-inline">\(E^{\prime }(x)\)</span> is </p><div class="mathjax-env mathjax-equation">\begin{equation} E^\prime (x) = 2J(x)^T e(x) \tag{3.17}\end{equation}</div><p><a id="x1-29002r9"></a> We linearize the function
+around the considered point via the Gauss-Newton technique, which allows us
+to approximate the Hessian as follows: </p><div class="mathjax-env mathjax-equation">\begin{equation} H \approx 2J(x)^T J(x) \tag{3.18}\end{equation}</div><p><a id="x1-29003r10"></a> To solve the least-squares problem,
+initialize the Hessian and gradient accumulators to zero. The common factor of two
+cancels, so accumulate the following terms for every corresponding pair of points:
+</p><div class="eqnarray"><div class="mathjax-env mathjax-eqnarray">\begin{align} H &amp;\rightarrow  {H} + J^T J \tag{3.19}\\ {g} &amp;\rightarrow  {g} + J^T e \tag{3.20}\end{align}</div></div>
+<p class="indent">   Then, solve for the change in transformation that is the solution to the least squares
+problem: </p><div class="mathjax-env mathjax-equation">\begin{equation} H \Delta x = -{g} \Longrightarrow \Delta x = -{H}^{-1}{g} \tag{3.21}\end{equation}</div><p><a id="x1-29004r11"></a>
+</p><h4 class="subsectionHead" id="metrics-for-minimization"><span class="titlemark">3.2.3    </span> <a id="x1-300003.2.3"></a>Metrics for Minimization</h4>
+<p class="noindent">Different metrics yield different convergence properties for ICP. Under suitable local
+conditions, point-to-line ICP can converge faster than point-to-point ICP. Both
+algorithms iterate over two steps: first, find the correspondence set<span class="mathjax-inline">\( K={(p,q)}\)</span> from target point
+cloud P, and source point cloud Q transformed with current transformation matrix T and
+second, update the transformation T by minimizing an objective function <span class="mathjax-inline">\(E(T)\)</span> defined over
+the correspondence set K.<br class="newline"/>Different variants of ICP use different objective functions <span class="mathjax-inline">\(E(T)\)</span>.
+</p>
+<h5 class="subsubsectionHead" id="pointtopoint"><a id="x1-31000"></a>Point-to-point</h5>
+<p class="noindent">Point-to-point ICP algorithm objective function </p><div class="mathjax-env mathjax-equation">\begin{equation} E = \sum _i\lVert R p_i + t - q_i\rVert ^2 \rightarrow \mathrm {min} \tag{3.22}\end{equation}</div><p><a id="x1-31001r12"></a>
+</p><h5 class="subsubsectionHead" id="pointtoline"><a id="x1-32000"></a>Point-to-line</h5>
+<p class="noindent">The point-to-line objective in 2D minimizes the sum of squared distances between points
+and the tangent lines at their correspondences. Its 3D counterpart is the point-to-plane
+objective<span class="cite">[<a href="#Xlow2004linear">13</a>]</span> </p><div class="mathjax-env mathjax-equation">\begin{equation} E = \sum _i (n_i \cdot (R_\theta p_i + t - q_j))^2 \rightarrow \mathrm {min} \tag{3.23}\end{equation}</div><p><a id="x1-32001r13"></a> As shown in Figures <a href="#ppicp-squared-error-convergence-for-a-scenario-in-figure-envicp-b-and-result-after-applying-computed-transform-a-units-are-in-meters-and-radian">6.2</a> and <a href="#plicp-squared-error-convergence-for-a-scenario-in-figure-envicp-b-and-result-after-applying-computed-transform-a-units-are-in-meters-and-radian">6.3</a>, the point-to-point metric requires more
+
+iterations in the tested scenario. The point-to-line metric is more effective in this
+example. The closest point is still located, but the residual is projected onto the surface
+normal at that correspondence.
+</p><p class="indent">   To begin, we must compute the normals of the resulting cloud.
+</p><p class="indent">   In this 2D case, the normal is easy to compute. For a vector <span class="mathjax-inline">\(v=[x,y]^T\)</span> the normal is a vector
+<span class="mathjax-inline">\( nv=[-y,x]^T\)</span>.
+</p>
+<figure class="figure multi-panel">
+<p class="noindent" id="correspondences"><a id="x1-32002r1"></a><img alt="Figure 3.8: Correspondences (panel 1)" loading="lazy" src="/assets/portfolio/msc-localization/figures/pl-pp/p-p_correspondance.png"/>
+<span class="ptmr8t-x-x-90">(a)
+point-point
+correspondence</span><a id="x1-32003r2"></a><img alt="Figure 3.8: Correspondences (panel 2)" loading="lazy" src="/assets/portfolio/msc-localization/figures/pl-pp/p-l_correspondance.png"/>
+<span class="ptmr8t-x-x-90">(b)
+   point-line
+   correspondence</span> <a id="x1-32004r8"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 3.8: </span><span class="content">Correspondences                                            </span></figcaption>
+</figure>
+<h4 class="subsectionHead" id="minimization-and-covariance"><span class="titlemark">3.2.4    </span> <a id="x1-330003.2.4"></a>Minimization and Covariance</h4>
+<p class="noindent">The scan-matching problem can also be viewed as an optimization problem in which the
+chosen metric defines an objective that minimizes the sum of squared residuals between
+the scans. The ICP algorithm’s covariance is estimated through an evaluation of the error
+function being minimized. The covariance analysis accounts for the possibility that
+correspondences are not independent (the same measurement is used in more than one
+correspondence) and explicitly uses the measurement covariance matrix, which may
+contain correlated errors<span class="cite">[<a href="#XicpCov">12</a>]</span>.
+</p>
+<h5 class="subsubsectionHead" id="icp-error-sources"><a id="x1-34000"></a>ICP Error Sources</h5>
+<p class="noindent">ICP has three main sources of inaccuracy. The first source of inaccuracy is improper
+convergence: ICP might converge to a local minimum that is outside of the attraction
+region of the ’real’ solution. This is possible when multiple plausible solutions exist.
+Because standard ICP does not guarantee global convergence, this type of error is
+particularly difficult to model.
+</p><p class="indent">   The second cause of inaccuracy is under-constrained situations: in some
+environments, there is insufficient information to properly estimate the robot’s pose. The
+corridor and the circular environment are the two classic under-constrained scenarios in
+the two-dimensional case. In such cases, examining the Fisher information matrix can
+help to identify under-constrained situations. <br class="newline"/><br class="newline"/>
+</p><p class="indent">   The third source of inaccuracy is sensor noise described in the previous
+section: even when ICP arrives at the attraction region of the ’correct’ solution, the
+result can differ from the true transformation because of noise. This error may
+remain even when odometry provides a good initial estimate in geometrically
+well-constrained situations. In fact, it has been demonstrated experimentally that this
+error remains even when the first guess corresponds with the correct solution. This error
+is theoretically justified by the existence of a lower limit for any estimator’s
+covariance.
+</p><p class="indent">   Among the approaches presented in <span class="cite">[<a href="#XicpCov">12</a>]</span>, including the points-as-landmarks,
+black-box, and brute-force methods, this thesis uses a Hessian-based approximation to
+estimate covariance by examining the shape of the error function.
+
+</p><p class="indent"> <span class="mathjax-inline">\(J(\overline z, x) = (Y -M x)^T(Y -M x)\)</span>, the optimal least-squares estimate is <span class="mathjax-inline">\(\overline {x} = (M^TM)^{-1}M^T Y\)</span> with the following covariance under
+independent, equal-variance residual noise: </p><div class="mathjax-env mathjax-equation">\begin{equation} cov(\overline x) = (\frac {1}{2} \frac {\partial ^2 {J(\overline z, x)}}{\partial {x^2}}) ^ {-1} \sigma ^2 \tag{3.24}\end{equation}</div><p><a id="x1-34001r14"></a>
+</p><h5 class="subsubsectionHead" id="dealing-with-outliers"><a id="x1-35000"></a>Dealing with outliers</h5>
+<p class="noindent">Outlier filters are used to minimize the impact of inaccurate matches produced by
+incomplete observations, dynamic factors, and insufficient environmental information,
+whereas data filters are used to limit the influence of sensor noise. Match quality can be
+assessed using feature pairs, descriptor pairs, or both combined, regardless of the
+match distance employed (i.e., based on features or on descriptors). For example,
+outliers can arise in a corridor when a new feature enters the robot’s field of
+view.
+
+</p>
+<h2 class="chapterHead" id="kalman-filter"><span class="titlemark">Chapter 4</span> — <a id="x1-360004"></a>KALMAN FILTER</h2>
+<p class="noindent">The majority of modern systems are built with a variety of sensors that allow estimation
+of hidden (unknown) variables based on a sequence of measurements. For example,
+the GPS receiver estimates location and velocity, where location and velocity
+are hidden variables and measurements are the differences in satellite signal
+arrival times. One of the most difficult issues for tracking and control systems is
+providing accurate estimation of hidden variables in the presence of uncertainty. The
+GPS receiver’s measurement uncertainty is affected by a variety of external
+factors, including thermal noise, atmospheric effects, small variations in satellite
+locations, receiver clock precision, and many more. The Kalman Filter is one
+of the most significant and widely used estimation techniques. The Kalman
+Filter estimates hidden variables from noisy and imprecise observations. In
+addition, the Kalman Filter predicts the future state of the system based on previous
+estimates. The filter is named after Rudolf E. Kalman (May 19, 1930 – July 2,
+2016)<span class="cite">[<a href="#XKalmanFi59_online">2</a>]</span>. In 1960, Kalman published his famous paper describing a recursive
+solution to the discrete-data linear filtering problem<span class="cite">[<a href="#XKalmanFi59_online">2</a>]</span>. Today, the Kalman
+filter is widely used in a variety of applications such as target tracking (radar),
+location and navigation systems, control systems, computer graphics, and much
+more.
+   
+</p>
+<h3 class="sectionHead" id="kalman-filter1"><span class="titlemark">4.1    </span> <a id="x1-370004.1"></a>Kalman Filter</h3>
+<p class="noindent">The Kalman filter is a mathematical mechanism for producing an optimal estimate of the
+system state based on knowledge of the system and measurement device, including
+system noise, measurement errors, and uncertainty in the dynamic model. Thus the
+Kalman filter fuses sensor signals and system knowledge in an optimal way.
+Optimality depends on the criteria chosen to evaluate the performance and on the
+assumptions. The standard Kalman filter assumes linear system and measurement
+models with white Gaussian noise. We begin with a subsection that introduces
+Kalman filter theory and its steps, then we present an Extended Kalman filter.
+Finally, we design an extended Kalman filter for differential-drive mobile robot
+localization.
+</p><p class="indent">   The belief that represents the state <span class="mathjax-inline">\(x_t\)</span> is based on all previous states, measurements, and
+controls. The conditional probability presented below demonstrates this mathematically: </p><div class="mathjax-env mathjax-equation">\begin{equation} p(x_{t} | x_{0:t-1},z_{1:t-1},u_{1:t}) \tag{4.1}\end{equation}</div><p><a id="x1-37001r1"></a>
+Here, <span class="mathjax-inline">\(z_{t}\)</span> represents the measurement, <span class="mathjax-inline">\(u_{t}\)</span> is the control input, and <span class="mathjax-inline">\(x_{t}\)</span> is the state (pose and
+velocity) of the robot at time t. If we know the state <span class="mathjax-inline">\(x_{t-1}\)</span> and <span class="mathjax-inline">\(u_{t}\)</span>, then knowing the
+states <span class="mathjax-inline">\(x_{0:t-2}\)</span>, <span class="mathjax-inline">\(z_{1:t-1}\)</span> provides no additional information under the conditional independence
+
+assumption. The state <span class="mathjax-inline">\(x_{t-1}\)</span> establishes conditional independence between <span class="mathjax-inline">\(x_{t}\)</span> and <span class="mathjax-inline">\(z_{1:t-1}\)</span>,
+<span class="mathjax-inline">\(u_{1:t-1}\)</span>
+</p><p class="indent">   Therefore, the following equality holds:
+</p><div class="mathjax-block">
+                                  \[p(x_{t} | x_{0:t-1},z_{1:t-1},u_{1:t})=p(x_{t} | x_{t-1},u_{t})\]
+</div>
+<p class="indent">   If <span class="mathjax-inline">\(x_{t}\)</span> is complete, then:
+</p><div class="mathjax-block">
+                                  \[p(z_{t} | x_{0:t},z_{1:t-1},u_{1:t})=p(z_{t} | x_{t})\]
+</div>
+<p class="indent">   A complete state <span class="mathjax-inline">\(x_t\)</span> contains the information needed to predict the future; past states,
+controls, and measurements provide no additional information. Given a complete <span class="mathjax-inline">\(x_t\)</span>, the
+current measurement <span class="mathjax-inline">\(z_t\)</span> is conditionally independent of <span class="mathjax-inline">\(x_{0:t-1}\)</span>, <span class="mathjax-inline">\(z_{1:t-1}\)</span>, and <span class="mathjax-inline">\(u_{1:t}\)</span>. Here, <span class="mathjax-inline">\(p(x_{t} | x_{t-1},u_{t})\)</span> is State Transition
+Probability and <span class="mathjax-inline">\(p(z_{t} | x_{t})\)</span> is Measurement Probability. The basic Bayes filter algorithm is for all <span class="mathjax-inline">\(x_{t}\)</span>:
+1. <span class="mathjax-inline">\(\overline {bel}(x_t) = \int p(x_t | u_t, x_{t-1}) bel(x_{t-1})\,dx_{t-1}\)</span> 2. <span class="mathjax-inline">\(bel(x_t) = \eta p(z_t | x_t) \overline {bel}(x_t)\)</span>
+</p>
+<h5 class="subsubsectionHead" id="prediction"><a id="x1-38000"></a>Prediction</h5>
+<p class="noindent">The first step of the filter is to calculate the prior for the next time step. This is the
+prediction step. The belief, <span class="mathjax-inline">\(\overline {bel}(x_t)\)</span>, represents the predicted belief before incorporating the
+measurement(<span class="mathjax-inline">\(z_{t}\)</span>) at time <span class="mathjax-inline">\(t\)</span>. In this step, the motion model propagates the mean and
+covariance, and process noise can increase uncertainty. The right-hand side of the
+equation uses the law of total probability to calculate the prior.
+</p>
+<h5 class="subsubsectionHead" id="correction"><a id="x1-39000"></a>Correction</h5>
+<p class="noindent">The correction or update step calculates the belief of the robot after taking into account
+the measurement(<span class="mathjax-inline">\(z_{t}\)</span>) at time <span class="mathjax-inline">\(t\)</span>. This is where we incorporate the sensor information about
+the robot’s pose. In the linear Gaussian case, multiplying the predicted belief and
+measurement likelihood combines their information; the resulting covariance is no larger
+than the predicted covariance.
+   
+</p>
+<h3 class="sectionHead" id="extended-kalman-filter"><span class="titlemark">4.2    </span> <a id="x1-400004.2"></a>Extended Kalman Filter</h3>
+<p class="noindent">The assumptions of linear state transitions and linear measurements with added Gaussian
+noise are rarely fulfilled in practice<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. For example, a robot that moves with a constant
+translational and rotational velocity typically moves on a circular trajectory, which
+cannot be described by linear next state transitions<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. This observation, along with the
+assumption of unimodal beliefs, makes the plain Kalman filter inapplicable to all but the
+most trivial robotics problems<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>.
+</p><p class="indent">   The extended Kalman filter (EKF) overcomes one of these assumptions: the linearity
+assumption<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. Here the assumption is that the next state probability and the
+measurement probabilities are governed by nonlinear functions <span class="mathjax-inline">\(g\)</span> and <span class="mathjax-inline">\(h\)</span>, respectively: </p><div class="mathjax-env mathjax-equation">\begin{equation} x_t = g(u_t,x_{t-1}) + \epsilon _t \tag{4.2}\end{equation}</div><p><a id="x1-40001r2"></a> </p><div class="mathjax-env mathjax-equation">\begin{equation} z_t = h(x_t ) + \delta _t \tag{4.3}\end{equation}</div><p><a id="x1-40002r3"></a> This
+model strictly generalizes the linear Gaussian model underlying Kalman filters. The
+function <span class="mathjax-inline">\(g \)</span> replaces the matrices <span class="mathjax-inline">\(A_t\)</span> and <span class="mathjax-inline">\(B_t\)</span> and h replaces the matrix <span class="mathjax-inline">\(C_t\)</span> of linear Kalman motion
+model<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. Unfortunately, with arbitrary functions g and h, the belief is no longer a
+Gaussian. In fact, performing the belief update exactly is usually impossible for
+nonlinear functions <span class="mathjax-inline">\(g\)</span> and <span class="mathjax-inline">\(h\)</span>, in the sense that the Bayes filter does not possess a closed-form
+solution<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>.
+</p><p class="indent">   The extended Kalman filter (EKF) calculates an approximation to the true belief<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>.
+It represents this approximation by a Gaussian<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. In particular, the belief
+
+bel(x t ) at time t is represented by a mean <span class="mathjax-inline">\(\mu _t\)</span> and a covariance <span class="mathjax-inline">\(\Sigma _t\)</span>. Thus, the EKF
+inherits from the Kalman filter the basic belief representation, but it differs
+in that this belief is only approximate, not exact as was the case in Kalman
+filters<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>.
+</p>
+<h4 class="subsectionHead" id="linearizing-the-kalman-filter"><span class="titlemark">4.2.1    </span> <a id="x1-410004.2.1"></a>Linearizing the Kalman Filter</h4>
+<p class="noindent">Suppose we are given a nonlinear state-transition function g. A Gaussian projected
+through this function is typically non-Gaussian. This is because nonlinearities in g distort
+the belief in ways that destroy its Gaussian form<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. Linearization approximates <span class="mathjax-inline">\(g\)</span> by a
+linear function that is tangent to <span class="mathjax-inline">\(g\)</span> at the mean of the Gaussian<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. By projecting
+the Gaussian through this linear approximation, the predicted distribution is
+approximated as Gaussian<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. In fact, once <span class="mathjax-inline">\(g\)</span> is linearized, the mechanics of
+belief propagation are equivalent to those of the Kalman filter<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. The same
+argument applies to the multiplication of Gaussians when a measurement function is
+involved<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. Again, the EKF approximates <span class="mathjax-inline">\(h\)</span> by a linear function tangent to h,
+thereby retaining the Gaussian nature of the posterior belief. There exist many
+techniques for linearizing nonlinear functions. EKFs utilize a method called
+(first-order) Taylor expansion<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. Taylor expansion constructs a linear approximation
+to a function g from the value and derivative of <span class="mathjax-inline">\(g\)</span><span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. The slope is given by
+the partial derivative </p><div class="mathjax-block">\[g'(u_t , x_{t-1} ) := \frac {\partial g(u_t , x_{t-1} )}{\partial x_{t-1}} \]</div><p>Clearly, both the value of g and its slope depend on the
+argument of g. A natural linearization point is the state deemed most likely
+at that time<span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>. For a Gaussian, the most likely state is the posterior mean
+<span class="mathjax-inline">\(\mu _{t-1}\)</span>. In other words, g is approximated by its value at <span class="mathjax-inline">\(\mu _{t-1}\)</span> (and at <span class="mathjax-inline">\(u_t\)</span> ), and the linear
+extrapolation is achieved by a term proportional to the gradient of g at <span class="mathjax-inline">\(\mu _{t-1}\)</span> and <span class="mathjax-inline">\(u _t\)</span> :
+</p><div class="mathjax-env mathjax-equation">\begin{equation} g(u_t , x_{t-1}) \approx g(u_t , \mu _{t-1} ) + g'(u_t , \mu _{t-1} ) (x_{t-1} - \mu _{t-1} ) = g(u_t , \mu _{t-1} ) + G_t(x_{t-1} - \mu _{t-1}) \tag{4.4}\end{equation}</div><p><a id="x1-41001r4"></a> Written as Gaussian, the next state probability is approximated as follows:
+</p><div class="eqnarray"><div class="mathjax-env mathjax-eqnarray">\begin{align} p(x_t | u_t , x_{t-1} ) &amp;= det(2\pi R_t)^{-1/2}~\exp \biggl \{ -\frac {1}{2}[x_t - g(u_t,\mu _{t-1}) -G_t(x{_t-1}-\mu _{t-1})]^T \nonumber \\ &amp; R_t ^{-1}[x_t - g(u_t , \mu _{t-1} ) - G_t(x_{t-1} - \mu _{t-1})]\biggr \} \tag{4.5}\end{align}</div></div>
+<p class="indent">   The EKF applies the same linearization procedure for the measurement
+function h. Here the Taylor expansion is developed around <span class="mathjax-inline">\(\overline \mu _t \)</span>, the state deemed most
+likely by the robot at the time it linearizes <span class="mathjax-inline">\(h\)</span>: </p><div class="mathjax-env mathjax-equation">\begin{equation} h(x_t) \approx h(\overline \mu _t) + h'(\overline \mu _t)(x_t - \overline \mu _t) = h(\overline \mu _t) + H_t(x_t - \overline \mu _t) \tag{4.6}\end{equation}</div><p><a id="x1-41002r5"></a> with <span class="mathjax-inline">\(h'(x_t) = \frac {\partial h(x_t)}{\partial x_t}\)</span>. Written as Gaussian, we
+have
+   </p><div class="mathjax-env mathjax-equation">\begin{equation} p(z_t | x_t ) = det(2\pi Q_t)^{-1/2} exp{-\frac {1}{2}[z_t - h(\overline \mu _t)-H_t(x{_t}-\overline \mu _{t})]^T Q_t ^{-1}[z_t - h(\overline \mu _{t} ) - H_t(x_{t} -\overline \mu _{t})]} \tag{4.7}\end{equation}</div><p><a id="x1-41003r6"></a> The EKF algorithm resembles the Kalman filter algorithm in many respects. Its
+prediction and correction steps are as follows:<br class="newline"/>1. Algorithm Extended Kalman filter(<span class="mathjax-inline">\(\mu _{t-1} , \Sigma _{t-1} , u_t , z_t \)</span>): <br class="newline"/>2. <span class="mathjax-inline">\(\overline \mu _t = g(u_t,\mu _{t-1})\)</span><br class="newline"/>3. <span class="mathjax-inline">\(\overline \Sigma _t\ = G_t \Sigma _{t-1}G_t^T + R_t\)</span><br class="newline"/>4. <span class="mathjax-inline">\( K_t = \overline \Sigma _t H_t^T (H_t \overline \Sigma _t H_t^T + Q_t ) ^{-1}\)</span><br class="newline"/>5. <span class="mathjax-inline">\( \mu _t = \overline \mu _t + K_t (z_t - h(\overline \mu _t))\)</span> <br class="newline"/>6. <span class="mathjax-inline">\(\Sigma _t = (I - K_t H_t)\overline \Sigma _t\)</span> <br class="newline"/>7. return <span class="mathjax-inline">\(\mu _t, \Sigma _t\)</span> <br class="newline"/>
+</p><p class="indent">   In EKFs, linear predictions in Kalman filters are replaced with nonlinear
+generalizations. Furthermore, EKFs employ Jacobians <span class="mathjax-inline">\( G_t\)</span> and <span class="mathjax-inline">\(H_t\)</span> rather than the equivalent
+linear system matrices <span class="mathjax-inline">\(A_t\)</span>, <span class="mathjax-inline">\(B_t\)</span>, and <span class="mathjax-inline">\(C_t\)</span> seen in Kalman filters. The state-transition Jacobian <span class="mathjax-inline">\(G_t\)</span>
+corresponds to <span class="mathjax-inline">\(A_t\)</span>, and the measurement Jacobian <span class="mathjax-inline">\(H_t\)</span> corresponds to <span class="mathjax-inline">\(C_t\)</span>. The nonlinear
+transition function also accounts for the control input previously represented by
+<span class="mathjax-inline">\(B_t\)</span>.
+   
+</p>
+<h3 class="sectionHead" id="extended-kalman-filter-design-for-the-robot-localization"><span class="titlemark">4.3    </span> <a id="x1-420004.3"></a>Extended Kalman Filter Design for The Robot Localization</h3>
+<h4 class="subsectionHead" id="design-the-state-variables"><span class="titlemark">4.3.1    </span> <a id="x1-430004.3.1"></a>Design the State Variables</h4>
+<p class="noindent">Based on the differential-drive kinematics presented in Chapter <a href="#robot-kinematics">2</a>, we define the state
+vector describing the robot’s planar pose and velocities as follows: </p><div class="mathjax-block">\[X_t = \begin {bmatrix} x_t &amp; y_t &amp; \phi _t &amp; v_t &amp; \omega _t \end {bmatrix}^T\]</div><p> Here, <span class="mathjax-inline">\(x,y,\phi ,v,\omega \)</span> denote the
+robot’s <span class="mathjax-inline">\(x\)</span>-position, <span class="mathjax-inline">\(y\)</span>-position, heading, forward velocity, and angular velocity,
+respectively.
+   </p><h4 class="subsectionHead" id="design-motion-model"><span class="titlemark">4.3.2    </span> <a id="x1-440004.3.2"></a>Design Motion Model</h4>
+<p class="noindent">The state extrapolation equation predicts the robot’s next state from its current state. It
+propagates the state vector from time step <span class="mathjax-inline">\(t\)</span> to <span class="mathjax-inline">\(t+1\)</span>. </p><div class="mathjax-env mathjax-equation">\begin{equation} {\hat {x}_{t+1,t}=F\hat {x}_{t,t}+Gu_{t}+w_{t}} \label {motion model} \tag{4.8}\end{equation}</div><p><a id="x1-44001r7"></a> Where: <span class="mathjax-inline">\(\boldsymbol {\hat {x}_{t+1,t}} \)</span> is a predicted system state vector
+at time step <span class="mathjax-inline">\( t+1\)</span>, <span class="mathjax-inline">\(\boldsymbol {\hat {x}_{t,t}} \)</span> is an estimated system state vector at time step <span class="mathjax-inline">\(t\)</span>, <span class="mathjax-inline">\(\boldsymbol {u_{t}} \)</span> is a control variable or
+input variable - a measurable (deterministic) input to the system, <span class="mathjax-inline">\(\boldsymbol {w_{t}} \)</span> is a motion noise or
+disturbance - an immeasurable input that affects the pose of the robot, <span class="mathjax-inline">\(F\)</span> is a state
+transition matrix, <span class="mathjax-inline">\(G\)</span> is a control input transition matrix (mapping velocity control input <span class="mathjax-inline">\(v\)</span>
+and <span class="mathjax-inline">\(\omega \)</span> to robot state pose).
+</p><p class="indent">   For the robot’s motion model, we assume a Newtonian kinematic system. This model
+has been utilized in earlier chapters. Under the assumption of a constant acceleration
+model, the projected robot state at time (<span class="mathjax-inline">\(t\)</span>) can be represented by the following
+equations: </p><div class="mathjax-env mathjax-equation">\begin{equation} {F}= \left [ \begin {matrix} 1 &amp; 0 &amp; 0 &amp; dt &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; dt &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; dt\\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 \\ \end {matrix} \right ] \tag{4.9}\end{equation}</div><p><a id="x1-44002r8"></a> The state-transition matrix <span class="mathjax-inline">\(F\)</span> is intended to describe motion in an
+inertial frame under velocity or torque inputs, with constant acceleration between
+observations. As written, however, this matrix has six columns and five rows
+and is not compatible with the five-state vector defined above. The intended
+
+state-transition matrix must be checked against the original implementation. For the
+driving inputs: </p><div class="mathjax-env mathjax-equation*">\begin{equation*} u_t = \begin {bmatrix} v_t \\ \omega _t \end {bmatrix} \end{equation*}</div><p> The conversion from wheel rotation to forward and angular
+velocity is described in Chapter <a href="#robot-kinematics">2</a>, Equation <a href="#x1-12001r1">2.1</a>. The control matrix G is: </p><div class="mathjax-env mathjax-equation">\begin{equation} G = \begin {bmatrix} \cos (\phi )dt &amp; 0\\ \sin (\phi )dt &amp; 0\\ 0 &amp; dt\\ 1 &amp; 0\\ 0 &amp; 1\\ \end {bmatrix} \tag{4.10}\end{equation}</div><p><a id="x1-44003r9"></a>The
+same kinematic relationship in Chapter <a href="#robot-kinematics">2</a>, Equation <a href="#x1-12001r1">2.1</a>, underlies the velocity
+inputs.
+   
+   </p><h4 class="subsectionHead" id="design-robot-motion-covariance"><span class="titlemark">4.3.3    </span> <a id="x1-450004.3.3"></a>Design Robot Motion Covariance</h4>
+<p class="noindent">As discussed above, the robot motion model cannot represent the actual motion
+exactly. Sources of error include robot construction, velocity measurement errors
+(encoders, IMUs, and other sensors), wheel slip, nonlinearities, the assumption
+of constant acceleration between samples, and external disturbances such as
+collisions.
+</p><p class="indent">   In the multidimensional Kalman Filter, the covariance of robot motion noise is
+represented by <span class="mathjax-inline">\(Q\)</span>. If the process-noise components are mutually uncorrelated, their
+covariance matrix is diagonal. Errors in the pose and velocity components can also be
+correlated. Consider a constant-velocity model with zero nominal acceleration
+(<span class="mathjax-inline">\(a=0\)</span>). A random acceleration with variance <span class="mathjax-inline">\(\sigma _a^2\)</span>, however, induces variations in both
+velocity and position. The resulting process-noise components are correlated. The
+process noise covariance matrix for the constant velocity model is as follows:
+</p><div class="mathjax-block">\[{Q} = \left [ \begin {matrix} Var(x) &amp; COV(x,\dot x) \\ COV(\dot x,x) &amp; Var(\dot x) \\ \end {matrix} \right ] \]</div><p>Here, <span class="mathjax-inline">\(x\)</span> denotes a position component and <span class="mathjax-inline">\(\dot x\)</span> its rate of change. The position and
+velocity variances and their covariance are expressed in terms of the random
+acceleration variance <span class="mathjax-inline">\(\sigma _a^2\)</span>. The matrix elements follow from the rules of expectation. </p><div class="mathjax-env mathjax-equation">\begin{equation} Var(\dot x) = \sigma ^{2}_{\dot x} = E\left (\dot x^{2}\right ) - \mu _{\dot x}^{2} = E \left ( \left ( a\Delta t\right )^{2}\right ) - \left (\mu _{a}\Delta t\right )^{2} = \Delta t^{2}\left ( E\left (a^{2}\right ) - \mu _{a}^{2} \right ) = \Delta t^{2}\sigma ^{2}_{a} \tag{4.11}\end{equation}</div><p><a id="x1-45001r10"></a>
+</p><div class="eqnarray"><div class="mathjax-env mathjax-eqnarray">\begin{align} Var(x) &amp;= \sigma ^{2}_{x} = E\left (x^{2}\right ) - \mu _{x}^{2} = E \left ( \left ( \frac {1}{2}a\Delta t^{2}\right )^{2}\right ) - \left (\frac {1}{2}\mu _{a}\Delta t^{2}\right )^{2} = \nonumber \\ &amp;=\frac {\Delta t^{4}}{4}\left ( E\left (a^{2}\right ) - \mu _{a}^{2} \right ) = \frac {\Delta t^{4}}{4}\sigma ^{2}_{a} \tag{4.12}\end{align}</div></div>
+<div class="mathjax-block">\[COV(x,\dot x) = COV(\dot x,x) = E\left (x\dot x\right ) - \mu _{x}\mu _{\dot x} = E\left ( \frac {1}{2}a\Delta t^{2}a\Delta t\right ) - \left ( \frac {1}{2}\mu _{a}\Delta t^{2}\mu _{a}\Delta t\right ) \]</div> <div class="mathjax-env mathjax-equation">\begin{equation} = \frac {\Delta t^{3}}{2}\left ( E\left (a^{2}\right ) - \mu _{a}^{2} \right ) = \frac {\Delta t^{3}}{2}\sigma ^{2}_{a} \tag{4.13}\end{equation}</div><p><a id="x1-45002r11"></a> The acceleration variance <span class="mathjax-inline">\(\sigma _a^2\)</span> can be projected into the state through an appropriate
+noise-input matrix to construct the discrete covariance <span class="mathjax-inline">\(Q\)</span>. Here, the notation <span class="mathjax-inline">\(G\)</span> refers to that
+noise mapping; its consistency with the earlier control-input matrix requires
+verification.
+   </p><div class="mathjax-env mathjax-equation">\begin{equation} {Q} = \boldsymbol {G}\sigma ^{2}_{a}\boldsymbol {G^{T}} \tag{4.14}\end{equation}</div><p><a id="x1-45003r12"></a> The continuous model is based on the assumption that noise varies constantly
+throughout time. To obtain the process noise covariance matrix for the continuous
+model <span class="mathjax-inline">\(Q_c\)</span>, the process-noise contribution must be integrated over time using the
+appropriate continuous-time noise mapping. The intended integral is written as
+follows: </p><div class="mathjax-env mathjax-equation">\begin{equation} {Q_{c}} = \int _{0}^{ \Delta t}\boldsymbol {Q}dt = \int _{0}^{ \Delta t} \sigma ^{2}_{a} \left [ \boldsymbol {G}\boldsymbol {G^{T}} \right ] dt \tag{4.15}\end{equation}</div><p><a id="x1-45004r13"></a> The general form of the Covariance Extrapolation Equation is given by: </p><div class="mathjax-env mathjax-equation">\begin{equation} {P_{t+1,t} = FP_{t,t}F^{T} + Q} \tag{4.16}\end{equation}</div><p><a id="x1-45005r14"></a>
+Where: <span class="mathjax-inline">\(P_{t,t}\)</span> is an estimate uncertainty (covariance) matrix of the current state, <span class="mathjax-inline">\(P_{t+1,t}\)</span> is a
+predicted estimate uncertainty (covariance) matrix for the next state, <span class="mathjax-inline">\(F\)</span> is the
+state-transition matrix introduced in the motion-model section, and <span class="mathjax-inline">\(Q\)</span> is the process-noise
+covariance matrix. The resulting covariance expresses the uncertainty of the predicted
+state.
+
+   
+   </p><h4 class="subsectionHead" id="design-measurement-model-and-covariance"><span class="titlemark">4.3.4    </span> <a id="x1-460004.3.4"></a>Design Measurement Model and Covariance</h4>
+<p class="noindent">To estimate the robot’s location from environmental features, we use exteroceptive
+laser-scanner measurements. Based on the measurement model and covariance for laser
+odometry presented in Chapter <a href="#lidar-odometry">3</a>, the linear measurement relation is </p><div class="mathjax-env mathjax-equation">\begin{equation} {z_{t} = Hx_{t} + v_{t}} \tag{4.17}\end{equation}</div><p><a id="x1-46001r15"></a> Where: <span class="mathjax-inline">\(z_t\)</span> is a
+measurement vector, <span class="mathjax-inline">\(x_t\)</span> is a true system state (hidden state), <span class="mathjax-inline">\(v_t\)</span> a random noise vector and <span class="mathjax-inline">\(H\)</span> is
+an observation matrix The raw laser measurements provide range and bearing to
+environmental features. The following nonlinear model describes these measurements.
+Forward Sensor Model (with Noise) </p><div class="mathjax-env mathjax-equation">\begin{equation} \begin {bmatrix} r \\ \alpha \\ 0 \end {bmatrix} = h\left ( x, y, 0,v\right ) = \begin {bmatrix} \sqrt {x^2 + y^2} \\ \operatorname {atan2}(y,x) \\ 0 \end {bmatrix} + v_t \tag{4.18}\end{equation}</div><p><a id="x1-46002r16"></a>
+</p><ol class="enumerate1">
+<li class="enumerate" id="x1-46004x1">
+<p class="noindent"><span class="ptmb8t-x-x-109">Measurement Update</span><br class="newline"/>We will now derive the measurement update of our Kalman filter algorithm. We
+     begin with the general Bayes filter mechanism for incorporating measurements.
+     </p><div class="mathjax-env mathjax-equation">\begin{equation}bel(x_t) = \eta p(z_t | x_t) \overline bel(x_t) \tag{4.19}\end{equation}</div><a id="x1-46005r17"></a>The predicted belief has mean <span class="mathjax-inline">\(\overline {\mu }_t\)</span> and covariance <span class="mathjax-inline">\(\overline {\Sigma }_t\)</span>. The measurement likelihood <span class="mathjax-inline">\(p(z_t\mid x_t)\)</span> is
+     also assumed Gaussian, with mean <span class="mathjax-inline">\(C_tx_t\)</span> and covariance <span class="mathjax-inline">\(Q_t\)</span>. Their product is
+     proportional to an exponential <div class="mathjax-env mathjax-equation">\begin{equation} bel(x_t) = \eta \exp (-J_t) \tag{4.20}\end{equation}</div><a id="x1-46006r18"></a> The resulting posterior covariance is given by the
+     inverse of the sum of the measurement and prior information matrices <span class="cite">[<a href="#Xthrun2002probabilistic">16</a>]</span>:
+     <div class="mathjax-env mathjax-equation">\begin{equation} \Sigma _t = (C_t ^T Q_t^{-1} C_t + \overline \Sigma _t^{-1} )^{-1} \tag{4.21}\end{equation}</div><a id="x1-46007r19"></a>
+</li>
+<li class="enumerate" id="x1-46009x2">
+<p class="noindent"><span class="ptmb8t-x-x-109">Kalman Gain</span><br class="newline"/>The Kalman Gain in matrix notation is given by: </p><div class="mathjax-env mathjax-equation">\begin{equation} { K_{t} = P_{t,t-1}H^{T}\left ( HP_{t,t-1}H^{T} + R_{t} \right )^{-1} } \tag{4.22}\end{equation}</div><a id="x1-46010r20"></a>where: <span class="mathjax-inline">\(K_t\)</span> is the Kalman Gain, <span class="mathjax-inline">\(P_{t,t-1}\)</span> is a
+     prior estimate uncertainty (covariance) matrix of the current state (predicted at the
+     previous state), <span class="mathjax-inline">\(H\)</span> is an observation matrix, <span class="mathjax-inline">\(R_t\)</span> is the measurement uncertainty
+     (measurement noise covariance matrix).
+     </li>
+<li class="enumerate" id="x1-46012x3">
+<p class="noindent"><span class="ptmb8t-x-x-109">State Update Equation </span><br class="newline"/>The State Update Equation in the matrix form is given by: </p><div class="mathjax-env mathjax-equation">\begin{equation} {\hat {x}_{t,t} = \hat {x}_{t,t-1} + K_{t} ( z_{t} - H \hat {x}_{t,t-1} )} \tag{4.23}\end{equation}</div><a id="x1-46013r21"></a> where:
+
+          <ul class="itemize1">
+<li class="itemize"><span class="mathjax-inline">\(\hat {x}_{t,t}\)</span> is an estimated system state vector at time step t,
+          </li>
+<li class="itemize"><span class="mathjax-inline">\(\hat {x}_{t,t-1}\)</span> is a prediction of the state at time <span class="mathjax-inline">\(t\)</span> based on information through time
+          <span class="mathjax-inline">\(t-1\)</span>,
+          </li>
+<li class="itemize"><span class="mathjax-inline">\(K_t\)</span> is a Kalman Gain,
+          </li>
+<li class="itemize"><span class="mathjax-inline">\(z_t\)</span> is a measurement,
+          </li>
+<li class="itemize"><span class="mathjax-inline">\(H\)</span> is an observation matrix.</li></ul>
+</li>
+<li class="enumerate" id="x1-46015x4">
+<p class="noindent"><span class="ptmb8t-x-x-109">Covariance Update Equation </span><br class="newline"/>The Covariance Update Equation is given by: </p><div class="mathjax-env mathjax-equation">\begin{equation} { P_{t,t} = \left ( I - K_{t}H \right ) P_{t,t-1} \left ( I - K_{t}H \right )^{T} + K_{t}R_{t}K_{t}^{T} } \tag{4.24}\end{equation}</div><a id="x1-46016r22"></a>where:
+          <ul class="itemize1">
+<li class="itemize"><span class="mathjax-inline">\(P_{t,t}\)</span> is an estimate uncertainty (covariance) matrix of the current state
+          </li>
+<li class="itemize"><span class="mathjax-inline">\(P_{t,t-1}\)</span> is a prior estimate uncertainty (covariance) matrix of the current state
+          (predicted at the previous state)
+          </li>
+<li class="itemize"><span class="mathjax-inline">\(K_t\)</span> is a Kalman Gain
+          </li>
+<li class="itemize"><span class="mathjax-inline">\(H\)</span> is an observation matrix
+
+          </li>
+<li class="itemize"><span class="mathjax-inline">\(R_t\)</span>   is   the   measurement   uncertainty   (measurement   noise   covariance
+          matrix).</li></ul>
+</li></ol>
+<h2 class="chapterHead" id="experimental-setup"><span class="titlemark">Chapter 5</span> — <a id="x1-470005"></a>EXPERIMENTAL SETUP</h2>
+<h3 class="sectionHead" id="experimental-setup1"><span class="titlemark">5.1    </span> <a id="x1-480005.1"></a>Experimental Setup</h3>
+<p class="noindent">This chapter describes the selection and integration of software and hardware tools used
+to conduct the robot localization experiments in this thesis. The experiments
+employ a virtual robot model, specifically a Pioneer robot equipped with a LiDAR
+sensor, IMU, and encoder, operating in a simulated environment with various
+features and conditions. The overall experimental setup is illustrated in Figure
+<a href="#experimental-setup2">5.2</a>.
+</p><p class="indent">   The software tools utilized in this study include CoppeliaSim, Python 3, and ROS.
+CoppeliaSim was chosen to model the robot, sensors, and the environment in which the
+robot operates. Each simulated sensor and the robot itself were equipped with internal
+scripts written in Lua, specifying their respective behaviors. These Lua scripts allowed
+for dynamic simulation and interaction within CoppeliaSim. Python 3 was employed to
+implement key algorithms required to address the robot localization problems, such as
+filtering, mapping, scan matching, and feature extraction. The Robot Operating
+System (ROS) was used to manage different programs as ROS nodes and to
+facilitate communication between various software components via the ROS core
+(roscore).
+</p><p class="indent">   For communication between CoppeliaSim and Python, the Remote API, part
+of CoppeliaSim’s API framework, was initially employed. However, as the
+complexity of the codebase increased, the Remote API introduced considerable
+delays in communication. To mitigate these issues and to enhance speed and
+efficiency, the algorithms were later transitioned to ROS nodes, leveraging the
+ROS Interface within CoppeliaSim. This switch provided more reliable and
+faster communication, significantly improving the overall performance of the
+system.
+</p><p class="indent">   In this setup, the robot, sensors, and the environment were modeled within
+CoppeliaSim, with Lua scripts embedded to control the behavior of each element. The
+Python-based algorithms served as the central controller, processing the robot’s sensory
+data and facilitating its localization within the virtual environment.
+</p><p class="indent">   Ground truth data was established using CoppeliaSim, which operates as a hybrid
+simulator that combines both kinematic and dynamic simulation capabilities. It utilizes
+dynamic engines such as ODE, Bullet physics, and Vortex while incorporating
+kinematic and geometric calculations to simulate the robot’s movements. Based on
+these simulated dynamics, the robot’s position and orientation obtained from
+CoppeliaSim were taken as the ground truth for comparison with estimated
+values.
+
+</p><p class="indent">   The odometry model was implemented using Lua scripting, where Gaussian noise
+was added to the robot’s actual position and orientation to simulate real-world errors. In
+practical scenarios, odometry errors cause deviations in the robot’s path, manifesting as
+three types of errors: the distance-traveled error (<span class="mathjax-inline">\(e_s\)</span>), the perpendicular error (<span class="mathjax-inline">\(e_p\)</span>), and the
+heading angle error (<span class="mathjax-inline">\(e_\theta \)</span>). These errors are characterized based on the basic odometry errors
+of each wheel. Initially, these errors are denoted as <span class="mathjax-inline">\(e_s(0)\)</span>, <span class="mathjax-inline">\(e_p(0)\)</span>, and <span class="mathjax-inline">\(e_\theta (0)\)</span>, with their covariance matrix
+defined for the initial state.
+</p><p class="indent">   The simulated robot used a high-speed Hokuyo laser range finder to perceive the
+environment, providing a detectable range from 100 mm to 5 m and a 180-degree
+scanning range with 0.25-degree angular resolution. For inertial measurements, an IMU
+sensor was simulated within V-REP, incorporating both mass and force sensors.
+Although the IMU data exhibited some noise, a low-pass filter was applied to reduce its
+impact and improve the accuracy of acceleration measurements.
+</p><p class="indent">   A simple environment with distinct spatial features was created in CoppeliaSim to
+test the localization algorithms under varying conditions. This environment included a
+variety of structures and obstacles to evaluate the robot’s perception and motion
+estimation capabilities effectively.
+</p><p class="indent">   The figures below illustrate the robot model used in the experiments and the
+experimental setup.
+</p>
+<figure class="figure multi-panel">
+<div class="minipage"><p class="noindent" id="the-robot"><img alt="Figure 5.1: The robot (panel 1)" loading="lazy" src="/assets/portfolio/msc-localization/figures/pioneerRobot.png"/> <a id="x1-48001r1"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 5.1: </span><span class="content">The robot
+</span></figcaption> </div> <div class="minipage" id="experimental-setup2"><img alt="Figure 5.1: The robot (panel 2)" loading="lazy" src="/assets/portfolio/msc-localization/figures/SETUPENV.png"/> <a id="x1-48002r2"></a>
+<figcaption class="caption"><span class="id">Figure 5.2: </span><span class="content">Experimental setup
+</span></figcaption> </div>
+</figure>
+<h2 class="chapterHead" id="result"><span class="titlemark">Chapter 6</span> — <a id="x1-490006"></a>RESULT</h2>
+<p class="noindent">This chapter presents the results obtained from the experimental setup described earlier.
+The primary objective of the experiments was to evaluate the effectiveness and accuracy
+of the proposed robot localization methods. The results are analyzed to demonstrate the
+robot’s ability to estimate its position using various sensors, including LiDAR, IMU, and
+encoders, in conjunction with algorithms such as the EKF and ICP. This section includes
+assessments of the algorithm’s convergence, localization accuracy, and error
+metrics under different environmental conditions. Key findings are discussed
+to highlight the advantages and limitations of the implemented approaches,
+providing insights into their practical applicability and reliability in the simulated
+environments.
+</p>
+<h3 class="sectionHead" id="icp-convergence-speed-test"><span class="titlemark">6.1    </span> <a id="x1-500006.1"></a>ICP Convergence speed test</h3>
+<p class="noindent">The choice of metric for ICP optimization affects convergence speed, as described earlier
+in Chapter <a href="#lidar-odometry">3</a>. In this experiment, we tested two metrics, point-to-point and point-to-line,
+in the scenario shown in Figure <a href="#a-corridor-with-a-corner-used-to-test-pointtopoint-and-pointtoline-metrics-a-and-point-clouds-from-two-consecutive-observations-b">6.1</a>. This scenario shows the robot moving through a
+corridor as a corner comes into view. The walls forming the corridor and corner are flat.
+</p><figure class="figure multi-panel" id="x1-50001r1"><span></span>
+<p class="noindent" id="a-corridor-with-a-corner-used-to-test-pointtopoint-and-pointtoline-metrics-a-and-point-clouds-from-two-consecutive-observations-b"><img alt="Figure 6.1: A corridor with a corner used to test point-to-point and point-to-line
+metrics (a), and point clouds from two consecutive observations (b) (panel 1)" loading="lazy" src="/assets/portfolio/msc-localization/figures/pl-pp/corider_near_corner.png"/>
+<span class="ptmr8t-x-x-90">(a)</span> <a id="x1-50002r2"></a><img alt="Figure 6.1: A corridor with a corner used to test point-to-point and point-to-line
+metrics (a), and point clouds from two consecutive observations (b) (panel 2)" loading="lazy" src="/assets/portfolio/msc-localization/figures/pl-pp/corider_pointCloud.png"/>
+<span class="ptmr8t-x-x-90">(b)</span><a id="x1-50003r1"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.1: </span><span class="content">A corridor with a corner used to test point-to-point and point-to-line
+metrics (a), and point clouds from two consecutive observations (b)            </span></figcaption>
+</figure>
+<p class="indent">   The point-to-line metric improves convergence in the tested scenario, as shown in
+Figure <a href="#plicp-squared-error-convergence-for-a-scenario-in-figure-envicp-b-and-result-after-applying-computed-transform-a-units-are-in-meters-and-radian">6.3</a>, compared with the point-to-point ICP (PPICP) result in Figure <a href="#ppicp-squared-error-convergence-for-a-scenario-in-figure-envicp-b-and-result-after-applying-computed-transform-a-units-are-in-meters-and-radian">6.2</a>. The faster
+decrease in the PLICP error is consistent with its favorable local convergence properties,
+although these plots alone do not establish a convergence order. For suitable
+piecewise-linear reference surfaces, PLICP can converge in a finite number of steps.
+</p><figure class="figure multi-panel" id="x1-50004r1"><span></span>
+<p class="noindent" id="ppicp-squared-error-convergence-for-a-scenario-in-figure-envicp-b-and-result-after-applying-computed-transform-a-units-are-in-meters-and-radian"><img alt="Figure 6.2: PPICP squared error convergence for a scenario in Figure 6.1 (b) and
+result after applying computed transform (a), units are in meters and radian (panel 1)" loading="lazy" src="/assets/portfolio/msc-localization/figures/pl-pp/p-p_matched_pc.png"/>
+<span class="ptmr8t-x-x-90">(a)</span> <a id="x1-50005r2"></a><img alt="Figure 6.2: PPICP squared error convergence for a scenario in Figure 6.1 (b) and
+result after applying computed transform (a), units are in meters and radian (panel 2)" loading="lazy" src="/assets/portfolio/msc-localization/figures/pl-pp/p-p_convergence_sqd_err.png"/>
+<span class="ptmr8t-x-x-90">(b)</span><a id="x1-50006r2"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.2: </span><span class="content">PPICP squared error convergence for a scenario in Figure <a href="#a-corridor-with-a-corner-used-to-test-pointtopoint-and-pointtoline-metrics-a-and-point-clouds-from-two-consecutive-observations-b">6.1</a> (b) and
+result after applying computed transform (a), units are in meters and radian      </span></figcaption>
+</figure>
+<figure class="figure multi-panel" id="x1-50007r1"><span></span>
+<p class="noindent" id="plicp-squared-error-convergence-for-a-scenario-in-figure-envicp-b-and-result-after-applying-computed-transform-a-units-are-in-meters-and-radian"><img alt="Figure 6.3: PLICP squared error convergence for a scenario in Figure 6.1 (b) and
+result after applying computed transform (a) units are in meters and radian (panel 1)" loading="lazy" src="/assets/portfolio/msc-localization/figures/pl-pp/p-l_matched_pc.png"/>
+<span class="ptmr8t-x-x-90">(a)</span> <a id="x1-50008r2"></a><img alt="Figure 6.3: PLICP squared error convergence for a scenario in Figure 6.1 (b) and
+result after applying computed transform (a) units are in meters and radian (panel 2)" loading="lazy" src="/assets/portfolio/msc-localization/figures/pl-pp/p-l_convergence.png"/>
+<span class="ptmr8t-x-x-90">(b)</span><a id="x1-50009r3"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.3: </span><span class="content">PLICP squared error convergence for a scenario in Figure <a href="#a-corridor-with-a-corner-used-to-test-pointtopoint-and-pointtoline-metrics-a-and-point-clouds-from-two-consecutive-observations-b">6.1</a> (b) and
+result after applying computed transform (a) units are in meters and radian      </span></figcaption>
+</figure>
+<p class="indent">   The point-to-line metric (Figure.<a href="#x1-32003r2">3.8b</a>) better approximates the true surface distance
+than the point-to-point metric and this leads to an accurate approximation of the error and
+can lead to faster convergence in suitable geometries.
+   
+</p>
+<h3 class="sectionHead" id="scan-matching-error"><span class="titlemark">6.2    </span> <a id="x1-510006.2"></a>Scan Matching Error</h3>
+<h4 class="subsectionHead" id="general-unconstrained-indoor-environment"><span class="titlemark">6.2.1    </span> <a id="x1-520006.2.1"></a>General unconstrained indoor Environment</h4>
+<figure class="figure" id="x1-52001r1"><span></span>
+<p class="noindent" id="a-sample-unconstrained-general-environment"><img alt="Figure 6.4: A sample unconstrained general environment" loading="lazy" src="/assets/portfolio/msc-localization/figures/env1/env1.png"/>
+<span class="ptmr8t-x-x-90">(a)</span><a id="x1-52002r4"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.4: </span><span class="content">A sample unconstrained general environment                     </span></figcaption>
+</figure>
+<figure class="figure">
+<p class="noindent" id="icpcomputed-path-and-ground-truth-"><img alt="Figure 6.5: ICP-computed path and ground truth" loading="lazy" src="/assets/portfolio/msc-localization/figures/env1/env1_pose.png"/> <a id="x1-52003r5"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.5: </span><span class="content">ICP-computed path and ground truth                            </span></figcaption>
+</figure>
+<figure class="figure">
+<p class="noindent" id="icp-orientation-error-in-radians-for-a-general-unconstrained-indoor-environment-shown-in-figure-envgeneral"><img alt="Figure 6.6: ICP  orientation  error  in  radians  for  a  general  unconstrained  indoor
+environment shown in Figure 6.4" loading="lazy" src="/assets/portfolio/msc-localization/figures/env1/orien_env1.png"/> <a id="x1-52004r6"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.6:  </span><span class="content">ICP  orientation  error  in  radians  for  a  general  unconstrained  indoor
+environment shown in Figure <a href="#a-sample-unconstrained-general-environment">6.4</a> </span></figcaption>
+</figure>
+<p class="indent">   In a general indoor environment with mixed surface geometries (curves, straight
+lines, and corners), PLICP yields the pose estimates shown in Figures <a href="#icpcomputed-path-and-ground-truth-">6.5</a> and <a href="#icp-orientation-error-in-radians-for-a-general-unconstrained-indoor-environment-shown-in-figure-envgeneral">6.6</a>. The
+reported deviations from ground truth are 0.3733 m in <span class="mathjax-inline">\(x\)</span>, 0.2006 m in <span class="mathjax-inline">\(y\)</span>, and 0.275 rad in
+heading. Potential causes include a lack of salient features, smooth surfaces, laser range
+measurement errors, and insufficient correspondences between consecutive scans. The
+latter may arise from the relationship between robot speed, ICP computation time, and
+the laser scanning frequency.
+   
+</p>
+<h3 class="sectionHead" id="imu-corrected-lidar-odometry"><span class="titlemark">6.3    </span> <a id="x1-530006.3"></a>IMU corrected Lidar odometry</h3>
+<p class="noindent">Combining IMU measurements with the orientation estimated by LiDAR ICP improves
+the heading estimate in this experiment. The gyroscope and accelerometer provide
+additional information for pose estimation. The orientation error in the previous
+experiment is reduced to 0.25 radians as shown in Figure <a href="#heading-error-for-imucorrected-lidar-odometry-rad">6.8</a>. </p><figure class="figure">
+<p class="noindent" id="imucorrected-lidar-odometry-path"><img alt="Figure 6.7: IMU-corrected LiDAR odometry path" loading="lazy" src="/assets/portfolio/msc-localization/figures/ekf/imu+lidar.png"/> <a id="x1-53001r7"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.7: </span><span class="content">IMU-corrected LiDAR odometry path                           </span></figcaption>
+</figure>
+<figure class="figure">
+<p class="noindent" id="heading-error-for-imucorrected-lidar-odometry-rad"><img alt="Figure 6.8: Heading error for IMU-corrected LiDAR odometry (rad)." loading="lazy" src="/assets/portfolio/msc-localization/figures/ekf/IMU+Error.png"/> <a id="x1-53002r8"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.8: </span><span class="content">Heading error for IMU-corrected LiDAR odometry (rad).          </span></figcaption>
+</figure>
+<h3 class="sectionHead" id="localization-error"><span class="titlemark">6.4    </span> <a id="x1-540006.4"></a>Localization Error</h3>
+<p class="noindent">Comparison with ground truth and covariance analysis is used to assess the localization
+methods. In this experiment, we evaluated localization error in a general indoor
+environment. With a known initial state and small initial covariance, the EKF estimate
+approaches ground truth in this scenario (Figure <a href="#predicted-icp-and-estimated-orientation-errors-for-the-environment-scenario-described-above">6.12</a>). </p><figure class="figure">
+<p class="noindent" id="position-predicted-based-on-motion-model-icp-pose-and-ground-truth"><img alt="Figure 6.9: Position predicted based on motion model, ICP pose, and ground truth" loading="lazy" src="/assets/portfolio/msc-localization/figures/ekf/poseLaser.png"/> <a id="x1-54001r9"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.9: </span><span class="content">Position predicted based on motion model, ICP pose, and ground truth</span></figcaption>
+</figure>
+<figure class="figure">
+<p class="noindent" id="orientation-errors-from-the-motion-model-and-icp"><img alt="Figure 6.10: Orientation errors from the motion model and ICP" loading="lazy" src="/assets/portfolio/msc-localization/figures/ekf/laserOrien_err.png"/> <a id="x1-54002r10"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.10: </span><span class="content">Orientation errors from the motion model and ICP               </span></figcaption>
+</figure>
+<h4 class="subsectionHead" id="constant-velocity-model-assumption"><span class="titlemark">6.4.1    </span> <a id="x1-550006.4.1"></a>Constant velocity model assumption</h4>
+<p class="noindent">In this scenario, the nominal velocity is assumed constant between consecutive samples,
+with zero nominal acceleration. A small acceleration-noise value, reported as
+less than 0.005<span class="mathjax-inline">\(\,\mathrm {m/s^2}\)</span>, is used to compute the variance of the predicted pose. Figure
+<a href="#predicted-icp-and-estimated-orientation-errors-for-the-environment-scenario-described-above">6.12</a> shows the resulting estimates when the robot is driven at varying speeds.
+</p><figure class="figure">
+<p class="noindent" id="position-predicted-based-on-motion-model-icp-pose-estimated-and-ground-truth-for-the-environment-scenario-described-above"><img alt="Figure 6.11: Position predicted based on motion model, ICP pose, estimated and
+ground truth for the environment scenario described above" loading="lazy" src="/assets/portfolio/msc-localization/figures/ekf/result2.png"/> <a id="x1-55001r11"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.11: </span><span class="content">Position predicted based on motion model, ICP pose, estimated and
+ground truth for the environment scenario described above                    </span></figcaption>
+</figure>
+<figure class="figure">
+<p class="noindent" id="predicted-icp-and-estimated-orientation-errors-for-the-environment-scenario-described-above"> <img alt="Figure 6.12: Predicted, ICP, and estimated orientation errors for the environment
+scenario described above." loading="lazy" src="/assets/portfolio/msc-localization/figures/ekf/orRes.png"/><a id="x1-55002r12"></a>
+</p>
+<figcaption class="caption"><span class="id">Figure 6.12: </span><span class="content">Predicted, ICP, and estimated orientation errors for the environment
+scenario described above.                                               </span></figcaption>
+</figure>
+<h2 class="chapterHead" id="conclusion"><span class="titlemark">Chapter 7</span> — <a id="x1-560007"></a>CONCLUSION</h2>
+<h3 class="sectionHead" id="conclusion1"><span class="titlemark">7.1    </span> <a id="x1-570007.1"></a>Conclusion</h3>
+<p class="noindent">The objective of this thesis was to achieve localization of a differential-drive robot using
+EKF-based sensor fusion, with a focus on state estimation. Furthermore, various scan
+matching approaches were tested to enable the robot to localize itself using
+environmental features. This study utilized LIDAR, IMU, and encoder sensors to
+investigate their impact on the estimated state covariances. A non-holonomic
+differential-drive motion model was used in conjunction with an EKF as the primary
+estimation mechanism, leveraging processed LiDAR and IMU data to refine state
+estimations.
+</p><p class="indent">   For LiDAR data registration, point-to-line and point-to-point ICP algorithms were
+employed. The results, depicted in Figure <a href="#plicp-squared-error-convergence-for-a-scenario-in-figure-envicp-b-and-result-after-applying-computed-transform-a-units-are-in-meters-and-radian">6.3</a>, indicate that the PLICP algorithm
+demonstrates faster convergence in the tested scenario compared to the PPICP
+algorithm, as illustrated in Figure <a href="#ppicp-squared-error-convergence-for-a-scenario-in-figure-envicp-b-and-result-after-applying-computed-transform-a-units-are-in-meters-and-radian">6.2</a>. The PLICP objective also yielded lower
+squared error values in the tested scenario with piecewise-linear features. The
+two metrics, however, measure different residuals. The point-to-line metric
+was observed to approximate real surface distances more accurately than the
+point-to-point metric, resulting in faster convergence and more precise error
+approximations.
+</p><p class="indent">   Incorporating IMU measurements improved the reported heading estimate. When
+IMU data was combined with orientation predictions derived from LIDAR ICP,
+improvements in orientation estimation were observed. Additionally, when a small initial
+covariance was used for the estimated state, the EKF estimate approached the ground
+truth in the tested scenario. It was also found that varying initial state covariances,
+process noise covariances, and representations of measurement noise substantially
+influenced the accuracy of state estimates.
+</p><p class="indent">   In constrained environments, erroneous convergence and incorrect associations
+between laser points during ICP-based scan matching led to errors that may not be
+reflected in the covariance estimate, leading to incorrect localization beliefs. An
+evaluation of poses obtained through scan matching, using Fisher information, is
+proposed as a means of reducing scan matching errors and improving overall localization
+performance.
+
+</p>
+<h2 class="likechapterHead" id="bibliography"><a id="x1-58000"></a>Bibliography</h2>
+<div class="thebibliography">
+<p class="bibitem"><span class="biblabel">
+  [1]<span class="bibsp">   </span></span><a id="XApproxim22_online"></a>Approximate k-d tree search for efficient icp | ieee conference publication
+     |                                                                                                                    ieee
+     xplore.     <a class="url" href="https://ieeexplore.ieee.org/document/1240280"><span class="pcrr8t-x-x-109">https://ieeexplore.ieee.org/document/1240280</span></a>.
+     (Accessed on 08/28/2021).
+     </p>
+<p class="bibitem"><span class="biblabel">
+  [2]<span class="bibsp">   </span></span><a id="XKalmanFi59_online"></a>Kalman                                          filter                                          tutorial.
+     <a class="url" href="https://www.kalmanfilter.net/default.aspx"><span class="pcrr8t-x-x-109">https://www.kalmanfilter.net/default.aspx</span></a>.  (Accessed on
+     08/24/2021).
+     </p>
+<p class="bibitem"><span class="biblabel">
+  [3]<span class="bibsp">   </span></span><a id="XKeepingT18_online"></a>Keeping      track      of      position      and      orientation      of      moving
+     indoor        systems        by        correlation        of        range-finder        scans.
+     <a class="url" href="https://www.researchgate.net/publication/2679007_Keeping_Track_of_Position_and_Orientation_of_Moving_Indoor_Systems_by_Correlation_of_Range-Finder_Scans"><span class="pcrr8t-x-x-109">https://www.researchgate.net/publication/2679007_Keeping_Track_of_Position_and_Orientation_of_Moving_Indoor_Systems_by_Correlation_of_Range-Finder_Scans</span></a>.
+     (Accessed on 09/02/2021).
+     </p>
+<p class="bibitem"><span class="biblabel">
+  [4]<span class="bibsp">   </span></span><a id="Xpioneer"></a>Kinematics            –            cooprobo            1.0.0            documentation.
+     <a class="url" href="https://cooprobo.readthedocs.io/en/latest/mobile/pioneer/model/kinematics.html"><span class="pcrr8t-x-x-109">https://cooprobo.readthedocs.io/en/latest/mobile/pioneer/model/kinematics.html</span></a>.
+     (Accessed on 09/03/2021).
+     </p>
+<p class="bibitem"><span class="biblabel">
+  [5]<span class="bibsp">   </span></span><a id="XLidarWik80_online"></a>Lidar - wikipedia. (Accessed on 08/21/2021).
+     </p>
+<p class="bibitem"><span class="biblabel">
+  [6]<span class="bibsp">   </span></span><a id="XLocaliza27_online"></a>Localization                   strategies                   for                   autonomous
+     mobile             robots:             A             review             -             sciencedirect.
+     <a class="url" href="https://www.sciencedirect.com/science/article/pii/S1319157821000550#s0005"><span class="pcrr8t-x-x-109">https://www.sciencedirect.com/science/article/pii/S1319157821000550#s0005</span></a>.
+     (Accessed on 09/02/2021).
+     </p>
+<p class="bibitem"><span class="biblabel">
+  [7]<span class="bibsp">   </span></span><a id="XPDFPosit19_online"></a>(pdf)  position  estimation  using  principal  components  of  range  data.
+     <a class="url" href="https://www.researchgate.net/publication/3749580_Position_estimation_using_principal_components_of_range_data"><span class="pcrr8t-x-x-109">https://www.researchgate.net/publication/3749580_Position_estimation_using_principal_components_of_range_data</span></a>.
+     (Accessed on 09/02/2021).
+     </p>
+<p class="bibitem"><span class="biblabel">
+  [8]<span class="bibsp">   </span></span><a id="XSelf_Driving_Car_State_Estimation"></a>Self_driving_car_state_estimation/eskf_localization_by_fusing_imu_plus_lidar.pdf
+     at    master    –    cyscgzx33/self_driving_car_state_estimation    –    github.
+     <a class="url" href="https://github.com/cyscgzx33/Self_Driving_Car_State_Estimation/blob/master/state_estimate_final_proj/ESKF_Localization_by_Fusing_IMU_plus_Lidar.pdf"><span class="pcrr8t-x-x-109">https://github.com/cyscgzx33/Self_Driving_Car_State_Estimation/blob/master/state_estimate_final_proj/ESKF_Localization_by_Fusing_IMU_plus_Lidar.pdf</span></a>.
+     (Accessed on 09/03/2021).
+     </p>
+<p class="bibitem"><span class="biblabel">
+  [9]<span class="bibsp">   </span></span><a id="XToF"></a>Time-of-flight   principle:   Technologies   and   advantages   -   terabee.
+     <a class="url" href="https://www.terabee.com/time-of-flight-principle/#:~:text=We%20specialize%20in%20optical%20Time,and%20low%20power%20consumption%20characteristics."><span class="pcrr8t-x-x-109">https://www.terabee.com/time-of-flight-principle/#:~:text=We%20specialize%20in%20optical%20Time,and%20low%20power%20consumption%20characteristics.</span></a>
+     (Accessed on 09/03/2021).
+     </p>
+<p class="bibitem"><span class="biblabel">
+ [10]<span class="bibsp">   </span></span><a id="XDDRM"></a>I. Anvari.    <span class="ptmri8t-x-x-109">Non-holonomic  differential  drive  mobile  robot  control  &amp;
+     design: Critical dynamics and coupling constraints</span>. Praca doktorska, Arizona
+     State University, 2013.
+     </p>
+<p class="bibitem"><span class="biblabel">
+ [11]<span class="bibsp">   </span></span><a id="Xbrenner2008coarse"></a>C. Brenner, C. Dold, N. Ripperda. Coarse orientation of terrestrial laser
+     scans in urban environments.  <span class="ptmri8t-x-x-109">ISPRS journal of photogrammetry and remote
+     sensing</span>, 63(1):4–18, 2008.
+     </p>
+<p class="bibitem"><span class="biblabel">
+ [12]<span class="bibsp">   </span></span><a id="XicpCov"></a>A. Censi.      An  accurate  closed-form  estimate  of  ICP’s  covariance.
+
+     <span class="ptmri8t-x-x-109">Proceedings   of   the   IEEE   International   Conference   on   Robotics   and
+     Automation</span>, strony 3167–3172, 2007.
+     </p>
+<p class="bibitem"><span class="biblabel">
+ [13]<span class="bibsp">   </span></span><a id="Xlow2004linear"></a>K.-L.  Low.     Linear  least-squares  optimization  for  point-to-plane  icp
+     surface registration.   <span class="ptmri8t-x-x-109">Chapel Hill, University of North Carolina</span>, 4(10):1–3,
+     2004.
+     </p>
+<p class="bibitem"><span class="biblabel">
+ [14]<span class="bibsp">   </span></span><a id="Xrabbani2007integrated"></a>T. Rabbani,   S. Dijkman,   F. van den   Heuvel,   G. Vosselman.       An
+     integrated  approach  for  modelling  and  global  registration  of  point  clouds.
+     <span class="ptmri8t-x-x-109">ISPRS  journal  of  Photogrammetry  and  Remote  Sensing</span>,  61(6):355–370,
+     2007.
+     </p>
+<p class="bibitem"><span class="biblabel">
+ [15]<span class="bibsp">   </span></span><a id="Xsiciliano2008springer"></a>B. Siciliano,  O. Khatib,  T. Kröger.    <span class="ptmri8t-x-x-109">Springer  handbook  of  robotics</span>,
+     wolumen 200. Springer, 2008.
+     </p>
+<p class="bibitem"><span class="biblabel">
+ [16]<span class="bibsp">   </span></span><a id="Xthrun2002probabilistic"></a>S. Thrun.      Probabilistic  robotics.      <span class="ptmri8t-x-x-109">Communications  of  the  ACM</span>,
+     45(3):52–57, 2002.
+</p>
+</div>
+<h2 id="citation">Citation</h2><p>Ergogo, A. (2021). <em>Mobile Robot Localization Based on Extended Kalman Filter</em> [Master’s thesis, Wrocław University of Science and Technology].</p><details class="citation"><summary>BibTeX</summary><pre>@mastersthesis{ergogo2021localization,
+  author = {Ergogo, Amanuel},
+  title = {Mobile Robot Localization Based on Extended Kalman Filter},
+  school = {Wrocław University of Science and Technology},
+  year = {2021},
+  url = {https://amanuelergogo.com/publications/msc-mobile-robot-localization/}
+}</pre></details></article>
+{% endraw %}
