@@ -1,0 +1,108 @@
+embodied-ai|includes|robot-learning
+robot-learning|includes|imitation-learning
+robot-learning|includes|reinforcement-learning
+robot-learning|can learn a|world-model
+world-model|can use a|forward-dynamics-model
+world-model|can predict in|latent-space
+world-model|can predict in|pixel-space
+world-model|supports|planning
+world-model|can power a|learned-simulator
+world-action-model|integrates predictive learning from a|world-model
+world-action-model|acts as a|policy
+world-action-model|can use|joint-prediction
+world-action-model|can use an|inverse-dynamics-model
+world-action-model|may also be a|vision-language-action-model
+world-action-model|can use|predictive-pretraining
+vision-language-action-model|can adapt a|vision-language-model
+vision-language-action-model|implements a|policy
+policy|generates|action
+policy|can predict an|action-chunk
+action-chunk|contains|action
+forward-dynamics-model|conditions on|action
+forward-dynamics-model|predicts a|transition
+inverse-dynamics-model|infers a compatible|action
+visual-planner|proposes a|subgoal
+visual-planner|can guide an|inverse-dynamics-model
+state-estimator|integrates|observation
+state-estimator|infers|state
+belief-state|describes uncertainty about|state
+agent|receives|observation
+agent|acts on the|environment
+state|evolves according to|dynamics
+latent-action-model|learns a|latent-action
+encoder|produces an|embedding
+symbolic-representation|can use a|scene-graph
+model-based-rl|can learn a|world-model
+model-based-rl|can use an|imagination-rollout
+model-predictive-control|uses|trajectory-optimization
+model-predictive-control|implements|receding-horizon-control
+planning|can use|model-predictive-control
+planning|can use|monte-carlo-tree-search
+execution-monitoring|can trigger|failure-recovery
+execution-monitoring|uses|effect-verification
+effect-verification|updates|execution-history
+failure-recovery|can require|planning
+act|predicts an|action-chunk
+diffusion-policy|uses a|diffusion-model
+diffusion-policy|generates an|action-chunk
+dreamzero|uses|joint-prediction
+dreamzero|is a|world-action-model
+fast-wam|is a|world-action-model
+fast-wam|uses|predictive-pretraining
+unipi|uses a|visual-planner
+unipi|uses an|inverse-dynamics-model
+lapa|learns a|latent-action
+dreamerv3|trains on an|imagination-rollout
+dreamerv3|uses|model-based-rl
+planet|uses|planning
+world-models|learns in|latent-space
+dino-wm|predicts in|latent-space
+dino-wm|supports|planning
+v-jepa-2-ac|supports|planning
+v-jepa-2-ac|predicts in|latent-space
+robowm-bench|evaluates behavior from a|world-model
+physical-ai|overlaps with|embodied-ai
+agent|acts through an|embodiment
+trajectory|can span a prediction|horizon
+markov-decision-process|models a|transition
+partially-observable-mdp|extends the|markov-decision-process
+partially-observable-mdp|can use a|belief-state
+state-estimation|can maintain a|belief-state
+perception-model|processes an|observation
+reward-model|can guide|planning
+value-model|can guide|planning
+vision-language-model|can serve as a|foundation-model
+3d-and-4d-representations|can capture|motion-representation
+physical-state|is a kind of|state
+latent-variable|can encode hidden|state
+token|can be represented by an|embedding
+decoder|can reconstruct an|observation
+affordance|depends on|embodiment
+object-centric-representation|can structure a|scene-graph
+spatial-grounding|can support|planning
+torque-command|is an|action
+joint-space-action|is an|action
+cartesian-action|is an|action
+relative-action|is an|action
+action-token|is a|token
+skill|can achieve a|subgoal
+semantic-action|can invoke a|skill
+transformer|processes sequences built from a|token
+autoregressive-model|can generate a|trajectory
+flow-matching|can train a|policy
+variational-autoencoder|learns a|latent-space
+vector-quantized-vae|uses a discrete|latent-space
+recurrent-state-space-model|can implement a|world-model
+joint-embedding-predictive-architecture|predicts an|embedding
+video-jepa|extends the|joint-embedding-predictive-architecture
+mixture-of-experts|can be used in a|transformer
+mixture-of-transformers|combines more than one|transformer
+self-supervised-learning|can support|predictive-pretraining
+behavior-cloning|is a form of|imitation-learning
+model-free-rl|is a form of|reinforcement-learning
+model-based-rl|is a form of|reinforcement-learning
+post-training|can adapt a|foundation-model
+imagination-rollout|is a|rollout
+counterfactual-prediction|can use a|world-model
+closed-loop-control|uses feedback from an|observation
+open-loop-control|executes a predetermined|trajectory
