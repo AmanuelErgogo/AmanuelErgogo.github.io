@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" role="img" aria-labelledby="title desc">
+  <title id="title">Multi-sensor localization pipeline</title>
+  <desc id="desc">The high-rate motion model predicts the robot state. At a lower rate, LiDAR observations and IMU measurements feed scan matching. The predicted state and scan-matching result enter Kalman fusion to produce the corrected state, which feeds back into the motion model.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#40566c"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif}
+      .label{font-size:14px;font-weight:700;letter-spacing:1.3px;fill:#53677b}
+      .node{font-size:20px;font-weight:600;fill:#223b52;text-anchor:middle}
+      .secondary{font-size:15px;fill:#53677b;text-anchor:middle}
+      .flow{fill:none;stroke:#40566c;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#arrow)}
+      .join{fill:none;stroke:#40566c;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+      .feedback{font-size:14px;fill:#53677b;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="800" height="390" fill="#fff"/>
+  <rect x="22" y="61" width="452" height="116" rx="12" fill="#f3f6fa"/>
+  <rect x="22" y="193" width="452" height="174" rx="12" fill="#f0f7f6"/>
+  <text class="label" x="38" y="83">HIGH-RATE PREDICTION</text>
+  <text class="label" x="38" y="215">LOW-RATE OBSERVATIONS</text>
+  <path class="flow" d="M667 94V24H129V96"/>
+  <rect x="311" y="10" width="182" height="25" rx="5" fill="#fff"/>
+  <text class="feedback" x="402" y="27">Corrected state feedback</text>
+  <rect x="38" y="96" width="182" height="64" rx="8" fill="#fff" stroke="#8ea6bf" stroke-width="1.7"/>
+  <text class="node" x="129" y="123">Motion model</text><text class="secondary" x="129" y="144">Wheel encoders</text>
+  <rect x="274" y="96" width="182" height="64" rx="8" fill="#e3ecf6" stroke="#8ea6bf" stroke-width="1.7"/>
+  <text class="node" x="365" y="135">Predicted state</text>
+  <path class="flow" d="M220 128H274"/>
+  <rect x="38" y="228" width="182" height="52" rx="8" fill="#fff" stroke="#8eb8b1" stroke-width="1.7"/>
+  <text class="node" x="129" y="260">LiDAR observation</text>
+  <rect x="38" y="298" width="182" height="52" rx="8" fill="#fff" stroke="#8eb8b1" stroke-width="1.7"/>
+  <text class="node" x="129" y="330">IMU</text>
+  <rect x="274" y="257" width="182" height="64" rx="8" fill="#dceeea" stroke="#8eb8b1" stroke-width="1.7"/>
+  <text class="node" x="365" y="284">Scan matching</text><text class="secondary" x="365" y="305">ICP</text>
+  <path class="join" d="M220 254H246V324H220"/>
+  <circle cx="246" cy="289" r="3.3" fill="#40566c"/>
+  <path class="flow" d="M246 289H274"/>
+  <rect x="546" y="257" width="218" height="64" rx="8" fill="#dce8f3" stroke="#668ba9" stroke-width="1.9"/>
+  <text class="node" x="655" y="284">Kalman fusion</text><text class="secondary" x="655" y="305">EKF update</text>
+  <path class="join" d="M456 128H501V289"/>
+  <path class="flow" d="M456 289H546"/>
+  <circle cx="501" cy="289" r="3.3" fill="#40566c"/>
+  <rect x="546" y="94" width="218" height="68" rx="8" fill="#203f59" stroke="#203f59" stroke-width="1.7"/>
+  <text x="655" y="121" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#fff">Corrected state</text>
+  <text x="655" y="143" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#e0ebf4">Robot pose estimate</text>
+  <path class="flow" d="M655 257V162"/>
+</svg>
