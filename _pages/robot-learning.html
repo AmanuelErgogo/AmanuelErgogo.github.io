@@ -192,12 +192,12 @@ permalink: /robot-learning/
 <div class="rl-eq">\[p_\psi(F_t\mid h_t,A_t)=\prod_{j=0}^{H-1}p_\psi(o_{t+j+1}\mid h_t,o_{t+1:t+j},a_{t:t+j}).\]</div>
 <p>Fit conditional NLL, a variational bound, diffusion or flow matching, depending on the observation parameterization. Pixel prediction can preserve interpretable visual detail but also spend capacity on nuisance textures or lighting. Contact force, friction and occluded state may be absent from images.</p>
 <h3>4.2 Latent dynamics and Dreamer</h3>
-<p>Latent world models learn a compact state for predicting dynamics and rewards. A recurrent state-space model (RSSM) uses</p>
-<div class="rl-eq">\[h_t=f_\psi(h_{t-1},z_{t-1},a_{t-1}),\quad z_t\sim q_\phi(z_t\mid h_t,o_t),\quad \hat z_t\sim p_\psi(z_t\mid h_t).\]</div>
-<p>Observation and reward decoders are \(p_\psi(o_t\mid h_t,z_t)\) and \(p_\psi(r_t\mid h_t,z_t)\). A foundational variational objective is</p>
-<div class="rl-eq">\[\mathcal L_{\rm RSSM}=\mathbb E_q\sum_t[-\log p_\psi(o_t\mid h_t,z_t)-\log p_\psi(r_t\mid h_t,z_t)+\beta D_{\rm KL}(q_\phi\Vert p_\psi)].\]</div>
+<p>Latent world models learn a compact state for predicting dynamics and rewards. A recurrent state-space model (RSSM) uses a deterministic recurrent state \(m_t\), distinct from observation history \(h_t\):</p>
+<div class="rl-eq">\[m_t=f_\psi(m_{t-1},z_{t-1},a_{t-1}),\quad z_t\sim q_\phi(z_t\mid m_t,o_t),\quad \hat z_t\sim p_\psi(z_t\mid m_t).\]</div>
+<p>Observation and reward decoders are \(p_\psi(o_t\mid m_t,z_t)\) and \(p_\psi(r_t\mid m_t,z_t)\). A foundational variational objective is</p>
+<div class="rl-eq">\[\mathcal L_{\rm RSSM}=\mathbb E_q\sum_t[-\log p_\psi(o_t\mid m_t,z_t)-\log p_\psi(r_t\mid m_t,z_t)+\beta D_{\rm KL}(q_\phi\Vert p_\psi)].\]</div>
 <p>DreamerV3 uses categorical stochastic latents, separate dynamics and representation KL gradients, free nats, continuation and other prediction objectives. The equation is the basic abstraction, not its full implementation. Its actor and critic learn from imagined latent trajectories <a class="rl-cite" href="#ref-dreamer">[DreamerV3]</a>.</p>
-<div class="rl-eq">\[\hat G_t=\sum_{j=0}^{H-1}\gamma^j\hat r_{t+j}+\gamma^H V_\omega(h_{t+H},z_{t+H}).\]</div>
+<div class="rl-eq">\[\hat G_t=\sum_{j=0}^{H-1}\gamma^j\hat r_{t+j}+\gamma^H V_\omega(m_{t+H},z_{t+H}).\]</div>
 <h3>4.3 JEPA and predictive embeddings</h3>
 <p>A joint-embedding predictive architecture can learn to predict future representations rather than reconstruct pixels. An illustrative action-conditioned objective is</p>
 <div class="rl-eq">\[z_t=E_\phi(o_t),\quad \hat z_{t+j}=F_\psi(z_t,A_{t:t+j-1}),\quad \mathcal L_{\rm JEPA}=\mathbb E\sum_j d(\hat z_{t+j},\operatorname{sg}[E_{\bar\phi}(o_{t+j})]).\]</div>
