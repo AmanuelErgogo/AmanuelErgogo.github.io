@@ -18,7 +18,7 @@ permalink: /about/
 <h2>Education</h2>
 <ul class="clean-list">
   <li><strong>PhD in Computer Science and Engineering</strong> · University of South Florida · Expected December 2027</li>
-  <li><strong>MEng in Control Engineering and Robotics</strong> · Wrocław University of Science and Technology · 2021<br>Thesis on indoor mobile robot localization using LiDAR, inertial sensing and wheel encoders.</li>
+  <li><strong>M.S. in Control Engineering and Robotics</strong> · Wrocław University of Science and Technology · 2021<br>Thesis on indoor mobile robot localization using LiDAR, inertial sensing and wheel encoders.</li>
   <li><strong>BS in Electrical and Computer Engineering</strong> · Wolaita Sodo University · 2018</li>
 </ul>
 <h2 id="robot-learning">How I build and evaluate robot learning systems</h2>
