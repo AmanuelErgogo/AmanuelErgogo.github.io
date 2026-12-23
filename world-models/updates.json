@@ -1,0 +1,18 @@
+[
+  {
+    "date": "2026-12-22",
+    "title": "How much does explicit imagination contribute?",
+    "summary": "Fast-WAM kept video supervision during training and skipped future video generation during deployment. The authors report competitive performance on LIBERO, RoboTwin and real towel folding. Their ablations motivate comparing predictive training and online prediction separately. Results may differ for tasks requiring online search.",
+    "source": "https://arxiv.org/abs/2603.16666",
+    "label": "Fast-WAM · March 2026 preprint",
+    "concept": "fast-wam"
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Can a robot execute the generated behavior?",
+    "summary": "RoboWM-Bench evaluates behaviors extracted from generated videos through robot execution. The authors observed contact errors, spatial inconsistencies and unrealistic deformation. A failed rollout can also reflect errors in action recovery, so report both stages.",
+    "source": "https://arxiv.org/abs/2604.19092",
+    "label": "RoboWM-Bench · April 2026 preprint",
+    "concept": "robowm-bench"
+  }
+]
