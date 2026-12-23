@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Models &amp; World-Action Models in Robotics · Amanuel Ergogo</title>
+<meta name="description" content="A field guide to world models, vision-language-action policies and world-action models in robotics. Explore the concept graph, equations, papers and research updates.">
+<link rel="canonical" href="https://amanuelergogo.com/world-models/">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="bar"><a href="https://amanuelergogo.com/" class="brand">Amanuel Ergogo</a><nav><a href="#guide">Guide</a><a href="#graph">Graph</a><a href="#glossary">Glossary</a><a href="#papers">Papers</a><a href="#updates">Updates</a></nav><input type="search" id="search" aria-label="Search guide, concepts and papers" placeholder="Search the guide  /"></div></header>
+<main><div id="error" role="alert"></div><section id="guide">
+<div class="intro"><div><small>Robotics field guide</small>
+<h1>World models &amp;<br>world-action models</h1>
+<p>What will happen if a robot acts? Which action will achieve its goal? The difference between those questions explains how prediction connects to control.</p>
+<a class="cta" href="#graph/world-model">Explore the concept graph →</a> <a href="#glossary">Browse definitions</a></div>
+<div class="sketch"><svg viewBox="0 0 340 241" role="img" aria-label="A robot can reach for a bottle, but the outcome depends on whether a teammate moves it first.">
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#bad6cf"/></pattern></defs>
+<rect width="340" height="241" rx="14" fill="url(#dots)"/>
+<g stroke="#145954" fill="none" stroke-linecap="round"><path d="M28 186H309"/><path d="M65 168L40 95L102 57L140 102" stroke-width="20"/><path d="M65 168L40 95L102 57L140 102" stroke="#8ccabe" stroke-width="15"/>
+<g fill="#f8fcfa" stroke-width="3"><circle cx="40" cy="95" r="12"/><circle cx="102" cy="57" r="12"/><path d="M38 186L45 163H84L92 186Z"/></g>
+<path d="M128 108L136 118M146 95L154 105M128 108L146 95" stroke-width="5"/>
+<path d="M158 112Q188 146 225 147M158 112Q198 46 273 60" stroke-dasharray="4 5" stroke-width="2"/>
+<path d="M217 141L226 147L217 151M264 54L274 60L263 64" stroke-width="2"/></g>
+<g fill="#df7448" stroke="#974221"><rect x="236" y="144" width="26" height="41" rx="5"/><rect x="240" y="137" width="18" height="8" rx="2"/><g opacity=".6"><rect x="282" y="47" width="26" height="41" rx="5"/><rect x="286" y="40" width="18" height="8" rx="2"/></g></g>
+<g font-family="monospace" font-size="12" fill="#154b4a"><text x="185" y="32">Teammate moves it</text><text x="189" y="207">Bottle remains</text></g></svg></div></div>
+<div class="layout"><aside><small>In this guide</small><a href="#map">Foundations</a><a href="#formulations">Five formulations</a><a href="#representations">World &amp; action spaces</a><a href="#architectures">WAM architectures</a><a href="#comparison">VLA, WM &amp; WAM</a><a href="#pipeline">Training to execution</a><a href="#collaboration">Collaborative manipulation</a><a href="#evaluation">Evaluation checklist</a><a href="#papers">Reading order ↗</a></aside>
+<article>
+<section id="map"><h2>How the ideas connect</h2>
+<p>Classical robotics often calls the shared state of a scene a <a href="#graph/world-model">world model</a>. In modern robot learning, the term usually emphasizes predicting how the world evolves. A map tells a robot where a bottle was last seen. A predictive model estimates where the bottle will be after the gripper closes and lifts.</p>
+<p>Four research streams meet in world-action models. Model-based reinforcement learning uses dynamics to improve decisions. Video generation learns patterns of motion and contact. Latent action learning extracts changes from video without recorded commands. Vision-language-action models ground observations and instructions in robot behavior.</p>
+<p>This guide synthesizes overlapping taxonomies. An architecture can belong to several families. The <a href="#glossary">glossary</a> groups terms by the role they play.</p>
+<div data-refs="classical,rl,wam"></div></section>
+<section id="formulations"><h2>Five questions a model can answer</h2>
+<p>Let h denote observations and previous actions available at time t, g the goal, A the next H robot commands, and Y the corresponding future observations or features. The first command occurs at t and the first predicted outcome at t + 1.</p>
+<h3>Policy · What should I do?</h3><pre>π(A | h, g)</pre>
+<p>ACT and Diffusion Policy can predict action chunks from observations. A language-conditioned policy such as SmolVLA or π0.5 also receives the instruction. A sequence of commands alone leaves the resulting scene unspecified.</p>
+<h3>Forward dynamics · What if I do this?</h3><pre>p(Y | h, A)</pre>
+<p>Hold the starting scene fixed and vary the action. How does a centered grasp differ from closing two centimeters too far left? A planner can compare the predicted outcomes.</p>
+<h3>Inverse dynamics · How could I get there?</h3><pre>p(A | h, Y)</pre>
+<p>Infer commands compatible with a desired transition. Several trajectories may work. A video of a teammate lifting the bottle may contain no feasible action for the observing robot.</p>
+<h3>Visual planning · What would success look like?</h3><pre>p(Y | h, g)</pre>
+<p>A planner imagines the target in the tray. This can provide a subgoal even when the particular motion required to reach it is unknown.</p>
+<h3>Joint prediction · What action and outcome go together?</h3><pre>p(Y, A | h, g)</pre>
+<p>Learning the joint distribution associates commands with scene changes. Its samples still need to be checked for consistency with the actual robot’s dynamics.</p><div data-refs="wam,act,dp,vla"></div></section>
+<section id="representations"><h2>What gets predicted?</h2>
+<p>The physical state s can be partly hidden. A camera observes o. A state estimator can use history to maintain a belief over s. In a Markov model, the transition follows P(sₜ₊₁ | sₜ, aₜ). In a partially observed setting a single frame may omit motion, contact or occluded objects.</p>
+<pre>Encode       zₜ = E(oₜ)
+Predict      ẑₜ₊₁ = F(zₜ, aₜ)
+Decode       ôₜ₊₁ = D(ẑₜ₊₁)   (optional)</pre>
+<p>A <a href="#graph/latent-space">latent model</a> can compare predictions to goal features without image decoding. DINO-WM uses visual patch features. V-JEPA 2-AC adds action conditioning after video pretraining. Pixel prediction makes visible errors easier to inspect. Point tracks capture motion, dynamic 3D scenes represent geometry over time, and physical variables can express contacts and forces. Symbolic effects can describe whether a gripper holds a bottle.</p>
+<h3>From goals to motor commands</h3>
+<p>“Prepare a kit” can decompose into retrieving a bottle, executing a pick-and-place skill, reaching waypoints and issuing joint commands. An action chunk groups commands in time. A latent action represents an inferred change.</p>
+<pre>uₜ = Q(oₜ, oₜ₊₁)</pre>
+<p>LAPA learns discrete codes from pairs of frames before grounding them in robot commands. With multiple agents, a change in the image could come from another actor or the camera itself.</p><div data-refs="embodied,dino,jepa,lapa"></div></section>
+<section id="architectures"><h2>How prediction becomes action</h2>
+<h3>Imagine, then act</h3><pre>Visual plan → inverse dynamics → commands</pre>
+<p>UniPi generates a plan and recovers motor actions. This separates the visual goal from the robot-specific controller. Infeasible visual transitions can propagate into the controller.</p>
+<h3>Generate actions and outcomes together</h3><pre>History + goal → joint model → video + actions</pre>
+<p>DreamZero uses a pretrained video diffusion backbone to model behavior with future observations. Joint generation can be expensive, especially when observations arrive faster than inference finishes.</p>
+<h3>Train with prediction, deploy with direct actions</h3><pre>Illustrative loss = L_action + λ L_world</pre>
+<p>Fast-WAM retains video supervision during training and skips explicit future generation during deployment. This choice concerns inference and may overlap with the two approaches above. Without a generated rollout, an external monitor needs another way to inspect expected effects.</p>
+<p>Transformers, diffusion and flow matching describe architectures or generation methods. To classify a paper, check what the authors predict, what conditions that prediction, and what computation remains at deployment.</p><div data-refs="unipi,zero,fast"></div></section>
+<section id="comparison"><h2>VLA, world model or WAM?</h2>
+<p>Choose a model family to trace its inputs and outputs in the bottle task.</p><div class="switch" id="families"></div><div class="example" id="family" aria-live="polite"></div>
+<p>A VLA can also qualify as a WAM when it couples action generation to prediction. A separate dynamics predictor plus a search algorithm is often described as model-based planning. A joint generator may require additional training to forecast outcomes for arbitrary supplied commands.</p><div data-refs="vla,wam,manip"></div></section>
+<section id="pipeline"><h2>From training to execution</h2>
+<p><b>Pretraining</b> can use videos to learn predictive features and latent actions. Generated trajectories can expand demonstration coverage if the extracted actions are trustworthy.</p>
+<p><b>Post-training</b> can use learned simulators for policy evaluation and improvement. DreamerV3 trains on imagined experience. A policy can exploit simulation errors, so compare model-based rankings with held-out physical trials.</p>
+<p><b>At inference</b>, PlaNet searches over actions in latent space. Model predictive control executes a prefix, receives feedback and optimizes again. A policy that repeatedly predicts fresh action chunks also uses a receding horizon, even if it never optimizes through a dynamics model.</p>
+<p>Filtering proposed actions, predicting outcomes and checking actual effects solve different problems. Verification requires evidence from execution.</p><div data-refs="robot,dreamer,planet,manip"></div></section>
+<section id="collaboration"><h2>When a teammate changes the scene</h2>
+<p>Consider a simulated medication-kitting exercise. The robot plans to retrieve a red bottle. Another agent can change the state while a command is pending.</p>
+<pre>Single agent    P(s′ | s, aᴿ)
+Shared task     P(s′ | s, aᴿ, aᴴ)</pre>
+<p>If the teammate action aᴴ is uncertain, average over plausible actions conditioned on available evidence, or revise predictions as observations arrive. The teammate may also react to the robot.</p>
+<label for="case">What changed during the reach?</label><select id="case"><option>The bottle stays on the shelf</option><option>A teammate places it in the correct tray</option><option>The bottle disappears behind an arm</option><option>The robot drops the bottle</option></select><div id="response" class="example" aria-live="polite"></div>
+<h3>Why execution history matters</h3>
+<p>Two identical shelf images can correspond to different task states. A missing bottle may have been delivered or dropped. Record who attempted the step, what effect was observed and which downstream steps depend on that effect.</p>
+<p>In a progress-aware VLA, verified history can condition the next skill. A reactive execution layer can revise a plan when preconditions change. A predictive model could compare proposed repairs. This is an illustrative system design, with no claim of experimentally demonstrated improvement.</p>
+</section>
+<section id="evaluation"><h2>How to evaluate a new paper</h2>
+<ol><li>Identify the predicted quantity and action interface. Can the experiment vary the command while holding the scene fixed?</li><li>Compare single-step accuracy with long rollouts. Check contact, geometry and object permanence.</li><li>Separate predictive training gains from inference-time search using ablations with comparable compute.</li><li>Measure closed-loop success, latency, failed actions and recovery under disturbances. Separate simulation from physical evidence.</li><li>Report whether a failure arose in prediction, action extraction or execution. Include trials where the teammate already satisfied the goal.</li></ol>
+<div data-refs="bench,fast,manip"></div></section>
+</article></div></section>
+<section id="panel" hidden></section>
+<noscript>The full reading guide is available above. Enable JavaScript for search and the interactive graph. <a href="concepts.txt">Plain text glossary</a> · <a href="sources.txt">Sources</a></noscript>
+</main><footer><a href="https://github.com/AmanuelErgogo/AmanuelErgogo.github.io/tree/main/world-models">Source &amp; revision history ↗</a><a href="#updates">Research updates</a><a href="#guide">Back to guide ↑</a></footer>
+<script src="app.js"></script></body></html>
