@@ -1,5 +1,5 @@
 - id: adaptive-execution
-  short: PARC
+  short: Adaptive execution
   title: Adaptive execution for long-horizon manipulation
   subtitle: PARC · Progress-VLA · PARC-Sim · Ongoing research
   description: A teammate can finish a planned step or move an object the robot still needs. I developed PARC to use execution history when deciding whether to retry an action, skip a completed step or revise the plan.
@@ -8,7 +8,7 @@
   - In preliminary experiments, PARC improved task progress by 19.4% over a VLA baseline without execution history.
   links: []
 - id: policy-evaluation
-  short: Policy evaluation
+  short: HRC failures
   title: Robot learning for collaborative medication kitting
   subtitle: ACM/IEEE HRI 2027 · Accepted full paper
   description: I trained π0.5, SmolVLA, Action Chunking Transformer (ACT) and Diffusion Policy on demonstrations and deployed all four on a physical robot arm.
@@ -32,7 +32,7 @@
     alt: A participant and a robot arm collaborating on a medicine sorting task with two trays and a patient box.
     caption: Collaborative medicine-handling study setup.
 - id: veragmil
-  short: VERAGMIL
+  short: Granular scooping
   title: Learning to scoop and transport granular foods
   subtitle: VERAGMIL · IEEE/RSJ IROS 2025
   description: I built an Isaac Sim environment to compare manipulation policies trained on demonstrations collected with VR controllers or a 3D mouse.
@@ -70,7 +70,7 @@
   - src: https://i0.wp.com/therarelab.com/wp-content/uploads/2026/12/Bloom-Alpha.jpg?w=1600&ssl=1
     alt: Bloom Alpha with two arms, wrist cameras, a head-mounted projector and a touchscreen.
 - id: hilotel
-  short: HiLoTEL
+  short: Human-in-the-loop
   title: Human-in-the-loop robot learning through a digital twin
   subtitle: HiLoTEL · IEEE VR Workshops 2024 · Poster
   description: I connected a Quest 2 headset, a Unity digital twin and a physical xArm7 through ROS 2. I trained the policy with DAgger using corrections from the operator.
@@ -141,9 +141,9 @@
   - label: Original project archive
     url: https://sites.google.com/view/amanuel-personal-projects/home?authuser=0
   id: balancing-robot
-  short: Self-balancing robot
+  short: Balancing robot
 - id: mobile-localization
-  short: Mobile localization
+  short: Robot localization
   title: Mobile robot localization and sensor fusion
   subtitle: MSc thesis · Wrocław University of Science and Technology · 2021
   description: I developed an Extended Kalman Filter (EKF) localization pipeline for a differential-drive robot in GPS-denied indoor environments, fusing LiDAR odometry, IMU measurements and encoder-based motion prediction.
