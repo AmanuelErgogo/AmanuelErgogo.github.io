@@ -15,7 +15,7 @@ permalink: /projects/
     </nav>
     <div class="project-list">
       {% for project in site.data.projects %}
-      <article class="section-card project-detail{% if project.images.size == 1 and project.id != 'bloom' %} project-compact{% endif %}" id="{{ project.id }}" aria-labelledby="{{ project.id }}-title">
+      <article class="section-card project-detail{% if project.images.size == 1 and project.id != 'bloom' and project.preview == nil %} project-compact{% endif %}" id="{{ project.id }}" aria-labelledby="{{ project.id }}-title">
         <header class="project-heading">
           <p class="venue">{{ project.subtitle }}</p>
           <h2 id="{{ project.id }}-title">{{ project.title }}</h2>
@@ -35,6 +35,12 @@ permalink: /projects/
           </div>
           {% endif %}
         </div>
+        {% if project.preview %}
+        <figure class="project-motion-figure">
+          {% include portfolio-preview.html preview=project.preview %}
+          {% if project.preview.caption %}<figcaption>{% if project.preview.type == 'youtube' %}<a href="{{ project.preview.url | escape }}">{{ project.preview.caption }}</a>{% else %}{{ project.preview.caption }}{% endif %}</figcaption>{% endif %}
+        </figure>
+        {% endif %}
         {% if project.images.size > 0 %}
         <div class="project-media-grid project-media-count-{{ project.images.size }}" aria-label="{{ project.title | escape }} project images">
           {% for image in project.images %}
@@ -52,12 +58,14 @@ permalink: /projects/
           <h3 class="project-video-heading">Original test videos</h3>
           <div class="project-video-grid" aria-label="{{ project.title | escape }} project videos">
             {% for video in project.videos %}
+            {% if project.preview == nil or video.url != project.preview.url %}
             <div class="project-video-item">
               <div class="project-video-frame">
                 <iframe src="{{ video.embed_url | escape }}" title="{{ video.title | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
               </div>
               <div class="project-video-caption"><a href="{{ video.url | escape }}">{{ video.title }}</a></div>
             </div>
+            {% endif %}
             {% endfor %}
           </div>
         </div>
@@ -87,3 +95,5 @@ permalink: /projects/
   window.addEventListener('load',schedule);
 })();
 </script>
+
+<script defer src="{{ '/assets/portfolio/project-motion.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

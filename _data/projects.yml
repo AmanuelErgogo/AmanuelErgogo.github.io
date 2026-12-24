@@ -27,10 +27,15 @@
     url: https://github.com/TheRARELab/robot-learning-failure-analysis
   - label: Datasets and models
     url: https://huggingface.co/collections/therarelab/collaboration-failures-hri-2027-6b171997607c3c0b24aa9fb2
-  images:
-  - src: /assets/portfolio/hrc-collaboration.jpg
-    alt: A participant and a robot arm collaborating on a medicine sorting task with two trays and a patient box.
-    caption: Collaborative medicine-handling study setup.
+  preview:
+    type: animation
+    src: https://robot-learning-failure-analysis.therarelab.com/assets/failure-preview.gif
+    poster: /assets/portfolio/failure-taxonomy.webp
+    url: https://robot-learning-failure-analysis.therarelab.com/
+    alt: Six collaboration failure categories illustrated with sequences from the medication-kitting trials.
+    width: 576
+    height: 324
+    caption: Six examples of collaboration failures from the study recordings.
 - id: veragmil
   short: Granular Manipulation
   title: Learning to manipulate granular materials
@@ -46,13 +51,15 @@
     url: https://doi.org/10.1109/IROS60139.2025.11247362
   - label: Code
     url: https://github.com/AmanuelErgogo/VERAGMIL
-  images:
-  - src: /assets/portfolio/veragmil.jpg
-    alt: Collage of a simulated robot arm scooping several types of granular food from bowls.
-    caption: VERAGMIL simulation environment and granular-food variations.
-  - src: /assets/portfolio/veragmil-scooping.jpg
-    alt: A simulated robot arm scooping green granular food from a bowl with a spoon.
-    caption: Scooping task in Isaac Sim.
+  preview:
+    type: video
+    src: https://amanuelergogo.com/VERAGMIL/assets/veragmil-overview.mp4
+    poster: /assets/portfolio/veragmil.jpg
+    url: https://amanuelergogo.com/VERAGMIL/
+    alt: Robot scooping and transporting different granular materials in the VERAGMIL simulation environment.
+    width: 1280
+    height: 720
+    caption: VERAGMIL simulation and granular material manipulation demonstrations.
 - id: bloom
   short: Bimanual Social Robot
   title: 'Bloom Alpha: bimanual robot learning and projected AR'
@@ -82,12 +89,20 @@
     url: https://doi.org/10.1109/VRW62533.2024.00137
   - label: Project
     url: https://sano.science/research/hilotel-virtual-reality-robot-interface-based-human-in-the-loop-task-execution-and-learning-in-the-physical-world-through-its-digital-twin/
+  - label: Demo
+    url: https://www.youtube.com/watch?v=eIEKugL0zfE
   - label: Code
     url: https://github.com/AmanuelErgogo/hilotel
+  preview:
+    type: youtube
+    youtube_id: eIEKugL0zfE
+    poster: /assets/portfolio/hilotel_experimental_setup_super_bold.webp
+    url: https://www.youtube.com/watch?v=eIEKugL0zfE
+    alt: Published HiLoTEL demonstration of human-in-the-loop robot task execution and learning through a digital twin.
+    width: 1280
+    height: 720
+    caption: Original HiLoTEL project demonstration.
   images:
-  - src: /assets/portfolio/hilotel_experimental_setup_super_bold.webp
-    alt: HiLoTEL experimental setup showing the physical robot environment alongside its virtual reality digital twin.
-    caption: Physical task environment and corresponding digital twin.
   - src: /assets/portfolio/diagram_masked.webp
     alt: HiLoTEL diagram connecting a human expert through task execution and learning to the physical world and digital twin.
     caption: Human-in-the-loop task execution and learning workflow.
@@ -105,9 +120,15 @@
     url: https://www.youtube.com/watch?v=nnZ88tiQztM
   - label: Repository and limitations
     url: https://github.com/AmanuelErgogo/vr-robot-control-interface
-  images:
-  - src: /assets/portfolio/vr.webp
-    alt: Teleoperation demonstrations showing pick-and-place, stacking and insertion.
+  preview:
+    type: video
+    src: https://amanuelergogo.com/vr-robot-control-interface/assets/vr-robot-collage-realtime.mp4
+    poster: /assets/portfolio/vr.webp
+    url: https://amanuelergogo.com/vr-robot-control-interface/
+    alt: Four VR robot control demonstrations showing real-time control, pick and place, stacking, and insertion.
+    width: 1280
+    height: 824
+    caption: Original VR robot control collage. Selected clips are accelerated.
 - title: Two-wheeled self-balancing robot
   subtitle: Embedded control · 2021
   description: I designed and built a two-wheeled robot that balances using feedback from a gyroscope, an accelerometer and wheel encoders.
@@ -140,6 +161,15 @@
   links:
   - label: Original project archive
     url: https://sites.google.com/view/amanuel-personal-projects/home?authuser=0
+  preview:
+    type: youtube
+    youtube_id: eHIxdDJoAnc
+    poster: /assets/portfolio/self-balancing-robot/system-overview.png
+    url: https://www.youtube.com/watch?v=eHIxdDJoAnc
+    alt: Original self-balancing robot test on the physical prototype.
+    width: 1280
+    height: 720
+    caption: Self-balancing robot test 1.
   id: balancing-robot
   short: Self-Balancing Robot
 - id: mobile-localization

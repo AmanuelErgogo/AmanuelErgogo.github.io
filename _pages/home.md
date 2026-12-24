@@ -57,13 +57,17 @@ permalink: /
       </figure>
     </div>
     <figure class="feature-figure taxonomy-figure">
-      <a class="taxonomy-media" href="https://robot-learning-failure-analysis.therarelab.com/" aria-label="Explore the failure taxonomy project"><img id="failure-preview" src="/assets/portfolio/failure-taxonomy.webp" data-still="/assets/portfolio/failure-taxonomy.webp" data-animation="https://robot-learning-failure-analysis.therarelab.com/assets/failure-preview.gif" alt="Six collaboration failure categories shown through sequences of robot and human manipulation during medication kitting" width="1160" height="495"></a>
+      {% assign hrc = site.data.projects | where: "id", "policy-evaluation" | first %}
+      {% include portfolio-preview.html preview=hrc.preview %}
       <figcaption>We identified six types of collaboration failure from video recordings.</figcaption>
     </figure>
   </article>
   <div class="portfolio-project-grid">
     <article class="research-card portfolio-card">
-      <div class="research-image project-clip"><video muted playsinline loop preload="none" tabindex="0" data-autoplay="true" poster="/assets/portfolio/veragmil.jpg" width="1280" height="720" aria-label="VERAGMIL project overview showing robotic scooping and transport of different granular materials"><source src="https://raw.githubusercontent.com/AmanuelErgogo/VERAGMIL/0710bbc2d5b579f736bb13f26a1a81a4e68456b7/docs/assets/veragmil-overview.mp4" type="video/mp4"><a href="https://amanuelergogo.com/VERAGMIL/">Watch the project demonstration</a></video></div>
+      <div class="research-image">
+        {% assign veragmil = site.data.projects | where: "id", "veragmil" | first %}
+        {% include portfolio-preview.html preview=veragmil.preview %}
+      </div>
       <div class="research-card-copy"><p class="venue">IEEE/RSJ IROS 2025</p><h3><a href="https://amanuelergogo.com/VERAGMIL/">VERAGMIL</a></h3><p class="card-subtitle">Learning contact-rich manipulation</p><p>I built an Isaac Sim environment for granular scooping and transport. Policies trained on VR demonstrations outperformed those trained on 3D mouse demonstrations.</p><div class="work-links"><a class="action-main" href="https://amanuelergogo.com/VERAGMIL/">Project page</a><a href="https://arxiv.org/abs/2608.18258">Paper</a><a href="https://github.com/AmanuelErgogo/VERAGMIL"><img class="link-icon" src="/assets/portfolio/github.svg" alt="" width="16" height="16">Code</a></div></div>
     </article>
   <article class="feature feature-secondary portfolio-card bloom-card">
@@ -78,14 +82,17 @@ permalink: /
 
   </article>
   <article class="hilotel-project portfolio-card">
-    <div class="hilotel-figures hilotel-single">
-      <figure><img src="/assets/portfolio/hilotel_experimental_setup_super_bold.webp" alt="Physical robot workspace and virtual environment with labeled pick and place positions" width="1903" height="985" loading="lazy" onerror="this.closest('figure').hidden=true"></figure>
-      
+    <div class="research-image">
+      {% assign hilotel = site.data.projects | where: "id", "hilotel" | first %}
+      {% include portfolio-preview.html preview=hilotel.preview %}
     </div>
     <div class="hilotel-copy"><p class="venue">IEEE VR Workshops 2024 · Poster</p><h3><a href="https://doi.org/10.1109/VRW62533.2024.00137">HiLoTEL</a></h3><p>I built a VR interface that lets an operator intervene through a digital twin. With assistance, the robot completed 14 of 15 trials, matching manual teleoperation while leaving the operator hands-free for 71% of execution time.</p><div class="work-links"><a class="action-main" href="https://sites.google.com/view/hilotel/home">Project page</a><a href="https://doi.org/10.1109/VRW62533.2024.00137">Paper</a><a href="https://github.com/AmanuelErgogo/hilotel"><img class="link-icon" src="/assets/portfolio/github.svg" alt="" width="16" height="16">Code</a></div></div>
   </article>
     <article class="research-card portfolio-card">
-      <div class="research-image project-clip"><video muted playsinline loop preload="none" tabindex="0" data-autoplay="true" poster="/assets/portfolio/vr.webp" width="980" height="506" aria-label="VR robot control project collage: real-time control, pick and place, stacking and insertion"><source src="https://raw.githubusercontent.com/AmanuelErgogo/vr-robot-control-interface/f69ff946c207673531c68e9ffee232b226e72a49/assets/vr-robot-collage-realtime.mp4" type="video/mp4"><a href="https://www.youtube.com/watch?v=nnZ88tiQztM">Watch the demonstration</a></video></div>
+      <div class="research-image">
+        {% assign teleoperation = site.data.projects | where: "id", "teleoperation" | first %}
+        {% include portfolio-preview.html preview=teleoperation.preview %}
+      </div>
       <div class="research-card-copy"><p class="venue">Research software · IEEE RAS poster</p><h3><a href="https://amanuelergogo.com/vr-robot-control-interface/">VR Robot Control Interface</a></h3><p class="card-subtitle">Teaching robots through immersive interfaces</p><p>I built a Unity and ROS 2 interface for collecting manipulation demonstrations in simulation and on a physical xArm7.</p><div class="work-links"><a class="action-main" href="https://amanuelergogo.com/vr-robot-control-interface/">Project page</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface/blob/main/docs/poster.pdf">Poster</a><a href="https://github.com/AmanuelErgogo/vr-robot-control-interface"><img class="link-icon" src="/assets/portfolio/github.svg" alt="" width="16" height="16">Code</a></div></div>
     </article>
   </div>
@@ -102,6 +109,4 @@ permalink: /
 </div>
 
 <script defer src="{{ '/assets/portfolio/hub-stats.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script>
-(function(){const img=document.getElementById('failure-preview');const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');if(img){let playing=false,failed=false;function setPlaying(next){if(next===playing)return;playing=next;img.src=next?img.dataset.animation:img.dataset.still;}img.addEventListener('error',()=>{if(playing){failed=true;setPlaying(false);}});let inView=true;function sync(){setPlaying(inView&&!reduced.matches&&!failed);}if('IntersectionObserver' in window){inView=false;const obs=new IntersectionObserver(items=>{for(const item of items){inView=item.isIntersecting;sync();}},{threshold:.15});obs.observe(img);}else sync();reduced.addEventListener?.('change',sync);}const clips=[...document.querySelectorAll('.project-clip video[data-autoplay]')];const visible=new Set(),userPaused=new WeakSet(),autoPause=new WeakSet();function pauseOffscreen(v){if(!v.paused){autoPause.add(v);v.pause();}}function maybePlay(v){if(!reduced.matches&&!userPaused.has(v)){v.muted=true;v.play().catch(()=>{});}}clips.forEach(v=>{const toggle=()=>{if(v.paused){userPaused.delete(v);v.play().catch(()=>{});}else v.pause();};v.addEventListener('click',toggle);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});v.addEventListener('pause',()=>{if(autoPause.has(v)){autoPause.delete(v);return;}if(visible.has(v))userPaused.add(v);});v.addEventListener('play',()=>userPaused.delete(v));});if('IntersectionObserver'in window){const clipObserver=new IntersectionObserver(items=>items.forEach(item=>{const v=item.target;if(item.isIntersecting){visible.add(v);maybePlay(v);}else{visible.delete(v);pauseOffscreen(v);}}),{threshold:.15});clips.forEach(v=>clipObserver.observe(v));}else{clips.forEach(v=>{visible.add(v);maybePlay(v);});}reduced.addEventListener?.('change',()=>{clips.forEach(v=>{if(reduced.matches)pauseOffscreen(v);else if(visible.has(v))maybePlay(v);});});})();
-</script>
+<script defer src="{{ '/assets/portfolio/project-motion.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

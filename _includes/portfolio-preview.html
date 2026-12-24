@@ -1,0 +1,22 @@
+{% assign motion = include.preview %}
+<div class="motion-preview motion-{{ motion.type }}" style="--motion-ratio: {{ motion.width | default: 1280 }} / {{ motion.height | default: 720 }}">
+  {% if motion.type == 'video' %}
+  <video class="motion-video" muted playsinline loop controls preload="none" data-motion-video poster="{{ motion.poster | escape }}" width="{{ motion.width }}" height="{{ motion.height }}" aria-label="{{ motion.alt | escape }}">
+    <source src="{{ motion.src | escape }}" type="video/mp4">
+    <a href="{{ motion.url | escape }}">Watch the project demonstration</a>
+  </video>
+  <a class="motion-fallback" href="{{ motion.url | escape }}" hidden>Watch on the project page →</a>
+  {% elsif motion.type == 'animation' %}
+  <a class="motion-animation-link" href="{{ motion.url | escape }}" aria-label="Explore the project: {{ motion.alt | escape }}">
+    <img class="motion-animation-image" src="{{ motion.poster | escape }}" data-motion-still="{{ motion.poster | escape }}" data-motion-animation="{{ motion.src | escape }}" alt="{{ motion.alt | escape }}" loading="lazy" width="{{ motion.width }}" height="{{ motion.height }}">
+  </a>
+  <button class="motion-toggle" type="button" data-animation-toggle aria-pressed="false">Play animation</button>
+  {% elsif motion.type == 'youtube' %}
+  <button class="motion-youtube-start" type="button" aria-label="Play video: {{ motion.alt | escape }}">
+    <img src="{{ motion.poster | escape }}" alt="" loading="lazy" width="{{ motion.width }}" height="{{ motion.height }}">
+    <span class="motion-play-icon" aria-hidden="true">▶</span>
+  </button>
+  <iframe class="motion-youtube-frame" data-motion-embed="https://www.youtube-nocookie.com/embed/{{ motion.youtube_id }}?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist={{ motion.youtube_id }}&amp;playsinline=1&amp;rel=0" title="{{ motion.alt | escape }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+  <noscript><a href="{{ motion.url | escape }}">Watch demonstration on YouTube</a></noscript>
+  {% endif %}
+</div>

@@ -478,3 +478,37 @@ h4{font-size:1.0625rem;margin:0 0 .6rem}
 @media (max-width:350px){
   .portfolio-home .success-row,.portfolio-home .chart-scale{grid-template-columns:minmax(98px,auto) minmax(32px,1fr) 2rem;gap:.4rem;font-size:.82rem}
 }
+
+
+/* Reuse authentic moving project footage without loading it all at once. */
+.motion-preview{
+  position:relative;width:100%;aspect-ratio:var(--motion-ratio,16 / 9);
+  overflow:hidden;background:var(--plate);isolation:isolate;display:block;
+}
+.motion-preview [hidden]{display:none!important}
+.motion-preview video,.motion-preview .motion-animation-link,.motion-preview .motion-youtube-frame{
+  position:absolute;inset:0;display:block;width:100%;height:100%;border:0;border-radius:0;
+}
+.motion-preview video,.motion-preview img{object-fit:contain}
+.motion-preview img{width:100%;height:100%;display:block}
+.motion-preview .motion-animation-link{background:#fff}
+.motion-preview .motion-toggle,.motion-preview .motion-fallback{
+  position:absolute;z-index:2;bottom:8px;right:8px;font:600 .87rem/1.3 var(--sans);
+  color:#fff;background:rgba(23,37,29,.9);border:1px solid rgba(255,255,255,.65);
+  border-radius:4px;padding:.42rem .65rem;cursor:pointer;text-decoration:none;
+}
+.motion-preview .motion-toggle:hover,.motion-preview .motion-fallback:hover{background:var(--green-ink)}
+.motion-preview .motion-toggle:focus-visible,.motion-preview .motion-fallback:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.motion-preview .motion-youtube-start{
+  position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:var(--plate);color:white;
+}
+.motion-preview .motion-youtube-start:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.motion-preview .motion-play-icon{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;
+  place-items:center;width:54px;height:42px;padding-left:3px;background:rgba(0,77,53,.9);
+  border:1px solid rgba(255,255,255,.9);border-radius:7px;font-size:1.25rem;
+}
+.portfolio-home .portfolio-card .research-image>.motion-preview{height:100%;width:100%;aspect-ratio:auto;flex:1}
+.portfolio-home .taxonomy-figure .motion-preview{border:1px solid var(--project-edge);border-radius:var(--project-radius)}
+.portfolio-projects .project-motion-figure{margin:22px 0 0;min-width:0;border:1px solid var(--project-edge);border-radius:var(--project-radius);overflow:hidden;background:var(--plate)}
+.portfolio-projects .project-motion-figure>figcaption{margin:0;padding:.55rem .75rem;border-top:1px solid var(--rule);font-size:.86rem;line-height:1.4;color:var(--ink-2)}
