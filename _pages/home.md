@@ -7,7 +7,7 @@ permalink: /
 <section class="intro intro-v4 intro-profile" aria-labelledby="intro-name">
   <div class="intro-identity">
     <h1 id="intro-name">Amanuel Ergogo</h1>
-    <p class="role">PhD student · <a href="https://therarelab.com/people/amanuel-ergogo/">RARE Lab</a> · University of South Florida · Expected Dec 2027</p>
+    <p class="role">PhD student · <a href="https://therarelab.com/people/amanuel-ergogo/">RARE Lab</a> · University of South Florida</p>
   </div>
   <div class="portrait-wrap"><img class="portrait" src="/assets/portfolio/portrait.jpg" alt="Amanuel Ergogo" width="360" height="360" fetchpriority="high"></div>
   <div class="intro-bio">
