@@ -26,7 +26,7 @@
   - label: Analysis code
     url: https://github.com/TheRARELab/robot-learning-failure-analysis
   - label: Datasets and models
-    url: /resources/#medication-kitting
+    url: https://huggingface.co/collections/therarelab/collaboration-failures-hri-2027-6b171997607c3c0b24aa9fb2
   images:
   - src: /assets/portfolio/hrc-collaboration.jpg
     alt: A participant and a robot arm collaborating on a medicine sorting task with two trays and a patient box.
