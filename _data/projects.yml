@@ -1,5 +1,5 @@
 - id: adaptive-execution
-  short: Adaptive execution
+  short: Adaptive Execution
   title: Adaptive execution for long-horizon manipulation
   subtitle: PARC · Progress-VLA · PARC-Sim · Ongoing research
   description: A teammate can finish a planned step or move an object the robot still needs. I developed PARC to use execution history when deciding whether to retry an action, skip a completed step or revise the plan.
@@ -8,8 +8,8 @@
   - In preliminary experiments, PARC improved task progress by 19.4% over a VLA baseline without execution history.
   links: []
 - id: policy-evaluation
-  short: HRC failures
-  title: Robot learning for collaborative medication kitting
+  short: Policy Failure Cases
+  title: Robot policy performance and failures in collaborative medication kitting
   subtitle: ACM/IEEE HRI 2027 · Accepted full paper
   description: I trained π0.5, SmolVLA, Action Chunking Transformer (ACT) and Diffusion Policy on demonstrations and deployed all four on a physical robot arm.
   highlights:
@@ -32,10 +32,10 @@
     alt: A participant and a robot arm collaborating on a medicine sorting task with two trays and a patient box.
     caption: Collaborative medicine-handling study setup.
 - id: veragmil
-  short: Granular scooping
-  title: Learning to scoop and transport granular foods
+  short: Granular Manipulation
+  title: Learning to manipulate granular materials
   subtitle: VERAGMIL · IEEE/RSJ IROS 2025
-  description: I built an Isaac Sim environment to compare manipulation policies trained on demonstrations collected with VR controllers or a 3D mouse.
+  description: I built a realistic Isaac Sim environment to study how demonstration interfaces (VR controllers versus a 3D mouse) and policy-learning algorithms affect granular manipulation performance.
   highlights:
   - I benchmarked behavior cloning (BC), recurrent behavior cloning (BC-RNN) and batch-constrained Q-learning (BCQ) on task success, spillage and generalization to unfamiliar foods.
   - VR demonstrations produced more successful policies. BCQ performed best, including on foods absent from training.
@@ -54,8 +54,8 @@
     alt: A simulated robot arm scooping green granular food from a bowl with a spoon.
     caption: Scooping task in Isaac Sim.
 - id: bloom
-  short: Bloom Alpha
-  title: Bloom Alpha
+  short: Bimanual Social Robot
+  title: 'Bloom Alpha: bimanual robot learning and projected AR'
   subtitle: ACM/IEEE HRI 2027 · Accepted Interactivity demonstration
   description: I mentored undergraduate researchers on a bimanual robot that combines conversation, learned manipulation and projected augmented reality.
   highlights:
@@ -70,7 +70,7 @@
   - src: https://i0.wp.com/therarelab.com/wp-content/uploads/2026/12/Bloom-Alpha.jpg?w=1600&ssl=1
     alt: Bloom Alpha with two arms, wrist cameras, a head-mounted projector and a touchscreen.
 - id: hilotel
-  short: Human-in-the-loop
+  short: Human-Assisted Learning
   title: Human-in-the-loop robot learning through a digital twin
   subtitle: HiLoTEL · IEEE VR Workshops 2024 · Poster
   description: I connected a Quest 2 headset, a Unity digital twin and a physical xArm7 through ROS 2. I trained the policy with DAgger using corrections from the operator.
@@ -92,7 +92,7 @@
     alt: HiLoTEL diagram connecting a human expert through task execution and learning to the physical world and digital twin.
     caption: Human-in-the-loop task execution and learning workflow.
 - id: teleoperation
-  short: VR teleoperation
+  short: VR Robot Teaching
   title: VR robot control interface
   subtitle: IEEE UK and Ireland RAS Chapter Conference 2023 · Poster
   description: I built a Unity and ROS 2 interface to collect manipulation demonstrations in simulation and on a physical xArm7.
@@ -141,9 +141,9 @@
   - label: Original project archive
     url: https://sites.google.com/view/amanuel-personal-projects/home?authuser=0
   id: balancing-robot
-  short: Balancing robot
+  short: Self-Balancing Robot
 - id: mobile-localization
-  short: Robot localization
+  short: Multi-Sensor Localization
   title: Mobile robot localization and sensor fusion
   subtitle: MSc thesis · Wrocław University of Science and Technology · 2021
   description: I developed an Extended Kalman Filter (EKF) localization pipeline for a differential-drive robot in GPS-denied indoor environments, fusing LiDAR odometry, IMU measurements and encoder-based motion prediction.
