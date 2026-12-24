@@ -293,7 +293,7 @@ h4{font-size:1.0625rem;margin:0 0 .6rem}
 .portfolio-home,.portfolio-projects{--project-edge:#dce4df;--project-tint:#f4f8f5;--project-radius:8px}
 .portfolio-home .portfolio-hero{
   grid-template-columns:minmax(0,1fr) minmax(184px,235px);
-  grid-template-areas:"identity portrait" "bio portrait" "contacts portrait" "adoption adoption";
+  grid-template-areas:"identity portrait" "bio portrait" "adoption portrait" "contacts portrait";
   gap:0 56px;align-items:start;
 }
 .portfolio-home .intro h1{font-size:clamp(2.65rem,5.2vw,3.55rem);letter-spacing:-.035em}
@@ -304,19 +304,6 @@ h4{font-size:1.0625rem;margin:0 0 .6rem}
 .portfolio-home .intro-bio p{max-width:43em}
 .portfolio-home .mission{font-size:clamp(1.3rem,2.4vw,1.65rem);font-weight:600}
 .portfolio-home .intro .contact-links{margin-top:12px;gap:.3rem 1.2rem}
-.portfolio-home .portfolio-impact{
-  max-width:none;margin-top:28px;padding:21px 26px;border:1px solid var(--project-edge);
-  border-left:3px solid var(--green);border-radius:var(--project-radius);background:var(--project-tint);
-  display:grid;grid-template-columns:minmax(145px,200px) minmax(0,1fr);gap:26px;align-items:center;
-}
-.portfolio-home .impact-number{display:flex;flex-direction:column;align-items:flex-start;gap:3px;color:var(--green)}
-.portfolio-home .impact-number strong{font:600 clamp(2.5rem,4.5vw,3.3rem)/1 var(--serif);letter-spacing:-.04em;color:var(--green);font-variant-numeric:tabular-nums}
-.portfolio-home .impact-number span{color:var(--ink-2);font-size:.91rem}
-.portfolio-home .impact-number:hover{text-decoration:none}
-.portfolio-home .impact-number:hover span{text-decoration:underline}
-.portfolio-home .impact-context{padding-left:26px;border-left:1px solid var(--project-edge);font-size:1rem;line-height:1.5}
-.portfolio-home .impact-context p{max-width:none;margin:0 0 .3em}
-.portfolio-home .impact-context>a{font-weight:600;font-size:.93rem;display:inline-block}
 .portfolio-home .section{display:block;margin-top:52px;padding-top:34px}
 .portfolio-home .section>:first-child{position:static;margin:0 0 24px}
 .portfolio-home .section-heading{flex-direction:row;justify-content:space-between;align-items:baseline;gap:.5rem 1rem}
@@ -437,12 +424,10 @@ h4{font-size:1.0625rem;margin:0 0 .6rem}
   .portfolio-projects .project-compact .project-media-item{max-width:100%}
 }
 @media(max-width:760px){
-  .portfolio-home .portfolio-hero{grid-template-columns: minmax(0,1fr) 120px;grid-template-areas:"identity portrait" "bio bio" "contacts contacts" "adoption adoption";column-gap:20px}
+  .portfolio-home .portfolio-hero{grid-template-columns: minmax(0,1fr) 120px;grid-template-areas:"identity portrait" "bio bio" "adoption adoption" "contacts contacts";column-gap:20px}
   .portfolio-home .intro-identity{align-self:center}
   .portfolio-home .intro h1{font-size:clamp(2.1rem,6vw,2.9rem)}
   .portfolio-home .intro-bio{margin-top:20px}
-  .portfolio-home .portfolio-impact{gap:16px;padding:18px 20px;grid-template-columns:minmax(110px,145px) minmax(0,1fr)}
-  .portfolio-home .impact-context{padding-left:16px}
   .portfolio-home .section{margin-top:38px;padding-top:27px}
   .portfolio-home .section>:first-child{margin-bottom:18px}
   .portfolio-home .portfolio-parc{gap:20px;padding:22px;grid-template-columns:minmax(0,1fr) minmax(155px,.65fr)}
@@ -460,10 +445,6 @@ h4{font-size:1.0625rem;margin:0 0 .6rem}
   .portfolio-home .portfolio-hero{grid-template-columns:minmax(0,1fr) 90px;column-gap:15px}
   .portfolio-home .intro h1{font-size:clamp(1.8rem,7.5vw,2.45rem)}
   .portfolio-home .role{font-size:.91rem;line-height:1.4}
-  .portfolio-home .portfolio-impact{grid-template-columns:1fr;gap:12px;margin-top:22px;padding:16px 18px}
-  .portfolio-home .impact-number{flex-direction:row;align-items:baseline;gap:12px}
-  .portfolio-home .impact-number strong{font-size:2.6rem}
-  .portfolio-home .impact-context{border-left:0;padding:12px 0 0;border-top:1px solid var(--project-edge);font-size:.94rem}
   .portfolio-home .portfolio-parc{grid-template-columns:1fr;padding:18px;gap:14px}
   .portfolio-home .parc-result{padding:18px}
   .portfolio-home .parc-result strong{font-size:3rem}

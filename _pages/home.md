@@ -16,11 +16,10 @@ permalink: /
     <p>I develop vision–language–action (VLA) systems for long-horizon collaborative manipulation. I study how robots can use execution history to recover from failures and recognize when a person or another robot has already completed a step.</p>
     <p>I’ve spent over four years at <a href="https://sano.science/">Sano</a> and USF building simulators and teleoperation tools, collecting demonstrations and <a href="/about/#robot-learning">evaluating robot policies</a>. At USF, I trained and deployed π0.5, SmolVLA, ACT and Diffusion Policy on a robot arm to assemble medication kits.</p>
   </div>
-  <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Résumé (PDF)</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
-  <div class="intro-adoption portfolio-impact">
-    <a class="impact-number" href="/resources/#open-source-impact"><strong data-hub="downloads-short">56K+</strong><span>Lifetime downloads</span></a>
-    <div class="impact-context"><p>Across RARE Lab datasets and models I contributed to. Hugging Face used datasets I developed to pretrain <a href="https://arxiv.org/html/2506.01844">SmolVLA</a>.</p><a href="/resources/#downstream-research">See how others use this work →</a></div>
+  <div class="intro-adoption">
+    <p>Hugging Face used datasets I developed to pretrain <a href="https://arxiv.org/html/2506.01844">SmolVLA</a>. RARE Lab datasets and models I contributed to have reached <a href="/resources/#open-source-impact"><strong data-hub="downloads-short">56K+</strong> downloads</a>. <a href="/resources/#downstream-research">See how others use this work</a></p>
   </div>
+  <div class="contact-links"><a class="primary-link" href="{{ '/Resume_AE.pdf' | relative_url }}">Résumé (PDF)</a><a href="mailto:aergogo@usf.edu">Email</a><a href="https://github.com/AmanuelErgogo">GitHub</a><a href="https://www.linkedin.com/in/amanuel-ergogo-9506631a8/">LinkedIn</a><a href="https://scholar.google.com/citations?user=dVzqfFkAAAAJ&amp;hl=en">Google Scholar</a></div>
 </section>
 
 <section class="section selected-research" id="research" aria-labelledby="selected-title">
