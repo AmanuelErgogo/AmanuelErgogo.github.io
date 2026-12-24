@@ -70,7 +70,7 @@
   - src: https://i0.wp.com/therarelab.com/wp-content/uploads/2026/12/Bloom-Alpha.jpg?w=1600&ssl=1
     alt: Bloom Alpha with two arms, wrist cameras, a head-mounted projector and a touchscreen.
 - id: hilotel
-  short: Human-Assisted Learning
+  short: Human-in-the-loop Learning
   title: Human-in-the-loop robot learning through a digital twin
   subtitle: HiLoTEL · IEEE VR Workshops 2024 · Poster
   description: I connected a Quest 2 headset, a Unity digital twin and a physical xArm7 through ROS 2. I trained the policy with DAgger using corrections from the operator.
@@ -92,7 +92,7 @@
     alt: HiLoTEL diagram connecting a human expert through task execution and learning to the physical world and digital twin.
     caption: Human-in-the-loop task execution and learning workflow.
 - id: teleoperation
-  short: VR Robot Teaching
+  short: VR teleoperation
   title: VR robot control interface
   subtitle: IEEE UK and Ireland RAS Chapter Conference 2023 · Poster
   description: I built a Unity and ROS 2 interface to collect manipulation demonstrations in simulation and on a physical xArm7.
@@ -143,7 +143,7 @@
   id: balancing-robot
   short: Self-Balancing Robot
 - id: mobile-localization
-  short: Multi-Sensor Localization
+  short: Sensor fusion and Localization
   title: Mobile robot localization and sensor fusion
   subtitle: MSc thesis · Wrocław University of Science and Technology · 2021
   description: I developed an Extended Kalman Filter (EKF) localization pipeline for a differential-drive robot in GPS-denied indoor environments, fusing LiDAR odometry, IMU measurements and encoder-based motion prediction.
