@@ -1,0 +1,47 @@
+---
+title: "Human Systems Engineering"
+description: "A two-host audio series on how the human body regulates itself, explained through control engineering."
+layout: portfolio
+permalink: /listen/
+noindex: true
+---
+<link rel="stylesheet" href="{{ '/assets/podcast/podcast.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script defer src="{{ '/assets/podcast/podcast.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% assign series = site.data.podcast %}
+<div id="hse">
+<h1>{{ series.title }}</h1>
+<p class="mission">{{ series.tagline }}</p>
+<p class="venue" id="hse-total" aria-live="polite"></p>
+
+<ol class="ep-list">
+{% for ep in series.episodes %}<li>{% if ep.src %}<button type="button" class="ep" data-src="{{ ep.src | relative_url }}" data-id="{{ ep.id }}" data-seconds="{{ ep.seconds }}"><span class="ep-num">{{ ep.id | upcase }}</span><span class="ep-title">{{ ep.title }}</span><span class="ep-state">{{ ep.length }}</span><span class="ep-bar"><i></i></span></button>{% else %}<div class="ep ep-soon"><span class="ep-num">{{ ep.id | upcase }}</span><span class="ep-title">{{ ep.title }}</span><span class="ep-state">Not recorded yet</span></div>{% endif %}</li>
+{% endfor %}</ol>
+
+<div class="player" id="player" hidden>
+  <audio id="audio" preload="metadata"></audio>
+  <div class="player-row">
+    <button type="button" id="play" class="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+    <div class="now"><strong id="now-title"></strong><span id="now-chapter"></span></div>
+    <div class="player-tools">
+      <button type="button" id="back" aria-label="Back 15 seconds">−15 s</button>
+      <button type="button" id="fwd" aria-label="Forward 30 seconds">+30 s</button>
+      <button type="button" id="rate" aria-label="Playback speed">1×</button>
+    </div>
+  </div>
+  <div class="strip"><div id="heard" class="heard" aria-hidden="true"></div><input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="Position in episode"></div>
+  <div class="strip-legend"><span id="time">0:00</span><span id="heard-label"></span><span id="dur"></span></div>
+  <p class="player-error" id="error" role="alert" hidden></p>
+</div>
+
+<div id="episode" hidden>
+  <section class="section"><h2>About</h2><div><p id="ep-desc"></p><div class="work-links"><a id="download" download>Download MP3</a><button type="button" class="linkish" id="finish">Mark as finished</button><button type="button" class="linkish" id="reset">Reset progress</button></div></div></section>
+  <section class="section"><h2>Chapters</h2><ol class="chapters" id="chapters"></ol></section>
+  <section class="section"><h2>Transcript</h2><div><div class="transcript" id="transcript" tabindex="0" aria-label="Transcript"></div></div></section>
+  <section class="section"><h2>Key takeaways</h2><ul id="takeaways"></ul></section>
+  <section class="section"><h2>Check yourself</h2><div id="quiz"></div></section>
+  <section class="section"><h2>This week</h2><div id="tasks"></div></section>
+  <section class="section"><h2>References</h2><ul id="refs"></ul></section>
+</div>
+<p class="venue note">Read by synthetic voices. Your progress is saved in this browser only.</p>
+<noscript><p>The player needs JavaScript. You can still <a href="{{ series.episodes[0].audio | relative_url }}">listen to episode 1 directly</a>.</p></noscript>
+</div>

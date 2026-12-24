@@ -1,0 +1,18 @@
+{
+ "title": "Human Systems Engineering",
+ "tagline": "A two-host audio series on how the body regulates itself, explained through control engineering.",
+ "episodes": [
+  {
+   "id": "s1e1",
+   "title": "Homeostasis: The Science of Biological Regulation",
+   "seconds": 1015.95,
+   "length": "17 min",
+   "audio": "/assets/podcast/hse/s1e1-homeostasis.mp3",
+   "src": "/assets/podcast/hse/s1e1.json"
+  },
+  {
+   "id": "s1e2",
+   "title": "The Nervous System: Mobilization and Recovery"
+  }
+ ]
+}
