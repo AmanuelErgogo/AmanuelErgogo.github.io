@@ -21,12 +21,6 @@ permalink: /about/
   <li><strong>M.S. in Control Engineering and Robotics</strong> · Wrocław University of Science and Technology · 2021<br>Thesis on indoor mobile robot localization using LiDAR, inertial sensing and wheel encoders.</li>
   <li><strong>BS in Electrical and Computer Engineering</strong> · Wolaita Sodo University · 2018</li>
 </ul>
-<h2 id="robot-learning">How I build and evaluate robot learning systems</h2>
-<p><strong>Robot design and control.</strong> I use kinematic analysis and simulation to identify limits on reachability and dexterity, then refine motion plans and controllers for the task.</p>
-<p><strong>Demonstrations and data quality.</strong> I build teleoperation interfaces for custom robots and tasks, collect demonstrations and assess how the collection method affects the policies trained on them. In <a href="/projects/#veragmil">VERAGMIL</a>, I compared VR controllers with a 3D mouse.</p>
-<p><strong>Policy learning.</strong> I train policies with imitation learning and offline reinforcement learning, and fine-tune pretrained VLAs for manipulation. My datasets also contributed to <a href="/resources/#downstream-research">SmolVLA pretraining</a>.</p>
-<p><strong>Planning and memory.</strong> In <a href="/projects/#adaptive-execution">PARC</a>, a vision–language model uses a record of completed and failed actions to decide when to retry a step, skip it or revise the plan.</p>
-<p><strong>Evaluation and learning from failure.</strong> I benchmark policies in simulation and on physical robots, analyze failed trials and use operator corrections to improve policies. I’m also exploring how reward models could turn human judgments of failed attempts into training feedback.</p>
 <h2>Technical skills</h2>
 <dl class="skill-list">
 {% for skill in site.data.skills %}
