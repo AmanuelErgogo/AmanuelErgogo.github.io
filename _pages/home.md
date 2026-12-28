@@ -13,7 +13,7 @@ permalink: /
   <div class="portrait-wrap"><img class="portrait" src="/assets/portfolio/portrait.jpg" alt="Amanuel Ergogo" width="360" height="360" fetchpriority="high"></div>
   <div class="intro-bio">
     <h2 class="mission">Robot learning for reliable manipulation</h2>
-    <p>I develop Physical AI systems for reliable long-horizon collaborative manipulation in dynamic, interactive real-world environments, integrating robot foundation models, particularly vision–language–action (VLA) models, with execution-aware planning. I study how robots can use execution history to recover from failures and adapt when people or other robots complete task steps.</p>
+    <p>I develop Physical AI systems for reliable long-horizon collaborative manipulation in dynamic, interactive real-world environments, integrating robot foundation models, particularly vision–language–action (VLA) models, with execution-aware planning. I study how robots can estimate task progress, detect failures, retain execution evidence over long horizons, and reason over that evidence to recover from failures and adapt to interaction-induced changes.</p>
   </div>
   <div class="intro-adoption">
     <p>Hugging Face used datasets I developed to pretrain <a href="https://arxiv.org/html/2506.01844">SmolVLA</a>. RARE Lab datasets and models I contributed to have reached <a href="/resources/#open-source-impact"><strong data-hub="downloads-short">56K+</strong> downloads</a>. <a href="/resources/#downstream-research">See how others use this work</a></p>
