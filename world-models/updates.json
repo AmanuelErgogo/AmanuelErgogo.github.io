@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "Can physically aligned prediction improve policy evaluation?",
+    "summary": "WorldPACE post-trains video world models using value-guided interaction collection, their own generated histories and feature alignment with recorded motion. In simulated bottle adjustment, predicted success for π₀.₅ fell from 96% to 52%, closer to the measured 48%; model-based policy training also improved success on three physical manipulation tasks versus the base world model. These are task-specific results, not a guarantee of correct failure prediction on unfamiliar interactions.",
+    "source": "https://arxiv.org/abs/2612.40834",
+    "label": "WorldPACE · Dec 24, 2026 preprint",
+    "concept": "model-based-rl"
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Separating long-horizon planning from feedback control",
+    "summary": "Cornelissen et al. combine an action-free diffusion path planner with a frozen dynamics model and model predictive control. In five simulated DROID-inspired tabletop tasks, the controller solved 39 of 60 layouts versus zero for direct search with the same adapted LeWM. Prediction-error-triggered replanning also enabled recovery from injected object displacements in PushT and Cube. The method assumes locally predictable dynamics and has not been validated on physical robots or human-induced disturbances.",
+    "source": "https://arxiv.org/abs/2612.37544",
+    "label": "Decouple to Plan, Recouple to Control · Dec 22, 2026 preprint (v2 Dec 23)",
+    "concept": "failure-recovery"
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Making video and dexterous actions physically consistent",
+    "summary": "Sage-DexMan jointly generates video, 3D motion of hand and object points, hand geometry and robot actions, with cross-modal constraints grounded in projection and kinematics. Across 22 simulated tasks and six physical dexterous tasks, the authors report average success of 53.2% and 62.5%, respectively, exceeding the strongest tested baselines by 5.6 and 16.7 percentage points. The physical policies were trained per task and used neither tactile feedback nor explicit observation history.",
+    "source": "https://arxiv.org/abs/2612.24998",
+    "label": "Sage-DexMan · Dec 15, 2026 preprint (v2 Dec 16)",
+    "concept": "joint-prediction"
+  },
+  {
     "date": "2026-12-22",
     "title": "How much does explicit imagination contribute?",
     "summary": "Fast-WAM kept video supervision during training and skipped future video generation during deployment. The authors report competitive performance on LIBERO, RoboTwin and real towel folding. Their ablations motivate comparing predictive training and online prediction separately. Results may differ for tasks requiring online search.",
