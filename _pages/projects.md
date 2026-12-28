@@ -1,7 +1,7 @@
 ---
 title: "Projects"
 layout: portfolio
-description: Robot learning projects by Amanuel Ergogo, from VLA failure recovery and physical robot evaluation to simulation, teleoperation and embedded control.
+description: Physical AI and robot learning projects by Amanuel Ergogo, including robot foundation models, long-horizon collaborative manipulation, policy evaluation, failure recovery, demonstration learning and real-world deployment.
 permalink: /projects/
 ---
 
@@ -22,6 +22,7 @@ permalink: /projects/
         </header>
         <div class="project-copy">
           <p>{{ project.description }}</p>
+          {% if project.keywords %}<p class="item-meta project-keywords">{{ project.keywords | escape }}</p>{% endif %}
           {% if project.highlights.size > 0 %}
           <ul class="clean-list">
             {% for highlight in project.highlights %}<li>{{ highlight }}</li>{% endfor %}
