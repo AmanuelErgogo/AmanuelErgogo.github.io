@@ -49,16 +49,16 @@
   - VR demonstrations produced more successful policies. BCQ performed best, including on foods absent from training.
   links:
   - label: Project
-    url: https://amanuelergogo.com/VERAGMIL/
+    url: https://amanuelergogo.github.io/VERAGMIL/
   - label: IEEE
     url: https://doi.org/10.1109/IROS60139.2025.11247362
   - label: Code
     url: https://github.com/AmanuelErgogo/VERAGMIL
   preview:
     type: video
-    src: https://amanuelergogo.com/VERAGMIL/assets/veragmil-overview.mp4
+    src: https://amanuelergogo.github.io/VERAGMIL/assets/veragmil-overview.mp4
     poster: /assets/portfolio/veragmil.jpg
-    url: https://amanuelergogo.com/VERAGMIL/
+    url: https://amanuelergogo.github.io/VERAGMIL/
     alt: Robot scooping and transporting different granular materials in the VERAGMIL simulation environment.
     width: 1280
     height: 720
@@ -121,16 +121,16 @@
   - The interface supports immersive VR and passthrough control for tasks including stacking and insertion.
   links:
   - label: Project
-    url: https://amanuelergogo.com/vr-robot-control-interface/
+    url: https://amanuelergogo.github.io/vr-robot-control-interface/
   - label: Demo
     url: https://www.youtube.com/watch?v=nnZ88tiQztM
   - label: Repository and limitations
     url: https://github.com/AmanuelErgogo/vr-robot-control-interface
   preview:
     type: video
-    src: https://amanuelergogo.com/vr-robot-control-interface/assets/vr-robot-collage-realtime.mp4
+    src: https://amanuelergogo.github.io/vr-robot-control-interface/assets/vr-robot-collage-realtime.mp4
     poster: /assets/portfolio/vr.webp
-    url: https://amanuelergogo.com/vr-robot-control-interface/
+    url: https://amanuelergogo.github.io/vr-robot-control-interface/
     alt: Four VR robot control demonstrations showing real-time control, pick and place, stacking, and insertion.
     width: 1280
     height: 824

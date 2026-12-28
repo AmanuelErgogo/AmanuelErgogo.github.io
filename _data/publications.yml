@@ -54,7 +54,7 @@
   - label: arXiv
     url: https://arxiv.org/abs/2608.18258
   - label: Project
-    url: https://amanuelergogo.com/VERAGMIL/
+    url: https://amanuelergogo.github.io/VERAGMIL/
   - label: Code
     url: https://github.com/AmanuelErgogo/VERAGMIL
   bibtex: "@inproceedings{ergogo2025veragmil,\n  author    = {Ergogo, Amanuel and Dall'Alba, Diego and Korzeniowski, Przemyslaw},\n  title     = {VERAGMIL: Virtual Environment for Scooping Granular Foods with Imitation Learning Models},\n  booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},\n  year      = {2025},\n  pages     = {13075--13082},\n  doi       = {10.1109/IROS60139.2025.11247362},\n  eprint    = {2608.18258},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.RO}\n}"
@@ -110,5 +110,5 @@
       title = {Mobile Robot Localization Based on Extended Kalman Filter},
       school = {Wrocław University of Science and Technology},
       year = {2021},
-      url = {https://amanuelergogo.com/publications/msc-mobile-robot-localization/}
+      url = {https://amanuelergogo.github.io/publications/msc-mobile-robot-localization/}
     }

@@ -1,6 +1,6 @@
 # World models and world-action models in robotics
 
-[Read the guide](https://amanuelergogo.com/world-models/) · [Graph](https://amanuelergogo.com/world-models/#graph) · [Glossary](https://amanuelergogo.com/world-models/#glossary) · [Research updates](https://amanuelergogo.com/world-models/#updates)
+[Read the guide](https://amanuelergogo.github.io/world-models/) · [Graph](https://amanuelergogo.github.io/world-models/#graph) · [Glossary](https://amanuelergogo.github.io/world-models/#glossary) · [Research updates](https://amanuelergogo.github.io/world-models/#updates)
 
 Serve the repository over HTTP with `python3 -m http.server 8000` and visit /world-models/. The static guide needs no build or external JavaScript dependencies.
 
