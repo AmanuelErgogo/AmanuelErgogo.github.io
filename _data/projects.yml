@@ -29,6 +29,8 @@
     url: https://github.com/TheRARELab/robot-learning-failure-analysis
   - label: Datasets & Models
     url: https://huggingface.co/collections/therarelab/collaboration-failures-hri-2027-6b171997607c3c0b24aa9fb2
+  - label: Labeled Failures
+    url: https://huggingface.co/spaces/therarelab/hrc-failures
   preview:
     type: animation
     src: https://robot-learning-failure-analysis.therarelab.com/assets/failure-preview.gif
