@@ -21,13 +21,13 @@
   links:
   - label: Project page
     url: https://robot-learning-failure-analysis.therarelab.com/
-  - label: Preprint
+  - label: Paper (arXiv)
     url: https://arxiv.org/abs/2612.19197
-  - label: Data explorer
-    url: https://huggingface.co/spaces/therarelab/hrc-experiment-explorer
-  - label: Analysis code
+  - label: Video
+    url: https://robot-learning-failure-analysis.therarelab.com/assets/study-video.mp4
+  - label: Code
     url: https://github.com/TheRARELab/robot-learning-failure-analysis
-  - label: Datasets and models
+  - label: Datasets & Models
     url: https://huggingface.co/collections/therarelab/collaboration-failures-hri-2027-6b171997607c3c0b24aa9fb2
   preview:
     type: animation
